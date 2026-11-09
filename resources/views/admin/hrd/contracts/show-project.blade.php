@@ -107,7 +107,7 @@
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
-            padding: 0 15mm !important; 
+            padding: 10mm 10mm 0 10mm !important;
             margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
