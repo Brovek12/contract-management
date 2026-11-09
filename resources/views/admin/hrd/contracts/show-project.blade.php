@@ -73,7 +73,7 @@
             width: 210mm !important;
             height: auto !important;
             min-height: 297mm !important;
-            padding: 10mm 15mm !important;
+          padding: 0 15mm !important; 
             margin: 10px !important;
             box-shadow: none !important;
             border: none !important;
@@ -106,8 +106,8 @@
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
+               padding: 0 15mm !important; 
             margin: 0 !important;
-            padding: 0 !important;
             box-shadow: none !important;
             border: none !important;
             page-break-after: always; /* Biar tiap page putus ke kertas baru */
