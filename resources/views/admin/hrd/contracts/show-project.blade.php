@@ -1,9 +1,129 @@
 @extends('layouts.document')
 
 @section('title', $contract->title)
-
 @section('document-style')
     @include('admin.hrd.contracts.partials.show-styles-project')
+
+    <style>
+        /* =========================================
+           1. FIX LAYAR MOBILE (Tampilan di HP)
+           ========================================= */
+        @media screen and (max-width: 768px) {
+            /* Paksa dokumen muat di layar HP (tidak melebar) */
+            .document-page {
+                width: 100% !important;
+                height: auto !important;
+                min-height: auto !important;
+                padding: 15px !important;
+                margin-bottom: 15px !important;
+                font-size: 11px !important;
+                overflow-x: hidden !important;
+            }
+
+            /* Kecilkan font agar tidak berantakan */
+            .document-page p,
+            .document-page td,
+            .document-page th,
+            .document-page h4,
+            .document-page div {
+                font-size: 11px !important;
+                line-height: 1.3 !important;
+            }
+
+            /* Tabel data jangan sampai meluber */
+            .data-table, 
+            table.ketentuan {
+                width: 100% !important;
+                display: block !important;
+                overflow-x: auto !important;
+            }
+
+            /* Perbaiki layout tanda tangan bawah yang pakai flex */
+            .signature-wrapper {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 20px !important;
+            }
+            .signature-column {
+                width: 100% !important;
+            }
+
+            /* Tombol Print biar tidak menutupi konten */
+            .floating-sign-btn {
+                font-size: 12px !important;
+                padding: 8px 12px !important;
+            }
+        }
+
+        /* =========================================
+           2. FIX PRINT (Saat klik Print / Save PDF)
+           ========================================= */
+        @media print {
+            /* Sembunyikan UI Web */
+            .floating-sign-btn,
+            .floating-sign-btn-2,
+            .modal,
+            .modal-backdrop,
+            .progress,
+            [class*="show-progress"],
+            .doc-toolbar,
+            nav, header, footer, aside,
+            .btn, button,
+            .alert {
+                display: none !important;
+                visibility: hidden !important;
+            }
+
+            /* Reset Body */
+            html, body {
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Setting Halaman A4 */
+            @page {
+                size: A4 portrait;
+                margin: 10mm 15mm;
+            }
+
+            /* Setiap document-page = 1 kertas A4 */
+            .document-page {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                page-break-after: always;
+                page-break-inside: avoid;
+                overflow: visible !important;
+            }
+
+            .document-page:last-child {
+                page-break-after: auto;
+            }
+
+            /* Cegah tabel/paragraf terpotong */
+            table, tr, td, th, p, .pasal-title, .pasal-subtitle {
+                page-break-inside: avoid !important;
+            }
+
+            /* Pastikan gambar (TTD, QR) muncul */
+            img {
+                max-width: 100% !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Paksa teks hitam untuk print */
+            * {
+                color: #000 !important;
+            }
+        }
+    </style>
 @endsection
 
 
