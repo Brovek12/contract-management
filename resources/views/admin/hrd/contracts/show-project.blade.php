@@ -1,44 +1,30 @@
 @extends('layouts.document')
 
 @section('title', $contract->title)
+
 @section('document-style')
     @include('admin.hrd.contracts.partials.show-styles-project')
 
     <style>
         /* =========================================
-           1. FIX LAYAR MOBILE (Tampilan di HP)
+           1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
            ========================================= */
         @media screen and (max-width: 768px) {
-            /* Paksa dokumen muat di layar HP (tidak melebar) */
             .document-page {
                 width: 100% !important;
                 height: auto !important;
                 min-height: auto !important;
                 padding: 15px !important;
-                margin-bottom: 15px !important;
                 font-size: 11px !important;
                 overflow-x: hidden !important;
+                margin-bottom: 15px !important;
             }
 
-            /* Kecilkan font agar tidak berantakan */
-            .document-page p,
-            .document-page td,
-            .document-page th,
-            .document-page h4,
-            .document-page div {
+            .document-page p, .document-page td, .document-page th, .document-page h4, .document-page div {
                 font-size: 11px !important;
                 line-height: 1.3 !important;
             }
 
-            /* Tabel data jangan sampai meluber */
-            .data-table, 
-            table.ketentuan {
-                width: 100% !important;
-                display: block !important;
-                overflow-x: auto !important;
-            }
-
-            /* Perbaiki layout tanda tangan bawah yang pakai flex */
             .signature-wrapper {
                 display: flex !important;
                 flex-direction: column !important;
@@ -47,16 +33,10 @@
             .signature-column {
                 width: 100% !important;
             }
-
-            /* Tombol Print biar tidak menutupi konten */
-            .floating-sign-btn {
-                font-size: 12px !important;
-                padding: 8px 12px !important;
-            }
         }
 
         /* =========================================
-           2. FIX PRINT (Saat klik Print / Save PDF)
+           2. STYLING PRINT (HANYA BERLAKU SAAT CTRL + P)
            ========================================= */
         @media print {
             /* Sembunyikan UI Web */
@@ -64,6 +44,7 @@
             .floating-sign-btn-2,
             .modal,
             .modal-backdrop,
+            .swal2-container,
             .progress,
             [class*="show-progress"],
             .doc-toolbar,
@@ -74,7 +55,6 @@
                 visibility: hidden !important;
             }
 
-            /* Reset Body */
             html, body {
                 background: #fff !important;
                 margin: 0 !important;
@@ -83,18 +63,17 @@
                 print-color-adjust: exact !important;
             }
 
-            /* Setting Halaman A4 */
             @page {
                 size: A4 portrait;
                 margin: 10mm 15mm;
             }
 
-            /* Setiap document-page = 1 kertas A4 */
+            /* Setiap document-page menjadi 1 lembar A4 */
             .document-page {
-                width: 100% !important;
+                width: 210mm !important;
                 height: auto !important;
-                min-height: 0 !important;
-                padding: 0 !important;
+                min-height: 297mm !important;
+                padding: 10mm 15mm !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 border: none !important;
@@ -107,18 +86,15 @@
                 page-break-after: auto;
             }
 
-            /* Cegah tabel/paragraf terpotong */
             table, tr, td, th, p, .pasal-title, .pasal-subtitle {
                 page-break-inside: avoid !important;
             }
 
-            /* Pastikan gambar (TTD, QR) muncul */
             img {
                 max-width: 100% !important;
                 page-break-inside: avoid !important;
             }
 
-            /* Paksa teks hitam untuk print */
             * {
                 color: #000 !important;
             }
@@ -1319,11 +1295,20 @@
 @endif
 @if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
     <button type="button"
-            id="btn-print-contract"
-            class="floating-sign-btn"
-            style="bottom: 90px;">
-        <i class="ki-outline ki-printer"></i>
-        Print / Save PDF
+            id="btn-print-pc"
+            class="floating-sign-btn d-none d-md-flex align-items-center"
+            style="bottom: 150px; right: 20px; background-color: #009ef7; color: white;">
+        <i class="ki-outline ki-screen"></i>
+        Print via PC
+    </button>
+
+    {{-- Tombol Print Khusus HP (Tampil di Mobile) --}}
+    <button type="button"
+            id="btn-print-mobile"
+            class="floating-sign-btn d-flex d-md-none align-items-center"
+            style="bottom: 150px; right: 20px; background-color: #f1416c; color: white;">
+        <i class="ki-outline ki-phone"></i>
+        Print via HP
     </button>
 @endif
 
@@ -1403,37 +1388,33 @@ document.addEventListener('DOMContentLoaded', function () {
 @if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const btnPrint = document.getElementById('btn-print-contract');
-    if (!btnPrint) return;
+    const btnPC = document.getElementById('btn-print-pc');
+    const btnMobile = document.getElementById('btn-print-mobile');
+    const pdfName = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
 
-    // Fungsi deteksi mobile
-    function isMobileDevice() {
-        const ua = navigator.userAgent || navigator.vendor || window.opera;
-        // Deteksi Android, iOS (iPhone/iPad), Windows Phone, dan responsive kecil
-        return /android|iphone|ipad|ipod|windows phone|mobile/i.test(ua.toLowerCase());
+    // 1. Tombol Print untuk PC/Laptop (dengan styling print yang rapi)
+    if (btnPC) {
+        btnPC.addEventListener('click', function () {
+            const originalTitle = document.title;
+            document.title = pdfName;
+            window.print();
+            setTimeout(() => { document.title = originalTitle; }, 1000);
+        });
     }
 
-    btnPrint.addEventListener('click', function () {
-        // Simpan title asli
-        const originalTitle = document.title;
-        const pdfName = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
-
-        if (isMobileDevice()) {
-            // === MODE MOBILE ===
-            // Tampilkan instruksi karena print di mobile biasanya kurang rapi
+    // 2. Tombol Print untuk HP (langsung print tanpa styling rumit)
+    if (btnMobile) {
+        btnMobile.addEventListener('click', function () {
             Swal.fire({
                 icon: 'info',
-                title: 'Simpan sebagai PDF',
+                title: 'Print / Save PDF',
                 html: `
                     <div style="text-align:left; font-size:14px; line-height:1.6;">
-                        Tampilan PDF di HP mungkin kurang rapi. Untuk hasil terbaik:
+                        Di dialog berikutnya, pastikan Anda memilih:
                         <ul style="padding-left:18px; margin:8px 0;">
-                            <li>Gunakan <b>Chrome</b> atau <b>Safari</b> terbaru</li>
-                            <li>Pilih <b>"Simpan sebagai PDF"</b> di dialog</li>
-                            <li>Pilih ukuran <b>A4</b></li>
-                            <li>Aktifkan <b>background graphics</b></li>
+                            <li><b>Simpan sebagai PDF</b></li>
+                            <li>Kertas <b>A4</b></li>
                         </ul>
-                        <em>Untuk hasil paling rapi, buka di laptop/PC.</em>
                     </div>
                 `,
                 confirmButtonText: 'Lanjut Print',
@@ -1441,18 +1422,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelButtonText: 'Batal',
             }).then((result) => {
                 if (result.isConfirmed) {
+                    const originalTitle = document.title;
                     document.title = pdfName;
                     window.print();
                     setTimeout(() => { document.title = originalTitle; }, 1000);
                 }
             });
-        } else {
-            // === MODE DESKTOP ===
-            document.title = pdfName;
-            window.print();
-            setTimeout(() => { document.title = originalTitle; }, 1000);
-        }
-    });
+        });
+    }
 });
 </script>
 @endif
