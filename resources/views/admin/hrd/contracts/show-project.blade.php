@@ -5,101 +5,119 @@
 @section('document-style')
     @include('admin.hrd.contracts.partials.show-styles-project')
 
-    <style>
-        /* =========================================
-           1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
-           ========================================= */
-        @media screen and (max-width: 768px) {
-            .document-page {
-                width: 100% !important;
-                height: auto !important;
-                min-height: auto !important;
-                padding: 15px !important;
-                font-size: 11px !important;
-                overflow-x: hidden !important;
-                margin-bottom: 15px !important;
-            }
-
-            .document-page p, .document-page td, .document-page th, .document-page h4, .document-page div {
-                font-size: 11px !important;
-                line-height: 1.3 !important;
-            }
-
-            .signature-wrapper {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 20px !important;
-            }
-            .signature-column {
-                width: 100% !important;
-            }
+   <style>
+    /* =========================================
+       1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
+       ========================================= */
+    @media screen and (max-width: 768px) {
+        .document-page {
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+            padding: 15px !important;
+            font-size: 11px !important;
+            overflow-x: hidden !important;
+            margin-bottom: 15px !important;
         }
 
-        /* =========================================
-           2. STYLING PRINT (HANYA BERLAKU SAAT CTRL + P)
-           ========================================= */
-        @media print {
-            /* Sembunyikan UI Web */
-            .floating-sign-btn,
-            .floating-sign-btn-2,
-            .modal,
-            .modal-backdrop,
-            .swal2-container,
-            .progress,
-            [class*="show-progress"],
-            .doc-toolbar,
-            nav, header, footer, aside,
-            .btn, button,
-            .alert {
-                display: none !important;
-                visibility: hidden !important;
-            }
-
-            html, body {
-                background: #fff !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-
-            @page {
-                size: A4 portrait;
-                margin: 10mm 15mm;
-            }
-
-            /* Setiap document-page menjadi 1 lembar A4 */
-            .document-page {
-                width: 210mm !important;
-                height: auto !important;
-                min-height: 297mm !important;
-                padding: 10mm 15mm !important;
-                margin: 0 !important;
-                box-shadow: none !important;
-                border: none !important;
-                page-break-after: always;
-                page-break-inside: avoid;
-                overflow: visible !important;
-            }
-
-            .document-page:last-child {
-                page-break-after: auto;
-            }
-
-            table, tr, td, th, p, .pasal-title, .pasal-subtitle {
-                page-break-inside: avoid !important;
-            }
-
-            img {
-                max-width: 100% !important;
-                page-break-inside: avoid !important;
-            }
-
-            * {
-                color: #000 !important;
-            }
+        .document-page p, .document-page td, .document-page th, .document-page h4, .document-page div {
+            font-size: 11px !important;
+            line-height: 1.3 !important;
         }
-    </style>
+
+        .signature-wrapper {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+        }
+        .signature-column {
+            width: 100% !important;
+        }
+    }
+
+    /* =========================================
+       2. STYLING PRINT KHUSUS PC (Hanya aktif jika body punya class print-mode-pc)
+       ========================================= */
+    @media print {
+        /* Sembunyikan UI Web untuk semua mode print */
+        .floating-sign-btn,
+        .floating-sign-btn-2,
+        .modal,
+        .modal-backdrop,
+        .swal2-container,
+        .progress,
+        [class*="show-progress"],
+        .doc-toolbar,
+        nav, header, footer, aside,
+        .btn, button,
+        .alert {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        html, body {
+            background: #fff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* KHUSUS PC: Set kertas A4 */
+        body.print-mode-pc @page {
+            size: A4 portrait;
+            margin: 10mm 15mm;
+        }
+
+        body.print-mode-pc .document-page {
+            width: 210mm !important;
+            height: auto !important;
+            min-height: 297mm !important;
+            padding: 10mm 15mm !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+            page-break-after: always;
+            page-break-inside: avoid;
+            overflow: visible !important;
+        }
+
+        body.print-mode-pc .document-page:last-child {
+            page-break-after: auto;
+        }
+
+        body.print-mode-pc table, 
+        body.print-mode-pc tr, 
+        body.print-mode-pc td, 
+        body.print-mode-pc th, 
+        body.print-mode-pc p, 
+        body.print-mode-pc .pasal-title, 
+        body.print-mode-pc .pasal-subtitle {
+            page-break-inside: avoid !important;
+        }
+
+        body.print-mode-pc img {
+            max-width: 100% !important;
+            page-break-inside: avoid !important;
+        }
+
+        /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
+        body.print-mode-hp .document-page {
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border: none !important;
+            page-break-after: always; /* Biar tiap page putus ke kertas baru */
+        }
+
+        * {
+            color: #000 !important;
+        }
+    }
+</style>
 @endsection
 
 
@@ -1393,17 +1411,32 @@ document.addEventListener('DOMContentLoaded', function () {
     const btnMobile = document.getElementById('btn-print-mobile');
     const pdfName = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
 
-    // 1. Tombol Print untuk PC/Laptop (dengan styling print yang rapi)
+    // Fungsi pembantu untuk print dan reset class
+    function doPrint(mode) {
+        const originalTitle = document.title;
+        document.title = pdfName;
+        
+        // Tambahkan class ke body
+        document.body.classList.add('print-mode-' + mode);
+
+        // Beri waktu sedikit agar browser render ulang layout sebelum print
+        setTimeout(() => {
+            window.print();
+            
+            // Hapus class setelah print dialog ditutup
+            document.body.classList.remove('print-mode-' + mode);
+            document.title = originalTitle;
+        }, 250);
+    }
+
+    // 1. Tombol Print PC
     if (btnPC) {
         btnPC.addEventListener('click', function () {
-            const originalTitle = document.title;
-            document.title = pdfName;
-            window.print();
-            setTimeout(() => { document.title = originalTitle; }, 1000);
+            doPrint('pc');
         });
     }
 
-    // 2. Tombol Print untuk HP (langsung print tanpa styling rumit)
+    // 2. Tombol Print HP
     if (btnMobile) {
         btnMobile.addEventListener('click', function () {
             Swal.fire({
@@ -1423,10 +1456,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelButtonText: 'Batal',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    const originalTitle = document.title;
-                    document.title = pdfName;
-                    window.print();
-                    setTimeout(() => { document.title = originalTitle; }, 1000);
+                    doPrint('hp');
                 }
             });
         });
