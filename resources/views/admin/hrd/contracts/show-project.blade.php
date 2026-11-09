@@ -102,15 +102,34 @@
         }
 
         /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
+              /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
         body.print-mode-hp .document-page {
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
-               padding: 0 15mm !important; 
+            padding: 0 15mm !important; 
             margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
-            page-break-after: always; /* Biar tiap page putus ke kertas baru */
+            page-break-after: always;
+        }
+
+        /* --- TAMBAHKAN INI UNTUK MENGECILKAN FONT DI MODE HP --- */
+        body.print-mode-hp .document-page,
+        body.print-mode-hp .document-page p,
+        body.print-mode-hp .document-page td,
+        body.print-mode-hp .document-page th,
+        body.print-mode-hp .document-page h4,
+        body.print-mode-hp .document-page div,
+        body.print-mode-hp .document-page span {
+            font-size: 9pt !important; /* Ubah angka ini jika masih kurang kecil */
+            line-height: 1.2 !important;
+        }
+
+        /* Kecilkan juga judul pasal agar tidak terlalu besar */
+        body.print-mode-hp .document-page .pasal-title,
+        body.print-mode-hp .document-page .pasal-subtitle {
+            font-size: 10pt !important;
         }
 
         * {
