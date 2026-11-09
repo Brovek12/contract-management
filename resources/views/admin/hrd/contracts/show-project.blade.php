@@ -1286,20 +1286,52 @@ document.addEventListener('DOMContentLoaded', function () {
     const btnPrint = document.getElementById('btn-print-contract');
     if (!btnPrint) return;
 
+    // Fungsi deteksi mobile
+    function isMobileDevice() {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        // Deteksi Android, iOS (iPhone/iPad), Windows Phone, dan responsive kecil
+        return /android|iphone|ipad|ipod|windows phone|mobile/i.test(ua.toLowerCase());
+    }
+
     btnPrint.addEventListener('click', function () {
         // Simpan title asli
         const originalTitle = document.title;
-        
-        // Ubah title sementara agar nama file PDF default-nya rapi
-        document.title = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
+        const pdfName = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
 
-        // Panggil dialog print browser
-        window.print();
-
-        // Kembalikan title setelah dialog ditutup
-        setTimeout(() => {
-            document.title = originalTitle;
-        }, 1000);
+        if (isMobileDevice()) {
+            // === MODE MOBILE ===
+            // Tampilkan instruksi karena print di mobile biasanya kurang rapi
+            Swal.fire({
+                icon: 'info',
+                title: 'Simpan sebagai PDF',
+                html: `
+                    <div style="text-align:left; font-size:14px; line-height:1.6;">
+                        Tampilan PDF di HP mungkin kurang rapi. Untuk hasil terbaik:
+                        <ul style="padding-left:18px; margin:8px 0;">
+                            <li>Gunakan <b>Chrome</b> atau <b>Safari</b> terbaru</li>
+                            <li>Pilih <b>"Simpan sebagai PDF"</b> di dialog</li>
+                            <li>Pilih ukuran <b>A4</b></li>
+                            <li>Aktifkan <b>background graphics</b></li>
+                        </ul>
+                        <em>Untuk hasil paling rapi, buka di laptop/PC.</em>
+                    </div>
+                `,
+                confirmButtonText: 'Lanjut Print',
+                showCancelButton: true,
+                cancelButtonText: 'Batal',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.title = pdfName;
+                    window.print();
+                    setTimeout(() => { document.title = originalTitle; }, 1000);
+                }
+            });
+        } else {
+            // === MODE DESKTOP ===
+            document.title = pdfName;
+            window.print();
+            setTimeout(() => { document.title = originalTitle; }, 1000);
+        }
     });
 });
 </script>
