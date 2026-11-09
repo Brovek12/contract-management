@@ -121,6 +121,7 @@ return new class extends Migration
                 'signed',
                 'signed-hrd',
                 'signed-head',
+                'complete',
                 'expired',
             ])->default('draft');
 

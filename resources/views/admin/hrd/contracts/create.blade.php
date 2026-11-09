@@ -274,16 +274,17 @@
                         {{-- Project --}}
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Project</label>
-                            <select name="project_id" class="form-select"
-                                    data-control="select2"
-                                    data-placeholder="Pilih Project">
+                          <select name="project_id" id="project-select" class="form-select"
+        data-control="select2"
+        data-placeholder="Pilih Project">
                                 <option value=""></option>
-                                @foreach ($projects as $project)
-                                    <option value="{{ $project->id }}"
+                               @foreach ($projects as $project)
+                                <option value="{{ $project->id }}"
+                                        data-location="{{ $project->location }}"
                                         {{ old('project_id') == $project->id ? 'selected' : '' }}>
-                                        {{ $project->name }}
-                                    </option>
-                                @endforeach
+                                   ({{ $project->code }}) {{ $project->name }} 
+                                </option>
+                            @endforeach
                             </select>
                         </div>
 
@@ -298,9 +299,9 @@
                         {{-- Work Location --}}
                         <div class="col-md-6">
                             <label class="required form-label fw-semibold">Lokasi Kerja</label>
-                            <input type="text" name="work_location" class="form-control"
-                                   placeholder="Contoh: Balikpapan"
-                                   value="{{ old('work_location') }}" required>
+                           <input type="text" name="work_location" id="work-location" class="form-control"
+       placeholder="Contoh: Balikpapan"
+       value="{{ old('work_location') }}" required>
                         </div>
 
                         {{-- Domicile --}}
@@ -723,6 +724,31 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+});
+$(document).ready(function () {
+
+    // =========================================================
+    // AUTO-FILL LOKASI KERJA BERDASARKAN PROJECT
+    // =========================================================
+    function fillWorkLocation(force) {
+        let $selected = $('#project-select').find('option:selected');
+        let location  = $selected.attr('data-location') || '';
+
+        // Saat load awal: jangan timpa nilai old() / data yang sudah ada
+        if (!force && $('#work-location').val() !== '') return;
+
+        if (location) {
+            $('#work-location').val(location);
+        }
+    }
+
+    // Saat user memilih / mengganti project -> selalu isi
+    $('#project-select').on('change select2:select', function () {
+        fillWorkLocation(true);
+    });
+
+    // Saat halaman dimuat (misal setelah validasi gagal)
+    fillWorkLocation(false);
 });
 </script>
 @endsection

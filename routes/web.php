@@ -76,6 +76,8 @@ Route::middleware('auth')->group(function () {
 
         // -- Custom actions --
         Route::post('{contract}/send',         [ContractController::class, 'send'])->name('send');
+        Route::get('{contract}/pdf-harian',    [ContractController::class, 'downloadPdfHarian'])->name('pdf-harian');
+        Route::get('{contract}/pdf', [ContractController::class, 'download'])->name('pdf');
         Route::post('{contract}/approve-hrd',  [ContractController::class, 'approveHRD'])->name('approve.hrd');
         Route::post('{contract}/approve-head', [ContractController::class, 'approveHead'])->name('approve.head');
         Route::put('{contract}/stop', [ContractController::class, 'stop'])->name('stop');

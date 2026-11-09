@@ -408,7 +408,7 @@
                                                                 'formId' => "approve-hrd-form-{$item->id}",
                                                                 'onclick' => "confirmApproveHRD({$item->id})",
                                                                 'icon' => 'ki-send',
-                                                                'label' => 'Send to Head HRD',
+                                                                'label' => 'Aprrove',
                                                                 'color' => 'text-primary',
                                                             ];
                                                         }

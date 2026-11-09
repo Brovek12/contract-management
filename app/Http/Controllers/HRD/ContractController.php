@@ -4,6 +4,7 @@ namespace App\Http\Controllers\HRD;
 
 use App\Http\Controllers\Controller;
 use App\Models\HRD\Contract;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project\Project;
@@ -286,6 +287,9 @@ class ContractController extends Controller
         $workDays     = $request->input('work_days', '6');
         $offDays      = $request->input('off_days', '1');
         $paymentDate  = $request->input('payment_date', '05');
+        $workStartTime = $request->input('work_start_time', '08:00');
+        $workEndTime   = $request->input('work_end_time', '17:00');
+        $hasBPJS       = $request->input('has_bpjs', true);
         $department   = $request->department ?? ($category === 'harian' ? 'Harian' : null);
 
         /*
@@ -330,6 +334,9 @@ class ContractController extends Controller
             'work_days'       => $workDays,
             'off_days'        => $offDays,
             'payment_date'    => $paymentDate,
+            'work_start_time' => $workStartTime,
+            'work_end_time'   => $workEndTime,
+            'has_bpjs'        => $hasBPJS,
 
             // Allowances
             'project_allowance'      => $allowances['project_allowance'],
@@ -440,6 +447,66 @@ class ContractController extends Controller
         'category' => $contract->category,
     ]);
 }
+
+/**
+ * Download PDF kontrak harian (server-side, DomPDF).
+ * Output byte-identical di mobile/PC/iOS karena dibuat di server.
+ */
+public function downloadPdfHarian(Contract $contract)
+{
+    $user = Auth::user();
+
+    // Guard sama seperti show(): employee hanya boleh kontraknya sendiri
+    if ($user->hasRole('Employee')) {
+        if ($contract->user_id !== auth()->id()) {
+            abort(403, 'Kontrak ini bukan milik Anda.');
+        }
+        if (in_array($contract->status, ['draft', 'expired'])) {
+            abort(403, 'Kontrak ini belum/tidak dapat diakses.');
+        }
+    }
+
+    // Konsisten dengan view: PDF hanya untuk kontrak selesai
+    if (!in_array($contract->status, ['signed-hrd', 'complete'])) {
+        abort(403, 'PDF tersedia setelah kontrak selesai.');
+    }
+
+    if ($contract->type !== 'harian-biasa' && $contract->category !== 'harian') {
+        abort(404);
+    }
+
+    // DomPDF: enable_remote=false → embed gambar sebagai data URI
+    // $path boleh absolut (public_path) atau relatif terhadap disk 'public'
+    $toDataUri = function (?string $path, string $mime = 'image/png'): ?string {
+        if (!$path) {
+            return null;
+        }
+        $full = is_file($path) ? $path : Storage::disk('public')->path($path);
+        if (!is_file($full)) {
+            return null;
+        }
+        return 'data:' . $mime . ';base64,' . base64_encode(file_get_contents($full));
+    };
+
+    $images = [
+        'logo'     => $toDataUri(public_path('images/bukakaDoc.png')),
+        'algy'     => $toDataUri(public_path('images/algy.jpg'), 'image/jpeg'),
+        'footer'   => $toDataUri(public_path('images/footer-1.png')),
+        'employee' => $toDataUri($contract->employee_signature ? Storage::disk('public')->path($contract->employee_signature) : null),
+        'qr'       => $toDataUri($contract->hrd_qr_path ? Storage::disk('public')->path($contract->hrd_qr_path) : null),
+    ];
+
+    $workHours = $contract->work_hours ?: 8;
+    $startTime = $contract->work_start_time ? Carbon::parse($contract->work_start_time)->format('H:i') : '..:..';
+    $endTime   = $contract->work_end_time   ? Carbon::parse($contract->work_end_time)->format('H:i')   : '..:..';
+
+    $pdfName = 'Kontrak-Harian-' . \Illuminate\Support\Str::slug($contract->contract_number . '-' . $contract->employee_name) . '.pdf';
+
+    return Pdf::loadView('admin.hrd.contracts.pdf-harian', compact('contract', 'images', 'workHours', 'startTime', 'endTime'))
+        ->setPaper('a4', 'portrait')
+        ->download($pdfName);
+}
+
 public function edit(Contract $contract)
 {
     $employees = User::whereNotNull('employee_number')
@@ -599,6 +666,9 @@ public function edit(Contract $contract)
         $workDays     = $request->input('work_days', $contract->work_days ?? '6');
         $offDays      = $request->input('off_days', $contract->off_days ?? '1');
         $paymentDate  = $request->input('payment_date', $contract->payment_date ?? '05');
+        $workStartTime = $request->input('work_start_time', $contract->work_start_time ?? '08:00');
+        $workEndTime   = $request->input('work_end_time', $contract->work_end_time ?? '17:00');
+        $hasBPJS       = $request->input('has_bpjs', $contract->has_bpjs ?? true);
 
 
         /*
@@ -649,6 +719,10 @@ public function edit(Contract $contract)
             'work_days'       => $workDays,
             'off_days'        => $offDays,
             'payment_date'    => $paymentDate,
+
+            'work_start_time' => $workStartTime,
+            'work_end_time'   => $workEndTime,
+            'has_bpjs'        => $hasBPJS,
 
             // Allowances — EXISTING
             'project_allowance'      => $allowances['project_allowance'],
@@ -726,7 +800,7 @@ public function edit(Contract $contract)
             $qrPath = $this->generateQrForContract($contract, 'hrd');
 
             $contract->update([
-                'status'        => 'signed-hrd',
+                'status'         => $contract->type === 'harian' ? 'complete' : 'signed-hrd',
                 'hrd_signature' => auth()->id(),
                 'hrd_signed_at' => now(),
                 'hrd_qr_path'   => $qrPath,
@@ -1364,5 +1438,55 @@ public function edit(Contract $contract)
             ]);
             return false;
         }
+    }
+     public function download(Contract $contract)
+    {
+        abort_unless(
+            in_array($contract->status, ['signed-hrd', 'complete','signed-head']),
+            403,
+            'Kontrak belum selesai.'
+        );
+
+        $images = [
+            'logo'     => $this->imageBase64(public_path('images/bukaka.png')),
+            'algy'     => $this->imageBase64(public_path('images/algy.jpg')),
+            'footer'   => $this->imageBase64(public_path('images/nqa.png')),
+            'employee' => $this->imageBase64(
+                $contract->employee_signature
+                    ? storage_path('app/public/' . $contract->employee_signature)
+                    : null
+            ),
+            'qr'       => $this->imageBase64(
+                $contract->hrd_qr_path
+                    ? storage_path('app/public/' . $contract->hrd_qr_path)
+                    : null
+            ),
+            'headQr'   => $this->imageBase64(
+                $contract->head_qr_path
+                    ? storage_path('app/public/' . $contract->head_qr_path)
+                    : null
+            ),
+        ];
+
+        // View PDF project (isi konten sama persis, cuma CSS beda)
+        $pdf = Pdf::loadView('admin.hrd.contracts.pdf.show-project', [
+            'contract' => $contract,
+            'type'     => $contract->contract_type ?? 'default', // sesuaikan field Anda
+            'images'   => $images,
+        ])->setPaper('a4', 'portrait');
+
+        $filename = 'Kontrak-Project-'
+            . \Illuminate\Support\Str::slug($contract->contract_number . '-' . $contract->employee_name)
+            . '.pdf';
+
+        return $pdf->download($filename);
+    }
+
+    private function imageBase64(?string $path): ?string
+    {
+        if (!$path || !file_exists($path)) return null;
+        $ext  = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        $mime = in_array($ext, ['jpg', 'jpeg']) ? 'jpeg' : $ext;
+        return "data:image/{$mime};base64," . base64_encode(file_get_contents($path));
     }
 }

@@ -94,12 +94,19 @@ p.mt-4.text-justify {
 
 @section('document-content')
 
-    @php
-        $editableStatuses = ['sent', 'viewed', 'signed'];
-        $isEditing = $contract->status === 'signed' && $contract->employee_signature;
-        $canSign = auth()->user()->hasRole('Employee')
-            && in_array($contract->status, $editableStatuses);
-    @endphp
+   @php
+    $editableStatuses = ['sent', 'viewed', 'signed'];
+    $isEditing = $contract->status === 'signed' && $contract->employee_signature;
+    $canSign = auth()->user()->hasRole('Employee')
+        && in_array($contract->status, $editableStatuses);
+
+    $workHours = $contract->work_hours ?: 8;
+    $startTime = $contract->work_start_time ? \Carbon\Carbon::parse($contract->work_start_time)->format('H:i') : '..:..';
+    $endTime   = $contract->work_end_time   ? \Carbon\Carbon::parse($contract->work_end_time)->format('H:i')   : '..:..';
+
+    // Download PDF hanya saat kontrak selesai
+    $isCompleted = in_array($contract->status, ['signed-hrd', 'complete']);
+@endphp
 
     @include('admin.hrd.contracts.partials.show-progress', ['contract' => $contract])
 
@@ -197,10 +204,10 @@ p.mt-4.text-justify {
                     <td>Upah Kerja</td>
                     <td>:</td>
                     <td>
-                        Per hari Rp {{ number_format($contract->basic_salary, 0, ',', '.') }} ( {{ $contract->work_hours ?? '8' }} jam kerja dan {{ $contract->break_hours ?? '1' }} jam istirahat).
-                        <br>a. Perhitungan kelebihan jam kerja adalah (Upah Kerja / 8) x Jumlah jam lembur.
-                        <br>b. Apabila karyawan tidak hadir, maka upah kerja tidak dibayarkan.
-                    </td>
+        Per hari Rp {{ number_format($contract->basic_salary, 0, ',', '.') }} ( {{ $workHours }} jam kerja dan {{ $contract->break_hours ?? '1' }} jam istirahat).
+        <br>a. Perhitungan kelebihan jam kerja adalah (Upah Kerja / {{ $workHours }}) x Jumlah jam lembur.
+        <br>b. Apabila karyawan tidak hadir, maka upah kerja tidak dibayarkan.
+    </td>
                 </tr>
                 <tr>
                     <td>3.</td>
@@ -212,7 +219,10 @@ p.mt-4.text-justify {
                     <td>4.</td>
                     <td>Hari & Jam Kerja</td>
                     <td>:</td>
-                    <td>{{ $contract->work_days ?? '6' }} hari kerja banding {{ $contract->off_days ?? '1' }} hari libur, dengan ketentuan sebagai berikut :<br>Mengikuti aturan yang berlaku.</td>
+                   <td>
+        {{ $contract->work_days ?? '6' }} hari kerja banding {{ $contract->off_days ?? '1' }} hari libur, dengan ketentuan sebagai berikut :
+        <br>Jam datang {{ $startTime }} dan jam pulang {{ $endTime }}. Mengikuti aturan yang berlaku.
+    </td>
                 </tr>
                 <tr>
                     <td>5.</td>
@@ -232,18 +242,22 @@ p.mt-4.text-justify {
                     <td>:</td>
                     <td>{{ $contract->work_location }}</td>
                 </tr>
-                <tr>
-                    <td>8.</td>
-                    <td>Pembayaran</td>
-                    <td>:</td>
-                    <td>Dilaksanakan 1 kali dalam sebulan yaitu tanggal {{ $contract->payment_date ?? '05' }} (Transfer Bank).<br>Dihitung berdasarkan absensi / Timesheet kehadiran.</td>
-                </tr>
-                <tr>
-                    <td>9.</td>
-                    <td>Fasilitas</td>
-                    <td>:</td>
-                    <td>BPJS</td>
-                </tr>
+              <tr>
+    <td>8.</td>
+    <td>Pembayaran</td>
+    <td>:</td>
+    <td>
+        Dilaksanakan 1 kali dalam sebulan yaitu tanggal {{ $contract->payment_date ?? '05' }} (Transfer Bank).
+        Apabila tanggal pembayaran jatuh pada hari Sabtu maka dibayarkan 1 hari sebelumnya, dan apabila jatuh pada hari Minggu maka dibayarkan 1 hari setelahnya.
+        <br>Dihitung berdasarkan absensi / Timesheet kehadiran.
+    </td>
+</tr>
+              <tr>
+    <td>9.</td>
+    <td>Fasilitas</td>
+    <td>:</td>
+    <td>{{ ($contract->has_bpjs ?? true) ? 'BPJS' : '-' }}</td>
+</tr>
             </table>
 
             {{-- Hapus inline style line-height 1.6 agar ikut CSS ketat di atas --}}
@@ -314,6 +328,13 @@ p.mt-4.text-justify {
         {{ $isEditing ? 'Edit Signature' : 'Sign Contract' }}
     </button>
 @endif
+@if ($isCompleted)
+    <a href="{{ route('contracts.pdf-harian', $contract) }}" class="floating-sign-btn">
+        <i class="ki-outline ki-file-down"></i>
+        Download PDF
+    </a>
+@endif
+
 
 <a href="{{ url()->previous() }}" class="floating-sign-btn-2">
     <i class="ki-outline ki-arrow-right"></i>

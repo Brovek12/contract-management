@@ -69,16 +69,16 @@
         // =====================
         // Varian — Sand Monitoring
         // =====================
-        'sandmon-teknisi-1' => 'Perusahaan dengan ini menugaskan Karyawan untuk menjalankan tugasnya sebagai TECHNICIAN 1 di PT. Bukaka Teknik Utama Balikpapan dan bersedia ditempatkan di lokasi kerja site ……. dan atau seluruh area Pertamina Hulu Mahakam',
+        'sandmon-teknisi-1' => 'Perusahaan dengan ini menugaskan Karyawan untuk menjalankan tugasnya sebagai TECHNICIAN 1 di PT. Bukaka Teknik Utama Balikpapan dan bersedia ditempatkan di lokasi kerja site '. ($c->work_location ?? '................') .'. dan atau seluruh area Pertamina Hulu Mahakam',
 
-        'sandmon-teknisi-2' => 'Perusahaan dengan ini menugaskan Karyawan untuk menjalankan tugasnya sebagai TECHNICIAN 2 di PT. Bukaka Teknik Utama Balikpapan dan bersedia ditempatkan di lokasi kerja site ……. dan atau seluruh area Pertamina Hulu Mahakam',
+        'sandmon-teknisi-2' => 'Perusahaan dengan ini menugaskan Karyawan untuk menjalankan tugasnya sebagai TECHNICIAN 2 di PT. Bukaka Teknik Utama Balikpapan dan bersedia ditempatkan di lokasi kerja site '. ($c->work_location ?? '................') .'. dan atau seluruh area Pertamina Hulu Mahakam',
 
         // =====================
         // Varian — Lain-lain
         // =====================
         'pep-lokal-buny' => 'Perusahaan dengan ini menugaskan Pekerja untuk menjalankan tugasnya sebagai ' . ($c->position ?? '................') . ' di PT Bukaka Teknik Utama Tbk cabang Balikpapan dan bersedia ditempatkan diseluruh lokasi Onshore / Offshore yang ditentukan oleh User / Perusahaan.',
 
-        'sched-5-2' => 'Perusahaan dengan ini menugaskan Pekerja untuk menjalankan tugasnya sebagai ' . ($c->position ?? '................') . ' dengan Golongan ' . ($c->grade ?? '................') . ' di PT. Bukaka Teknik Utama Balikpapan dan bersedia ditempatkan di lokasi ……………..',
+        'sched-5-2' => 'Perusahaan dengan ini menugaskan Pekerja untuk menjalankan tugasnya sebagai ' . ($c->position ?? '................')  . ' di PT. Bukaka Teknik Utama Balikpapan dan bersedia ditempatkan di lokasi '. ($c->work_location ?? '................') .'.',
 
         'lawe-lawe-reguler' => 'Perusahaan dengan ini menugaskan Pekerja untuk menjalankan tugasnya sebagai ' . ($c->position ?? '................') . ' di PT Bukaka Teknik Utama Tbk cabang Balikpapan dan bersedia ditempatkan di lokasi Onshore / Offshore – User / Perusahaan.',
 

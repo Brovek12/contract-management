@@ -133,8 +133,8 @@ class Contract extends Model
         'head_qr_path',
         'stopped_at',
 
-        
-                // =====================================================
+
+        // =====================================================
         // KHUSUS HARIAN
         // =====================================================
         'work_hours',
@@ -142,6 +142,9 @@ class Contract extends Model
         'work_days',
         'off_days',
         'payment_date',
+        'work_start_time',
+        'work_end_time',
+        'has_bpjs',
 
         // =====================================================
         // CREATOR
