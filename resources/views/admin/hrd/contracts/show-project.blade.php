@@ -74,7 +74,7 @@
             height: auto !important;
             min-height: 297mm !important;
             padding: 10mm 15mm !important;
-            margin: 0 !important;
+            margin: 10px !important;
             box-shadow: none !important;
             border: none !important;
             page-break-after: always;
