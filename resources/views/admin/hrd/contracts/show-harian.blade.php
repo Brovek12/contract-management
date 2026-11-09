@@ -328,11 +328,14 @@ p.mt-4.text-justify {
         {{ $isEditing ? 'Edit Signature' : 'Sign Contract' }}
     </button>
 @endif
-@if ($isCompleted)
-    <a href="{{ route('contracts.pdf-harian', $contract) }}" class="floating-sign-btn">
-        <i class="ki-outline ki-file-down"></i>
-        Download PDF
-    </a>
+@if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
+    <button type="button"
+            id="btn-print-contract"
+            class="floating-sign-btn"
+            style="bottom: 90px;">
+        <i class="ki-outline ki-printer"></i>
+        Print / Save PDF
+    </button>
 @endif
 
 
@@ -470,6 +473,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.addEventListener('resize', function () {
         if (modal && modal.classList.contains('show')) resizeCanvas();
+    });
+});
+</script>
+@if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const btnPrint = document.getElementById('btn-print-contract');
+    if (!btnPrint) return;
+
+    btnPrint.addEventListener('click', function () {
+        // Simpan title asli
+        const originalTitle = document.title;
+        
+        // Ubah title sementara agar nama file PDF default-nya rapi
+        document.title = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
+
+        // Panggil dialog print browser
+        window.print();
+
+        // Kembalikan title setelah dialog ditutup
+        setTimeout(() => {
+            document.title = originalTitle;
+        }, 1000);
     });
 });
 </script>
