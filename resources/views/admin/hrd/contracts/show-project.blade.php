@@ -1294,20 +1294,21 @@
 </div>
 @endif
 @if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
+    {{-- Tombol Print PC --}}
     <button type="button"
             id="btn-print-pc"
-            class="floating-sign-btn d-none d-md-flex align-items-center"
+            class="floating-sign-btn d-flex align-items-center gap-2"
             style="bottom: 150px; right: 20px; background-color: #009ef7; color: white;">
-        <i class="ki-outline ki-screen"></i>
+        <i class="ki-outline ki-screen fs-4"></i>
         Print via PC
     </button>
 
-    {{-- Tombol Print Khusus HP (Tampil di Mobile) --}}
+    {{-- Tombol Print HP --}}
     <button type="button"
             id="btn-print-mobile"
-            class="floating-sign-btn d-flex d-md-none align-items-center"
-            style="bottom: 150px; right: 20px; background-color: #f1416c; color: white;">
-        <i class="ki-outline ki-phone"></i>
+            class="floating-sign-btn d-flex align-items-center gap-2"
+            style="bottom: 210px; right: 20px; background-color: #f1416c; color: white;">
+        <i class="ki-outline ki-phone fs-4"></i>
         Print via HP
     </button>
 @endif
