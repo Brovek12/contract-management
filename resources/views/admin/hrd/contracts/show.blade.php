@@ -273,7 +273,6 @@
         <strong>{{ $contract->end_date?->translatedFormat('d F Y') ?? '................' }}</strong>
     </p>
 
-    @include('partials.document-footer')
 </div>
 {{-- PAGE 1 END --}}
 
