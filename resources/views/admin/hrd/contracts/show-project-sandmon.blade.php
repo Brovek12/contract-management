@@ -132,7 +132,7 @@
             break-after: page;
 
             /* INI YANG BIKIN iOS IKUT MENGECIL */
-            transform: scale(0.7) !important;
+            /* transform: scale(0.7) !important; */
             transform-origin: top left !important;
         }
 
