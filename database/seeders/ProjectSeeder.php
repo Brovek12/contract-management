@@ -38,7 +38,7 @@ class ProjectSeeder extends Seeder
         // Existing projects
         Project::create([
             'code' => 'BTU-BPN',
-            'name' => 'Bukaka Balikpapan Brench - Office',
+            'name' => 'Bukaka Balikpapan Branch - Office',
             'location' => 'Balikpapan',
             'owner' => 'Bukaka',
             'is_active' => true,
