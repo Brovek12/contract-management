@@ -5,7 +5,7 @@
 @section('document-style')
     @include('admin.hrd.contracts.partials.show-styles-project')
 
-  <style>
+   <style>
     /* =========================================
        1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
        ========================================= */
@@ -36,9 +36,10 @@
     }
 
     /* =========================================
-       2. STYLING PRINT KHUSUS PC
+       2. STYLING PRINT KHUSUS PC (Hanya aktif jika body punya class print-mode-pc)
        ========================================= */
     @media print {
+        /* Sembunyikan UI Web untuk semua mode print */
         .floating-sign-btn,
         .floating-sign-btn-2,
         .modal,
@@ -72,7 +73,7 @@
             width: 210mm !important;
             height: auto !important;
             min-height: 297mm !important;
-            padding: 0 15mm !important;
+          padding: 0 15mm !important; 
             margin: 10px !important;
             box-shadow: none !important;
             border: none !important;
@@ -100,72 +101,35 @@
             page-break-inside: avoid !important;
         }
 
-        /* =========================================
-           KHUSUS HP / iPHONE: PAKAI SCALE + TEXT-SIZE-ADJUST
-           ========================================= */
-
-        /* Matikan auto text sizing Safari iOS (ini biang keroknya) */
-        html, body,
-        body.print-mode-hp,
-        body.print-mode-hp * {
-            -webkit-text-size-adjust: none !important;
-            -moz-text-size-adjust: none !important;
-            -ms-text-size-adjust: none !important;
-            text-size-adjust: none !important;
-        }
-
-        /* Wrapper dokumen di-scale turun. 0.7 = 70% ukuran asli.
-           Turunkan angkanya (misal 0.6 / 0.55) kalau mau lebih kecil lagi. */
+        /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
+              /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
         body.print-mode-hp .document-page {
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
-            padding: 3ch 4mm 0 4mm !important;
-            margin: 0 auto !important;
+             padding: 10mm 15mm 0 15mm !important;
+            margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
             page-break-after: always;
-
-            /* KUNCI UTAMA UNTUK iPHONE */
-            transform: scale(0.7) !important;
-            transform-origin: top left !important;
-            /* kompensasi lebar karena scale bikin ruang kosong di kanan */
-            width: 142.85% !important; /* 100 / 0.7 */
         }
 
-        /* Font dasar dibuat kecil pakai px (iOS lebih patuh px di print) */
+        /* --- TAMBAHKAN INI UNTUK MENGECILKAN FONT DI MODE HP --- */
         body.print-mode-hp .document-page,
         body.print-mode-hp .document-page p,
         body.print-mode-hp .document-page td,
         body.print-mode-hp .document-page th,
         body.print-mode-hp .document-page h4,
         body.print-mode-hp .document-page div,
-        body.print-mode-hp .document-page span,
-        body.print-mode-hp .document-page li,
-        body.print-mode-hp .document-page strong,
-        body.print-mode-hp .document-page em {
-            font-size: 7px !important;
-            line-height: 1.1 !important;
-            letter-spacing: -0.1px !important;
+        body.print-mode-hp .document-page span {
+            font-size: 9pt !important; /* Ubah angka ini jika masih kurang kecil */
+            line-height: 1.2 !important;
         }
 
+        /* Kecilkan juga judul pasal agar tidak terlalu besar */
         body.print-mode-hp .document-page .pasal-title,
         body.print-mode-hp .document-page .pasal-subtitle {
-            font-size: 8px !important;
-            line-height: 1.15 !important;
-        }
-
-        /* Table ikut mengecil */
-        body.print-mode-hp .document-page table,
-        body.print-mode-hp .document-page tr,
-        body.print-mode-hp .document-page td,
-        body.print-mode-hp .document-page th {
-            font-size: 7px !important;
-        }
-
-        /* Gambar/logo jangan sampai overflow */
-        body.print-mode-hp .document-page img {
-            max-width: 100% !important;
+            font-size: 10pt !important;
         }
 
         * {
@@ -1516,6 +1480,38 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.document-page p').forEach(function (p) {
+        if (p.classList.contains('has-lbl')) return;
+
+        // cari text node pertama yang tidak kosong
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue.trim() !== '') break;
+        }
+        if (!node) return;
+
+        const raw      = node.nodeValue;
+        const stripped = raw.replace(/^\s+/, '');
+        const m        = stripped.match(/^(\d{1,2}\.|[A-Za-z]\.|[-–•])\s+/);
+        if (!m) return;
+
+        const span = document.createElement('span');
+        span.className = 'lbl';
+        span.textContent = m[1];
+
+        const rest = document.createTextNode(stripped.slice(m[0].length));
+        node.parentNode.insertBefore(span, node);
+        node.parentNode.insertBefore(rest, node);
+        node.parentNode.removeChild(node);
+
+        p.classList.add('has-lbl');
+        if (/^[-–•]$/.test(m[1])) p.classList.add('lbl-dash');
+    });
 });
 </script>
 @endif
