@@ -4,6 +4,175 @@
 
 @section('document-style')
     @include('admin.hrd.contracts.partials.show-styles-project')
+
+<style>
+    /* =========================================
+       1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
+       ========================================= */
+    @media screen and (max-width: 768px) {
+        .document-page {
+            width: 100% !important;
+            height: auto !important;
+            min-height: auto !important;
+            padding: 15px !important;
+            font-size: 11px !important;
+            overflow-x: hidden !important;
+            margin-bottom: 15px !important;
+        }
+
+        .document-page p, .document-page td, .document-page th, .document-page h4, .document-page div {
+            font-size: 11px !important;
+            line-height: 1.3 !important;
+        }
+
+        .signature-wrapper {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+        }
+        .signature-column {
+            width: 100% !important;
+        }
+    }
+
+    /* =========================================
+       2. STYLING PRINT (PC & HP)
+       ========================================= */
+    @media print {
+
+        /* Sembunyikan UI Web untuk semua mode print */
+        .floating-sign-btn,
+        .floating-sign-btn-2,
+        .modal,
+        .modal-backdrop,
+        .swal2-container,
+        .progress,
+        [class*="show-progress"],
+        .doc-toolbar,
+        nav, header, footer, aside,
+        .btn, button,
+        .alert {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        html, body {
+            background: #fff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* =========================================
+           KHUSUS PC
+           ========================================= */
+        body.print-mode-pc @page {
+            size: A4 portrait;
+            margin: 10mm 15mm;
+        }
+
+        body.print-mode-pc .document-page {
+            width: 210mm !important;
+            height: auto !important;
+            min-height: 297mm !important;
+            padding: 0 15mm !important;
+            margin: 10px !important;
+            box-shadow: none !important;
+            border: none !important;
+            page-break-after: always;
+            page-break-inside: avoid;
+            overflow: visible !important;
+        }
+
+        body.print-mode-pc .document-page:last-child {
+            page-break-after: auto;
+        }
+
+        body.print-mode-pc table,
+        body.print-mode-pc tr,
+        body.print-mode-pc td,
+        body.print-mode-pc th,
+        body.print-mode-pc p,
+        body.print-mode-pc .pasal-title,
+        body.print-mode-pc .pasal-subtitle {
+            page-break-inside: avoid !important;
+        }
+
+        body.print-mode-pc img {
+            max-width: 100% !important;
+            page-break-inside: avoid !important;
+        }
+
+        /* =========================================
+           KHUSUS HP / iPHONE
+           ========================================= */
+
+        /* MATIKAN auto text sizing Safari iOS */
+        html, body,
+        body.print-mode-hp,
+        body.print-mode-hp * {
+            -webkit-text-size-adjust: none !important;
+            -moz-text-size-adjust: none !important;
+            -ms-text-size-adjust: none !important;
+            text-size-adjust: none !important;
+        }
+
+        /* KUNCI UTAMA: scale document-page biar mengecil di iOS */
+        body.print-mode-hp .document-page {
+            width: 142.85% !important;   /* 100 / 0.7 */
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 5mm 10mm 0 10mm !important;
+            margin: 0 auto !important;
+            box-shadow: none !important;
+            border: none !important;
+            box-sizing: border-box !important;
+            page-break-after: always;
+            break-after: page;
+
+            transform: scale(0.7) !important;
+            transform-origin: top left !important;
+        }
+
+        /* Font dasar pakai px */
+        body.print-mode-hp .document-page,
+        body.print-mode-hp .document-page p,
+        body.print-mode-hp .document-page td,
+        body.print-mode-hp .document-page th,
+        body.print-mode-hp .document-page h4,
+        body.print-mode-hp .document-page div,
+        body.print-mode-hp .document-page span,
+        body.print-mode-hp .document-page li,
+        body.print-mode-hp .document-page strong,
+        body.print-mode-hp .document-page em {
+            font-size: 7px !important;
+            line-height: 1.1 !important;
+            letter-spacing: -0.1px !important;
+        }
+
+        body.print-mode-hp .document-page .pasal-title,
+        body.print-mode-hp .document-page .pasal-subtitle {
+            font-size: 8px !important;
+            line-height: 1.15 !important;
+        }
+
+        body.print-mode-hp .document-page table,
+        body.print-mode-hp .document-page tr,
+        body.print-mode-hp .document-page td,
+        body.print-mode-hp .document-page th {
+            font-size: 7px !important;
+        }
+
+        body.print-mode-hp .document-page img {
+            max-width: 100% !important;
+        }
+
+        * {
+            color: #000 !important;
+        }
+    }
+</style>
 @endsection
 
 @section('document-content')
@@ -974,6 +1143,120 @@ SIGNATURE MODAL
             </div>
         </div>
     @endif
+    {{-- =========================================================
+    TOMBOL PRINT (PC & HP)
+========================================================= --}}
+@if (in_array($contract->status, ['complete', 'signed-head']))
+    {{-- Tombol Print PC --}}
+    <button type="button"
+            id="btn-print-pc"
+            class="floating-sign-btn d-flex align-items-center gap-2"
+            style="bottom: 150px; right: 20px; background-color: #009ef7; color: white;">
+        <i class="ki-outline ki-screen fs-4"></i>
+        Download Via PC
+    </button>
+
+    {{-- Tombol Print HP --}}
+    <button type="button"
+            id="btn-print-mobile"
+            class="floating-sign-btn d-flex align-items-center gap-2"
+            style="bottom: 210px; right: 20px; background-color: #f1416c; color: white;">
+        <i class="ki-outline ki-phone fs-4"></i>
+        Download Via HP
+    </button>
+@endif
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const btnPC = document.getElementById('btn-print-pc');
+    const btnMobile = document.getElementById('btn-print-mobile');
+    const pdfName = 'Kontrak-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
+
+    function doPrint(mode) {
+        const originalTitle = document.title;
+        document.title = pdfName;
+        document.body.classList.add('print-mode-' + mode);
+
+        if (mode === 'hp') {
+            const oldStyle = document.getElementById('force-print-hp');
+            if (oldStyle) oldStyle.remove();
+
+            const style = document.createElement('style');
+            style.id = 'force-print-hp';
+            style.innerHTML = `
+                @media print {
+                    html, body, body * {
+                        -webkit-text-size-adjust: none !important;
+                        text-size-adjust: none !important;
+                    }
+                    body.print-mode-hp .document-page {
+                        transform: scale(0.7) !important;
+                        transform-origin: top left !important;
+                        width: 142.85% !important;
+                        min-height: 0 !important;
+                        padding: 5mm 10mm 0 10mm !important;
+                        margin: 0 auto !important;
+                        box-sizing: border-box !important;
+                        page-break-after: always;
+                        break-after: page;
+                    }
+                    body.print-mode-hp .document-page,
+                    body.print-mode-hp .document-page * {
+                        font-size: 7px !important;
+                        line-height: 1.1 !important;
+                    }
+                    body.print-mode-hp .document-page .pasal-title,
+                    body.print-mode-hp .document-page .pasal-subtitle {
+                        font-size: 8px !important;
+                        line-height: 1.15 !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        const cleanup = () => {
+            document.body.classList.remove('print-mode-' + mode);
+            document.title = originalTitle;
+            window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+
+        setTimeout(() => window.print(), 600);
+    }
+
+    if (btnPC) {
+        btnPC.addEventListener('click', function () {
+            doPrint('pc');
+        });
+    }
+
+    if (btnMobile) {
+        btnMobile.addEventListener('click', function () {
+            Swal.fire({
+                icon: 'info',
+                title: 'Print / Save PDF',
+                html: `
+                    <div style="text-align:left; font-size:14px; line-height:1.6;">
+                        Di dialog berikutnya, pastikan Anda memilih:
+                        <ul style="padding-left:18px; margin:8px 0;">
+                            <li><b>Simpan sebagai PDF</b></li>
+                            <li>Kertas <b>A4</b></li>
+                        </ul>
+                    </div>
+                `,
+                confirmButtonText: 'Lanjut Print',
+                showCancelButton: true,
+                cancelButtonText: 'Batal',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    doPrint('hp');
+                }
+            });
+        });
+    }
+});
+</script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
