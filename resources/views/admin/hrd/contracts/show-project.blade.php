@@ -104,13 +104,15 @@
         /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
               /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
         body.print-mode-hp .document-page {
-            width: 100% !important;
+            width: 210mm !important;
             height: auto !important;
-            min-height: auto !important;
-             padding: 10mm 15mm 0 15mm !important;
-            margin: 0 !important;
+            min-height: 0 !important;
+            padding: 10mm 15mm 0 15mm !important;
+            margin: 0 auto !important;
             box-shadow: none !important;
             border: none !important;
+            box-sizing: border-box !important;
+            break-after: page;
             page-break-after: always;
         }
 
