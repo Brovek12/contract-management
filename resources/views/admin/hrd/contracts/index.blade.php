@@ -551,11 +551,13 @@
 
                                                 {{-- Form tersembunyi Stop --}}
                                                 {{-- Form tersembunyi Stop --}}
-                                                <form id="stop-form-{{ $item->id }}"
-                                                    action="{{ route('contracts.stop', $item->id) }}" method="POST"
-                                                    style="display:none;">
+                                               <form id="stop-form-{{ $contract->id }}" action="{{ route('...stop', $contract->id) }}" method="POST" style="display:none;">
                                                     @csrf
-                                                    @method('PUT') <!-- TAMBAHKAN INI -->
+                                                    @method('PATCH') {{-- sesuaikan dengan route Anda --}}
+
+                                                    {{-- hidden input untuk alasan & tanggal --}}
+                                                    <input type="hidden" name="stop_reason" value="">
+                                                    <input type="hidden" name="stopped_at" value="">
                                                 </form>
 
                                                 {{-- Form tersembunyi delete --}}
@@ -1121,25 +1123,63 @@
             });
         }
 
-        function confirmStop(id) {
-            Swal.fire({
-                title: 'Hentikan Kontrak?',
-                text: 'Kontrak ini akan dihentikan (Stop) dan tidak bisa dilanjutkan kembali.',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: 'Ya, Hentikan',
-                cancelButtonText: 'Batal',
-                customClass: {
-                    confirmButton: 'btn btn-danger',
-                    cancelButton: 'btn btn-light'
-                },
-                buttonsStyling: false
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('stop-form-' + id).submit();
-                }
-            });
+       function confirmStop(id) {
+    Swal.fire({
+        title: 'Hentikan Kontrak?',
+        html: `
+            <div style="text-align:left; font-size:14px; line-height:1.6;">
+                <p style="margin-bottom:10px;">Kontrak ini akan dihentikan (Stop) dan tidak bisa dilanjutkan kembali.</p>
+
+                <label style="font-weight:600; display:block; margin-bottom:4px;">Alasan Penghentian</label>
+                <select id="swal-stop-reason" class="form-select form-select-sm" style="width:100%; margin-bottom:12px;">
+                    <option value="">-- Pilih Alasan --</option>
+                    <option value="meninggal_dunia">Meninggal Dunia</option>
+                    <option value="resign">Resign</option>
+                    <option value="phk">PHK</option>
+                    <option value="naik_pkwtt">Naik PKWTT</option>
+                </select>
+
+                <label style="font-weight:600; display:block; margin-bottom:4px;">Tanggal Penghentian</label>
+                <input type="date" id="swal-stop-date" class="form-control form-control-sm" style="width:100%;">
+            </div>
+        `,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Hentikan',
+        cancelButtonText: 'Batal',
+        customClass: {
+            confirmButton: 'btn btn-danger',
+            cancelButton: 'btn btn-light'
+        },
+        buttonsStyling: false,
+        focusConfirm: false,
+        preConfirm: () => {
+            const reason = document.getElementById('swal-stop-reason').value;
+            const date   = document.getElementById('swal-stop-date').value;
+
+            if (!reason) {
+                Swal.showValidationMessage('Alasan penghentian wajib dipilih.');
+                return false;
+            }
+            if (!date) {
+                Swal.showValidationMessage('Tanggal penghentian wajib diisi.');
+                return false;
+            }
+
+            return { reason, date };
         }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const form = document.getElementById('stop-form-' + id);
+
+            // isi hidden input sebelum submit
+            form.querySelector('input[name="stop_reason"]').value = result.value.reason;
+            form.querySelector('input[name="stopped_at"]').value  = result.value.date;
+
+            form.submit();
+        }
+    });
+}
 
         $('#btnExportExcel').on('click', function () {
             var params = new URLSearchParams({

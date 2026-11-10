@@ -132,6 +132,7 @@ class Contract extends Model
         'head_signed_at',
         'head_qr_path',
         'stopped_at',
+        'stop_reason',
 
 
         // =====================================================

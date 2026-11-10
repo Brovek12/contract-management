@@ -830,20 +830,28 @@ public function edit(Contract $contract)
             return back()->with('ERR', 'Gagal Menyelesaikan Kontrak: ' . $e->getMessage());
         }
     }
-    public function stop(Contract $contract)
+public function stop(Request $request, Contract $contract)
 {
     try {
         if ($contract->status !== 'signed') {
             return back()->with('ERR', 'Hanya kontrak yang sudah ditandatangani yang bisa di-stop.');
         }
 
+        $validated = $request->validate([
+            'stop_reason' => 'required|in:meninggal_dunia,resign,phk,naik_pkwtt',
+            'stopped_at'  => 'required|date',
+        ]);
+
         $contract->update([
-            'status'     => 'stop',
-            'stopped_at' => now(),
+            'status'      => 'stop',
+            'stop_reason' => $validated['stop_reason'],
+            'stopped_at'  => $validated['stopped_at'],
         ]);
 
         return back()->with('OK', 'Kontrak Berhasil Di-stop / Diselesaikan.');
 
+    } catch (\Illuminate\Validation\ValidationException $e) {
+        return back()->with('ERR', 'Data tidak valid: ' . $e->validator->errors()->first());
     } catch (\Exception $e) {
         return back()->with('ERR', 'Gagal Menyelesaikan Kontrak: ' . $e->getMessage());
     }
