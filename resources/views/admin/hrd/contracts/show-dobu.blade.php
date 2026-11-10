@@ -1134,50 +1134,13 @@ SIGNATURE MODAL
 document.addEventListener('DOMContentLoaded', function () {
     const btnPC = document.getElementById('btn-print-pc');
     const btnMobile = document.getElementById('btn-print-mobile');
-    const pdfName = 'Kontrak-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
+    const pdfName = 'Kontrak-Sandmon-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
 
+    // Fungsi pembantu untuk print dan reset class
     function doPrint(mode) {
         const originalTitle = document.title;
         document.title = pdfName;
         document.body.classList.add('print-mode-' + mode);
-
-        if (mode === 'hp') {
-            const oldStyle = document.getElementById('force-print-hp');
-            if (oldStyle) oldStyle.remove();
-
-            const style = document.createElement('style');
-            style.id = 'force-print-hp';
-            style.innerHTML = `
-                @media print {
-                    html, body, body * {
-                        -webkit-text-size-adjust: none !important;
-                        text-size-adjust: none !important;
-                    }
-                    body.print-mode-hp .document-page {
-                        transform: scale(0.7) !important;
-                        transform-origin: top left !important;
-                        width: 142.85% !important;
-                        min-height: 0 !important;
-                        padding: 5mm 10mm 0 10mm !important;
-                        margin: 0 auto !important;
-                        box-sizing: border-box !important;
-                        page-break-after: always;
-                        break-after: page;
-                    }
-                    body.print-mode-hp .document-page,
-                    body.print-mode-hp .document-page * {
-                        font-size: 7px !important;
-                        line-height: 1.1 !important;
-                    }
-                    body.print-mode-hp .document-page .pasal-title,
-                    body.print-mode-hp .document-page .pasal-subtitle {
-                        font-size: 8px !important;
-                        line-height: 1.15 !important;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-        }
 
         const cleanup = () => {
             document.body.classList.remove('print-mode-' + mode);
@@ -1189,12 +1152,14 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => window.print(), 600);
     }
 
+    // 1. Tombol Print PC
     if (btnPC) {
         btnPC.addEventListener('click', function () {
             doPrint('pc');
         });
     }
 
+    // 2. Tombol Print HP
     if (btnMobile) {
         btnMobile.addEventListener('click', function () {
             Swal.fire({
