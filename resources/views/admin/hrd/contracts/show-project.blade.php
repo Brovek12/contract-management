@@ -1330,7 +1330,7 @@
     </div>
 </div>
 @endif
-@if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
+@if (in_array($contract->status, [ 'complete', 'signed-head']))
     {{-- Tombol Print PC --}}
     <button type="button"
             id="btn-print-pc"
@@ -1423,7 +1423,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 </script>
-@if (in_array($contract->status, ['signed-hrd', 'complete', 'signed-head']))
+@if (in_array($contract->status, [ 'complete', 'signed-head']))
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const btnPC = document.getElementById('btn-print-pc');
