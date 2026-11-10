@@ -152,6 +152,13 @@
         page-break-after: always;
     }
 }
+@media print {
+    body.print-mode-hp::before {
+        content: "MODE HP AKTIF";
+        position: fixed; top: 0; left: 0;
+        font-size: 14pt; color: red !important;
+    }
+}
     }
 </style>
 @endsection
@@ -1448,22 +1455,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const pdfName = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
 
     // Fungsi pembantu untuk print dan reset class
-    function doPrint(mode) {
-        const originalTitle = document.title;
-        document.title = pdfName;
-        
-        // Tambahkan class ke body
-        document.body.classList.add('print-mode-' + mode);
+   function doPrint(mode) {
+    const originalTitle = document.title;
+    document.title = pdfName;
+    document.body.classList.add('print-mode-' + mode);
 
-        // Beri waktu sedikit agar browser render ulang layout sebelum print
-        setTimeout(() => {
-            window.print();
-            
-            // Hapus class setelah print dialog ditutup
-            document.body.classList.remove('print-mode-' + mode);
-            document.title = originalTitle;
-        }, 250);
-    }
+    const cleanup = () => {
+        document.body.classList.remove('print-mode-' + mode);
+        document.title = originalTitle;
+        window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+
+    setTimeout(() => window.print(), 400);
+}
 
     // 1. Tombol Print PC
     if (btnPC) {
