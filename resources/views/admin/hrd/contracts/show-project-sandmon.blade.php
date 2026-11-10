@@ -1161,45 +1161,6 @@ document.addEventListener('DOMContentLoaded', function () {
         document.title = pdfName;
         document.body.classList.add('print-mode-' + mode);
 
-        // ---- INJECT STYLE PAKSA KHUSUS HP ----
-        // Ini dipasang paling akhir supaya tidak mungkin diabaikan Safari iOS
-        if (mode === 'hp') {
-            const oldStyle = document.getElementById('force-print-hp');
-            if (oldStyle) oldStyle.remove();
-
-            const style = document.createElement('style');
-            style.id = 'force-print-hp';
-            style.innerHTML = `
-                @media print {
-                    html, body, body * {
-                        -webkit-text-size-adjust: none !important;
-                        text-size-adjust: none !important;
-                    }
-                    body.print-mode-hp .document-page {
-                        transform-origin: top left !important;
-                        width: 142.85% !important;
-                        min-height: 0 !important;
-                        padding: 5mm 10mm 0 10mm !important;
-                        margin: 0 auto !important;
-                        box-sizing: border-box !important;
-                        page-break-after: always;
-                        break-after: page;
-                    }
-                    body.print-mode-hp .document-page,
-                    body.print-mode-hp .document-page * {
-                        font-size: 7px !important;
-                        line-height: 1.1 !important;
-                    }
-                    body.print-mode-hp .document-page .pasal-title,
-                    body.print-mode-hp .document-page .pasal-subtitle {
-                        font-size: 8px !important;
-                        line-height: 1.15 !important;
-                    }
-                }
-            `;
-            document.head.appendChild(style);
-        }
-
         const cleanup = () => {
             document.body.classList.remove('print-mode-' + mode);
             document.title = originalTitle;
