@@ -285,7 +285,24 @@
         'contract' => $contract,
         'type'     => $type,
     ])
-
+ <table class="paraf-table">
+        <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
+        <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
+        <tr>
+            <td class="paraf-box">
+                @if ($contract->employee_signature)
+                    <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image" alt="Employee Signature">
+                @endif
+            </td>
+            <td class="paraf-box-hrd">
+                @if ($contract->hrd_qr_path)
+                    <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3" alt="QR HRD Approval">
+                @else
+                    <div class="text-muted fs-8">Belum di-approve</div>
+                @endif
+            </td>
+        </tr>
+    </table>
 </div>
 {{-- PAGE 1 END --}}
 
@@ -328,9 +345,25 @@
     <p>5. Gaji dibayarkan pada tanggal 09 setiap bulannya. Apabila tanggal 09 jatuh di Hari Libur, Maka Tanggal Penggajian akan dimajukan Dengan perhitungan satu periode timesheet dari lapangan yang telah di setujui. Apabila pembayaran gaji mengalami keterlambatan maka perusahaan akan mendapatkan sanksi terkait keterlambatan pembayaran gaji sesuai dengan Peraturan Pemerintah Nomor 36 Tahun 2021 (MOU Pasal 5 Point 3)</p>
 
    
+ <table class="paraf-table">
+        <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
+        <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
+        <tr>
+            <td class="paraf-box">
+                @if ($contract->employee_signature)
+                    <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image" alt="Employee Signature">
+                @endif
+            </td>
+            <td class="paraf-box-hrd">
+                @if ($contract->hrd_qr_path)
+                    <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3" alt="QR HRD Approval">
+                @else
+                    <div class="text-muted fs-8">Belum di-approve</div>
+                @endif
+            </td>
+        </tr>
+    </table>
 
-
-    @include('partials.document-footer')
 </div>
 {{-- PAGE 3 END --}}
 
@@ -359,7 +392,7 @@
         'type'     => $type,
     ])
 
-    {{-- <table class="paraf-table">
+    <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
         <tr>
@@ -376,9 +409,8 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
 </div>
 {{-- PAGE 5 END --}}
 
@@ -452,7 +484,7 @@
     <p class="indent-2">- Pelanggaran ke-3: Surat Peringatan Kedua (SP II)</p>
     <p class="indent-2">- Pelanggaran ke-4: Surat Peringatan Ketiga (SP III)</p>
 
-    {{-- <table class="paraf-table">
+    <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
         <tr>
@@ -469,9 +501,9 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
+  
 </div>
 {{-- PAGE 6 END --}}
 
@@ -537,7 +569,7 @@
     <p>3. Khusus untuk jenis pelanggaran yang diklasifikasikan sebagai Pelanggaran Mendesak, Perusahaan berhak menjatuhkan sanksi Pemutusan Hubungan Kerja (PHK) secara langsung tanpa melalui tahapan pemberian Surat Peringatan secara berturut-turut, sebagaimana diatur dalam Pasal 52 ayat (2) Peraturan Pemerintah No. 35 Tahun 2021.</p>
     <p>4. Khusus sanksi PHK atas pelanggaran berulang dan atau pelanggaran berat-mendesak, maka Perusahaan tidak berkewajiban membayarkan ganti rugi sisa masa kontrak sebagaimana dimaksud dalam Pasal 62 Undang-Undang Nomor 13 Tahun 2003.</p>
 
-    {{-- <table class="paraf-table">
+    <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
         <tr>
@@ -554,9 +586,8 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
 </div>
 {{-- PAGE 8 END --}}
 
@@ -613,7 +644,7 @@
     <p class="indent-2">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi fatalitas, kebakaran, ledakan, atau pelanggaran K3 berat: Pemutusan Hubungan Kerja (PHK)</p>
 
 
-    {{-- <table class="paraf-table">
+    <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
         <tr>
@@ -630,9 +661,8 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
 </div>
 {{-- PAGE 9 END --}}
 
@@ -686,7 +716,7 @@
     <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
 
     
-{{-- 
+
     <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
@@ -704,9 +734,9 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
+    {{-- @include('partials.document-footer') --}}
 </div>
 {{-- PAGE 11 END --}}
 
@@ -758,7 +788,7 @@
     <p class="indent-2">Pelanggaran ke-1: Skorsing maksimal 2 (dua) minggu</p>
     <p class="indent-2">Pelanggaran ke-2: PHK</p>
 
-    {{-- <table class="paraf-table">
+    <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
         <tr>
@@ -775,9 +805,9 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
+    {{-- @include('partials.document-footer') --}}
 </div>
 {{-- PAGE 12 END --}}
 
@@ -827,7 +857,7 @@
 
     <p>1. Karyawan mengajukan pengunduran diri. pengunduran diri atau yang dikualifikasikan mengundurkan diri maka Karyawan tidak berhak menuntut ganti rugi dan hanya akan menerima pendapatan sampai saat tanggal pemutusan Perjanjian Kerja Waktu Tertentu ini.</p>
 
-    {{-- <table class="paraf-table">
+    <table class="paraf-table">
         <tr><td colspan="2" class="paraf-title">Paraf</td></tr>
         <tr><td class="paraf-title">Karyawan</td><td class="paraf-title">HRD</td></tr>
         <tr>
@@ -844,9 +874,9 @@
                 @endif
             </td>
         </tr>
-    </table> --}}
+    </table>
 
-    @include('partials.document-footer')
+    {{-- @include('partials.document-footer') --}}
 </div>
 {{-- PAGE 13 END --}}
 
