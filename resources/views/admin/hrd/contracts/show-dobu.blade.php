@@ -36,10 +36,9 @@
     }
 
     /* =========================================
-       2. STYLING PRINT (PC & HP)
+       2. STYLING PRINT KHUSUS PC (Hanya aktif jika body punya class print-mode-pc)
        ========================================= */
     @media print {
-
         /* Sembunyikan UI Web untuk semua mode print */
         .floating-sign-btn,
         .floating-sign-btn-2,
@@ -64,9 +63,7 @@
             print-color-adjust: exact !important;
         }
 
-        /* =========================================
-           KHUSUS PC
-           ========================================= */
+        /* KHUSUS PC: Set kertas A4 */
         body.print-mode-pc @page {
             size: A4 portrait;
             margin: 10mm 15mm;
@@ -76,7 +73,7 @@
             width: 210mm !important;
             height: auto !important;
             min-height: 297mm !important;
-            padding: 0 15mm !important;
+          padding: 0 15mm !important; 
             margin: 10px !important;
             box-shadow: none !important;
             border: none !important;
@@ -89,12 +86,12 @@
             page-break-after: auto;
         }
 
-        body.print-mode-pc table,
-        body.print-mode-pc tr,
-        body.print-mode-pc td,
-        body.print-mode-pc th,
-        body.print-mode-pc p,
-        body.print-mode-pc .pasal-title,
+        body.print-mode-pc table, 
+        body.print-mode-pc tr, 
+        body.print-mode-pc td, 
+        body.print-mode-pc th, 
+        body.print-mode-pc p, 
+        body.print-mode-pc .pasal-title, 
         body.print-mode-pc .pasal-subtitle {
             page-break-inside: avoid !important;
         }
@@ -104,68 +101,35 @@
             page-break-inside: avoid !important;
         }
 
-        /* =========================================
-           KHUSUS HP / iPHONE
-           ========================================= */
-
-        /* MATIKAN auto text sizing Safari iOS */
-        html, body,
-        body.print-mode-hp,
-        body.print-mode-hp * {
-            -webkit-text-size-adjust: none !important;
-            -moz-text-size-adjust: none !important;
-            -ms-text-size-adjust: none !important;
-            text-size-adjust: none !important;
-        }
-
-        /* KUNCI UTAMA: scale document-page biar mengecil di iOS */
+        /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
+              /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
         body.print-mode-hp .document-page {
-            width: 142.85% !important;   /* 100 / 0.7 */
+            width: 100% !important;
             height: auto !important;
-            min-height: 0 !important;
-            padding: 5mm 10mm 0 10mm !important;
-            margin: 0 auto !important;
+            min-height: auto !important;
+             padding: 10mm 15mm 0 15mm !important;
+            margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
-            box-sizing: border-box !important;
             page-break-after: always;
-            break-after: page;
-
-            transform: scale(0.7) !important;
-            transform-origin: top left !important;
         }
 
-        /* Font dasar pakai px */
+        /* --- TAMBAHKAN INI UNTUK MENGECILKAN FONT DI MODE HP --- */
         body.print-mode-hp .document-page,
         body.print-mode-hp .document-page p,
         body.print-mode-hp .document-page td,
         body.print-mode-hp .document-page th,
         body.print-mode-hp .document-page h4,
         body.print-mode-hp .document-page div,
-        body.print-mode-hp .document-page span,
-        body.print-mode-hp .document-page li,
-        body.print-mode-hp .document-page strong,
-        body.print-mode-hp .document-page em {
-            font-size: 7px !important;
-            line-height: 1.1 !important;
-            letter-spacing: -0.1px !important;
+        body.print-mode-hp .document-page span {
+            font-size: 9pt !important; /* Ubah angka ini jika masih kurang kecil */
+            line-height: 1.2 !important;
         }
 
+        /* Kecilkan juga judul pasal agar tidak terlalu besar */
         body.print-mode-hp .document-page .pasal-title,
         body.print-mode-hp .document-page .pasal-subtitle {
-            font-size: 8px !important;
-            line-height: 1.15 !important;
-        }
-
-        body.print-mode-hp .document-page table,
-        body.print-mode-hp .document-page tr,
-        body.print-mode-hp .document-page td,
-        body.print-mode-hp .document-page th {
-            font-size: 7px !important;
-        }
-
-        body.print-mode-hp .document-page img {
-            max-width: 100% !important;
+            font-size: 10pt !important;
         }
 
         * {
