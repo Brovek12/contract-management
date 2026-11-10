@@ -104,15 +104,13 @@
         /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
               /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
         body.print-mode-hp .document-page {
-            width: 210mm !important;
+            width: 100% !important;
             height: auto !important;
-            min-height: 0 !important;
-            padding: 10mm 15mm 0 15mm !important;
-            margin: 0 auto !important;
+            min-height: auto !important;
+             padding: 10mm 15mm 0 15mm !important;
+            margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
-            box-sizing: border-box !important;
-            break-after: page;
             page-break-after: always;
         }
 
@@ -137,28 +135,6 @@
         * {
             color: #000 !important;
         }
-         @media print {
-    body.print-mode-hp .document-page {
-        width: 210mm !important;
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: 270mm !important;     /* sisakan ruang untuk footer iOS */
-        padding: 8mm 15mm 0 15mm !important;
-        margin: 0 !important;
-        overflow: hidden !important;
-        box-sizing: border-box !important;
-        zoom: 0.92;                        /* skala sedikit, cukup untuk memuat paraf */
-        break-after: page;
-        page-break-after: always;
-    }
-}
-@media print {
-    body.print-mode-hp::before {
-        content: "MODE HP AKTIF";
-        position: fixed; top: 0; left: 0;
-        font-size: 14pt; color: red !important;
-    }
-}
     }
 </style>
 @endsection
@@ -1455,7 +1431,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const pdfName = 'Kontrak-Project-{{ $contract->contract_number }}-{{ $contract->employee_name }}';
 
     // Fungsi pembantu untuk print dan reset class
-   function doPrint(mode) {
+    function doPrint(mode) {
     const originalTitle = document.title;
     document.title = pdfName;
     document.body.classList.add('print-mode-' + mode);
@@ -1467,7 +1443,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     window.addEventListener('afterprint', cleanup);
 
-    setTimeout(() => window.print(), 400);
+    setTimeout(() => window.print(), 600);
 }
 
     // 1. Tombol Print PC
