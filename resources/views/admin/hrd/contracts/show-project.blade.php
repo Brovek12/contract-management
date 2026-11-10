@@ -5,7 +5,7 @@
 @section('document-style')
     @include('admin.hrd.contracts.partials.show-styles-project')
 
-   <style>
+  <style>
     /* =========================================
        1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
        ========================================= */
@@ -36,10 +36,9 @@
     }
 
     /* =========================================
-       2. STYLING PRINT KHUSUS PC (Hanya aktif jika body punya class print-mode-pc)
+       2. STYLING PRINT KHUSUS PC
        ========================================= */
     @media print {
-        /* Sembunyikan UI Web untuk semua mode print */
         .floating-sign-btn,
         .floating-sign-btn-2,
         .modal,
@@ -102,44 +101,71 @@
         }
 
         /* =========================================
-           KHUSUS HP: Diperkecil lagi
+           KHUSUS HP / iPHONE: PAKAI SCALE + TEXT-SIZE-ADJUST
            ========================================= */
+
+        /* Matikan auto text sizing Safari iOS (ini biang keroknya) */
+        html, body,
+        body.print-mode-hp,
+        body.print-mode-hp * {
+            -webkit-text-size-adjust: none !important;
+            -moz-text-size-adjust: none !important;
+            -ms-text-size-adjust: none !important;
+            text-size-adjust: none !important;
+        }
+
+        /* Wrapper dokumen di-scale turun. 0.7 = 70% ukuran asli.
+           Turunkan angkanya (misal 0.6 / 0.55) kalau mau lebih kecil lagi. */
         body.print-mode-hp .document-page {
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
-            padding: 4ch 6mm 0 6mm !important; /* padding kiri-kanan dirapatkan */
-            margin: 0 !important;
+            padding: 3ch 4mm 0 4mm !important;
+            margin: 0 auto !important;
             box-shadow: none !important;
             border: none !important;
             page-break-after: always;
+
+            /* KUNCI UTAMA UNTUK iPHONE */
+            transform: scale(0.7) !important;
+            transform-origin: top left !important;
+            /* kompensasi lebar karena scale bikin ruang kosong di kanan */
+            width: 142.85% !important; /* 100 / 0.7 */
         }
 
-        /* Font diperkecil dari 8pt -> 7pt */
+        /* Font dasar dibuat kecil pakai px (iOS lebih patuh px di print) */
         body.print-mode-hp .document-page,
         body.print-mode-hp .document-page p,
         body.print-mode-hp .document-page td,
         body.print-mode-hp .document-page th,
         body.print-mode-hp .document-page h4,
         body.print-mode-hp .document-page div,
-        body.print-mode-hp .document-page span {
-            font-size: 7pt !important;
+        body.print-mode-hp .document-page span,
+        body.print-mode-hp .document-page li,
+        body.print-mode-hp .document-page strong,
+        body.print-mode-hp .document-page em {
+            font-size: 7px !important;
+            line-height: 1.1 !important;
+            letter-spacing: -0.1px !important;
+        }
+
+        body.print-mode-hp .document-page .pasal-title,
+        body.print-mode-hp .document-page .pasal-subtitle {
+            font-size: 8px !important;
             line-height: 1.15 !important;
         }
 
-        /* Judul pasal diperkecil dari 9pt -> 8pt */
-        body.print-mode-hp .document-page .pasal-title,
-        body.print-mode-hp .document-page .pasal-subtitle {
-            font-size: 8pt !important;
-            line-height: 1.2 !important;
-        }
-
-        /* Table di mode HP ikut mengecil */
+        /* Table ikut mengecil */
         body.print-mode-hp .document-page table,
         body.print-mode-hp .document-page tr,
         body.print-mode-hp .document-page td,
         body.print-mode-hp .document-page th {
-            font-size: 7pt !important;
+            font-size: 7px !important;
+        }
+
+        /* Gambar/logo jangan sampai overflow */
+        body.print-mode-hp .document-page img {
+            max-width: 100% !important;
         }
 
         * {
