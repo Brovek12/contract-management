@@ -1337,7 +1337,7 @@
             class="floating-sign-btn d-flex align-items-center gap-2"
             style="bottom: 150px; right: 20px; background-color: #009ef7; color: white;">
         <i class="ki-outline ki-screen fs-4"></i>
-        Print via PC
+       Download Via PC
     </button>
 
     {{-- Tombol Print HP --}}
@@ -1346,7 +1346,7 @@
             class="floating-sign-btn d-flex align-items-center gap-2"
             style="bottom: 210px; right: 20px; background-color: #f1416c; color: white;">
         <i class="ki-outline ki-phone fs-4"></i>
-        Print via HP
+        Download Via HP
     </button>
 @endif
 
