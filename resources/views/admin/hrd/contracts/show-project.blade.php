@@ -137,6 +137,21 @@
         * {
             color: #000 !important;
         }
+         @media print {
+    body.print-mode-hp .document-page {
+        width: 210mm !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 270mm !important;     /* sisakan ruang untuk footer iOS */
+        padding: 8mm 15mm 0 15mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        zoom: 0.92;                        /* skala sedikit, cukup untuk memuat paraf */
+        break-after: page;
+        page-break-after: always;
+    }
+}
     }
 </style>
 @endsection
