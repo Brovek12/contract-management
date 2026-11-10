@@ -123,6 +123,7 @@ return new class extends Migration
                 'signed-head',
                 'complete',
                 'expired',
+                'stop',
             ])->default('draft');
 
 

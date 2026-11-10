@@ -832,10 +832,7 @@ public function edit(Contract $contract)
     }
 public function stop(Request $request, Contract $contract)
 {
-    try {
-        if ($contract->status !== 'signed') {
-            return back()->with('ERR', 'Hanya kontrak yang sudah ditandatangani yang bisa di-stop.');
-        }
+    try {   
 
         $validated = $request->validate([
             'stop_reason' => 'required|in:meninggal_dunia,resign,phk,naik_pkwtt',

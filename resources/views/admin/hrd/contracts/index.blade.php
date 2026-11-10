@@ -501,7 +501,7 @@
                                                                 @endif
 
                                                                 {{-- Stop Contract hanya muncul jika belum complete/stop --}}
-                                                                @if(!in_array($item->status, ['signed-head', 'stop']))
+                                                               
                                                                     <li>
                                                                         <a class="dropdown-item text-danger" href="javascript:void(0)"
                                                                             onclick="confirmStop({{ $item->id }})">
@@ -509,7 +509,6 @@
                                                                             Stop Contract
                                                                         </a>
                                                                     </li>
-                                                                @endif
                                                             @endcan
 
                                                             {{-- Aksi status (Send / Approve HRD / Approve GM) --}}
@@ -551,9 +550,9 @@
 
                                                 {{-- Form tersembunyi Stop --}}
                                                 {{-- Form tersembunyi Stop --}}
-                                               <form id="stop-form-{{ $contract->id }}" action="{{ route('...stop', $contract->id) }}" method="POST" style="display:none;">
+                                               <form id="stop-form-{{ $item->id }}" action="{{ route('contracts.stop', $item->id) }}" method="POST" style="display:none;">
                                                     @csrf
-                                                    @method('PATCH') {{-- sesuaikan dengan route Anda --}}
+                                                 @method('PUT')
 
                                                     {{-- hidden input untuk alasan & tanggal --}}
                                                     <input type="hidden" name="stop_reason" value="">

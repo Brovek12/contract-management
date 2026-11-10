@@ -271,11 +271,12 @@ class UserController extends Controller
     }
 
     public function getUserContracts($id)
-    {
-        $contracts = Contract::where('user_id', $id)
-            ->orderBy('start_date', 'desc')
-            ->get();
+{
+    $contracts = Contract::with('project')
+        ->where('user_id', $id)
+        ->orderBy('start_date', 'desc')
+        ->get();
 
-        return response()->json($contracts);
-    }
+    return response()->json($contracts);
+}
 }

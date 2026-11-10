@@ -203,16 +203,20 @@
                 <!-- Tabel Kontrak -->
                 <div class="table-responsive" id="trackTableWrapper">
                     <table class="table table-bordered table-striped align-middle">
-                        <thead class="bg-light">
-                            <tr>
-                                <th>No</th>
-                                <th>No. Kontrak</th>
-                                <th>Posisi / Judul</th>
-                                <th>Tanggal Mulai</th>
-                                <th>Tanggal Berakhir</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
+                       <thead class="bg-light">
+    <tr>
+        <th class="text-center">#</th>
+        <th>No. Kontrak</th>
+        <th>Judul / Posisi</th>
+        <th>Departemen</th>
+        <th>Customer</th>
+        <th>Nama Project</th>
+        <th>Lokasi</th>
+        <th class="text-center">Mulai</th>
+        <th class="text-center">Berakhir</th>
+        <th class="text-center">Status</th>
+    </tr>
+</thead>
                         <tbody id="trackTableBody">
                             <!-- Data diisi via AJAX -->
                         </tbody>
@@ -259,28 +263,42 @@ $(document).on('click', '.btn-view-contracts', function () {
                 return;
             }
 
-            let html = '';
-            $.each(data, function (index, contract) {
-                // Format tanggal (Jika null, tampilkan '-')
-                let startDate = contract.start_date ? new Date(contract.start_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
-                let endDate = contract.end_date ? new Date(contract.end_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
-                
-                // Badge Status
-                let statusBadge = contract.status === 'signed-head' ? 'badge-light-success' : (contract.status === 'draft' ? 'badge-light-secondary' : 'badge-light-warning');
-                
-                html += `
-                    <tr>
-                        <td class="text-center">${index + 1}</td>
-                        <td><strong>${contract.contract_number || '-'}</strong></td>
-                        <td>${contract.title || '-'} <br> <small class="text-muted">${contract.position || '-'}</small></td>
-                        <td class="text-center">${startDate}</td>
-                        <td class="text-center">${endDate}</td>
-                        <td class="text-center"><span class="badge ${statusBadge}">${contract.status}</span></td>
-                    </tr>
-                `;
-            });
+           let html = '';
+$.each(data, function (index, contract) {
+    // Format tanggal
+    let startDate = contract.start_date ? new Date(contract.start_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
+    let endDate   = contract.end_date   ? new Date(contract.end_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
 
-            $('#trackTableBody').html(html);
+    // Badge Status
+    let statusBadge = contract.status === 'signed-head'
+        ? 'badge-light-success'
+        : (contract.status === 'draft' ? 'badge-light-secondary' : 'badge-light-warning');
+
+    // Data dari relasi project
+    const project = contract.project || {};
+    const customer      = project.owner        || '-';
+    const projectName   = project.name         || '-';
+    const projectCode   = project.code         || '-';
+    const projectLoc    = contract.work_location || project.location || '-';
+    const department    = contract.department  || '-';
+
+    html += `
+        <tr>
+            <td class="text-center">${index + 1}</td>
+            <td><strong>${contract.contract_number || '-'}</strong></td>
+            <td>${contract.title || '-'} <br> <small class="text-muted">${contract.position || '-'}</small></td>
+            <td>${department}</td>
+            <td>${customer}</td>
+            <td>${projectName} <br> <small class="text-muted">${projectCode}</small></td>
+            <td>${projectLoc}</td>
+            <td class="text-center">${startDate}</td>
+            <td class="text-center">${endDate}</td>
+            <td class="text-center"><span class="badge ${statusBadge}">${contract.status}</span></td>
+        </tr>
+    `;
+});
+
+$('#trackTableBody').html(html);
         },
         error: function () {
             $('#trackLoader').addClass('d-none');
