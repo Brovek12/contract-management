@@ -1176,7 +1176,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         text-size-adjust: none !important;
                     }
                     body.print-mode-hp .document-page {
-                        transform: scale(0.7) !important;
                         transform-origin: top left !important;
                         width: 142.85% !important;
                         min-height: 0 !important;
