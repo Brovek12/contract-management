@@ -107,7 +107,7 @@
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
-             padding: 10mm 15mm 0 15mm !important;
+             padding: 5ch 10mm 0 10mm !important;
             margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
@@ -122,14 +122,14 @@
         body.print-mode-hp .document-page h4,
         body.print-mode-hp .document-page div,
         body.print-mode-hp .document-page span {
-            font-size: 9pt !important; /* Ubah angka ini jika masih kurang kecil */
+            font-size: 8pt !important; /* Ubah angka ini jika masih kurang kecil */
             line-height: 1.2 !important;
         }
 
         /* Kecilkan juga judul pasal agar tidak terlalu besar */
         body.print-mode-hp .document-page .pasal-title,
         body.print-mode-hp .document-page .pasal-subtitle {
-            font-size: 10pt !important;
+            font-size: 9pt !important;
         }
 
         * {
