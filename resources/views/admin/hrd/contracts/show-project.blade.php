@@ -73,7 +73,7 @@
             width: 210mm !important;
             height: auto !important;
             min-height: 297mm !important;
-          padding: 0 15mm !important; 
+            padding: 0 15mm !important;
             margin: 10px !important;
             box-shadow: none !important;
             border: none !important;
@@ -101,20 +101,21 @@
             page-break-inside: avoid !important;
         }
 
-        /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
-              /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
+        /* =========================================
+           KHUSUS HP: Diperkecil lagi
+           ========================================= */
         body.print-mode-hp .document-page {
             width: 100% !important;
             height: auto !important;
             min-height: auto !important;
-             padding: 5ch 10mm 0 10mm !important;
+            padding: 4ch 6mm 0 6mm !important; /* padding kiri-kanan dirapatkan */
             margin: 0 !important;
             box-shadow: none !important;
             border: none !important;
             page-break-after: always;
         }
 
-        /* --- TAMBAHKAN INI UNTUK MENGECILKAN FONT DI MODE HP --- */
+        /* Font diperkecil dari 8pt -> 7pt */
         body.print-mode-hp .document-page,
         body.print-mode-hp .document-page p,
         body.print-mode-hp .document-page td,
@@ -122,14 +123,23 @@
         body.print-mode-hp .document-page h4,
         body.print-mode-hp .document-page div,
         body.print-mode-hp .document-page span {
-            font-size: 8pt !important; /* Ubah angka ini jika masih kurang kecil */
+            font-size: 7pt !important;
+            line-height: 1.15 !important;
+        }
+
+        /* Judul pasal diperkecil dari 9pt -> 8pt */
+        body.print-mode-hp .document-page .pasal-title,
+        body.print-mode-hp .document-page .pasal-subtitle {
+            font-size: 8pt !important;
             line-height: 1.2 !important;
         }
 
-        /* Kecilkan juga judul pasal agar tidak terlalu besar */
-        body.print-mode-hp .document-page .pasal-title,
-        body.print-mode-hp .document-page .pasal-subtitle {
-            font-size: 9pt !important;
+        /* Table di mode HP ikut mengecil */
+        body.print-mode-hp .document-page table,
+        body.print-mode-hp .document-page tr,
+        body.print-mode-hp .document-page td,
+        body.print-mode-hp .document-page th {
+            font-size: 7pt !important;
         }
 
         * {
