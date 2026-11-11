@@ -149,7 +149,9 @@
                             <select name="project_id" class="form-select" data-control="select2" data-placeholder="Pilih Project">
                                 <option value=""></option>
                                 @foreach ($projects as $project)
-                                    <option value="{{ $project->id }}" {{ old('project_id', $contract->project_id) == $project->id ? 'selected' : '' }}>{{ $project->name }}</option>
+                                    <option value="{{ $project->id }}" {{ old('project_id', $contract->project_id) == $project->id ? 'selected' : '' }}>
+                                        ({{ $project->code }})    {{ $project->name }} ({{ $project->owner }})
+                                    </option>
                                 @endforeach
                             </select>
                         </div>

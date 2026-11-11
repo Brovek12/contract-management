@@ -370,7 +370,7 @@
                                 @foreach ($projects as $project)
                                     <option value="{{ $project->id }}"
                                         {{ old('project_id', $source->project_id) == $project->id ? 'selected' : '' }}>
-                                        {{ $project->name }}
+                                        ({{ $project->code }})    {{ $project->name }} ({{ $project->owner }})
                                     </option>
                                 @endforeach
                             </select>

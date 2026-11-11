@@ -16,9 +16,9 @@
                 </a>
 
                 <div>
-                    <h1 class="page-heading text-gray-900 fw-bold fs-3 m-0">
-                        Tambah Contract {{ strtoupper($type) }}
-                    </h1>
+                   <h1 class="page-heading text-gray-900 fw-bold fs-3 m-0">
+                    Tambah Contract {{ config('contract_type.' . $type, strtoupper($type)) }}
+                </h1>
 
                     <span class="text-gray-500 fs-7">
                         Kategori: <strong>{{ ucfirst($category) }}</strong> &mdash;
@@ -282,7 +282,7 @@
                                 <option value="{{ $project->id }}"
                                         data-location="{{ $project->location }}"
                                         {{ old('project_id') == $project->id ? 'selected' : '' }}>
-                                   ({{ $project->code }}) {{ $project->name }} 
+                                   ({{ $project->code }})    {{ $project->name }} ({{ $project->owner }})
                                 </option>
                             @endforeach
                             </select>

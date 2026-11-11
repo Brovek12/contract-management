@@ -62,8 +62,8 @@
                            class="list-group-item list-group-item-action d-flex align-items-center">
                             <i class="ki-duotone ki-document fs-2 me-3 text-warning"></i>
                             <div>
-                                <div class="fw-bold">PKWT ENI Muara Bakau Project - Bukaka Balikpapan 2026 (LEMBUR)</div>
-                                <small class="text-muted">(eni-muara-bakau-lembur)</small>
+                                <div class="fw-bold">PKWT ENI Civil Project - Bukaka Balikpapan 2026 (LEMBUR)</div>
+                                <small class="text-muted">(eni-project-lembur)</small>
                             </div>
                         </a>
 
@@ -71,8 +71,8 @@
                            class="list-group-item list-group-item-action d-flex align-items-center">
                             <i class="ki-duotone ki-document fs-2 me-3 text-warning"></i>
                             <div>
-                                <div class="fw-bold">PKWT ENI Muara Bakau Project 2026 - All in Gaji 25 Project Control</div>
-                                <small class="text-muted">(eni-muara-bakau-all-in)</small>
+                                <div class="fw-bold">PKWT ENI Civil Project - Bukaka Balikpapan 2026 - All in Gaji 25 Project Control</div>
+                                <small class="text-muted">(eni-project-all-in)</small>
                             </div>
                         </a>
 
