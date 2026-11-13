@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -130,40 +131,41 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="invalid-card">
+    <div class="invalid-card">
 
-    {{-- BRAND --}}
-    <a href="https://bukakablp.com" target="_blank" class="invalid-brand">
-        <img src="{{ asset('assets/media/logos/bukaka1.png') }}"
-             alt="Bukaka">
-        <span class="invalid-brand-name">Bukaka</span>
-    </a>
+        {{-- BRAND --}}
+        <a href="https://bukakablp.com" target="_blank" class="invalid-brand">
+            <img src="{{ asset('assets/media/logos/bukaka1.png') }}" alt="Bukaka">
+            <span class="invalid-brand-name">Bukaka</span>
+        </a>
 
-    {{-- ICON --}}
-    <div class="invalid-icon">
-        <i class="ki-outline ki-shield-cross"></i>
+        {{-- ICON --}}
+        <div class="invalid-icon">
+            <i class="ki-outline ki-shield-cross"></i>
+        </div>
+
+        {{-- TITLE --}}
+        <h1>Invalid Token</h1>
+
+        {{-- MESSAGE --}}
+        <p>
+            QR Code tidak dikenali atau sudah tidak berlaku.
+            <br>
+            Pastikan Anda memindai QR dari dokumen yang sah.
+        </p>
+
+        {{-- FOOTER --}}
+        <div class="invalid-footer">
+            Powered by <strong>Bukaka Balikpapan Brench</strong>
+        </div>
     </div>
 
-    {{-- TITLE --}}
-    <h1>Invalid Token</h1>
-
-    {{-- MESSAGE --}}
-    <p>
-        QR Code tidak dikenali atau sudah tidak berlaku.
-        <br>
-        Pastikan Anda memindai QR dari dokumen yang sah.
-    </p>
-
-    {{-- FOOTER --}}
-    <div class="invalid-footer">
-        Powered by <strong>Bukaka Balikpapan Brench</strong>
-    </div>
-</div>
-
-<script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
-<script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
+    <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+    <script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
 
 </body>
+
 </html>

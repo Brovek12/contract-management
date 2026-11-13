@@ -5,8 +5,7 @@
             <div class="modal-header">
                 <h5 class="modal-title">Tambah Project</h5>
 
-                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2"
-                    data-bs-dismiss="modal"
+                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
                     aria-label="Close">
                     <i class="ki-duotone ki-cross fs-2x">
                         <span class="path1"></span>
@@ -17,9 +16,7 @@
 
             <div class="modal-body">
 
-                <form id="pelangganForm"
-                    action="{{ route('projects.store') }}"
-                    method="POST">
+                <form id="pelangganForm" action="{{ route('projects.store') }}" method="POST">
 
                     @csrf
 
@@ -30,13 +27,9 @@
                             <span class="text-danger">*</span>
                         </label>
 
-                        <input type="text"
-                            class="form-control"
-                            id="code"
-                            name="code">
+                        <input type="text" class="form-control" id="code" name="code">
 
-                        <div class="mt-1 text-danger d-none"
-                            id="codeError"></div>
+                        <div class="mt-1 text-danger d-none" id="codeError"></div>
                     </div>
 
                     <!-- Nama -->
@@ -46,13 +39,9 @@
                             <span class="text-danger">*</span>
                         </label>
 
-                        <input type="text"
-                            class="form-control"
-                            id="name"
-                            name="name">
+                        <input type="text" class="form-control" id="name" name="name">
 
-                        <div class="mt-1 text-danger d-none"
-                            id="nameError"></div>
+                        <div class="mt-1 text-danger d-none" id="nameError"></div>
                     </div>
 
                     <!-- Lokasi -->
@@ -61,13 +50,9 @@
                             Lokasi
                         </label>
 
-                        <input type="text"
-                            class="form-control"
-                            id="location"
-                            name="location">
+                        <input type="text" class="form-control" id="location" name="location">
 
-                        <div class="mt-1 text-danger d-none"
-                            id="locationError"></div>
+                        <div class="mt-1 text-danger d-none" id="locationError"></div>
                     </div>
 
                     <!-- Status -->
@@ -77,10 +62,7 @@
                             <span class="text-danger">*</span>
                         </label>
 
-                        <select
-                            class="form-select"
-                            id="is_active"
-                            name="is_active">
+                        <select class="form-select" id="is_active" name="is_active">
 
                             <option value="1" selected>
                                 Aktif
@@ -92,20 +74,15 @@
 
                         </select>
 
-                        <div class="mt-1 text-danger d-none"
-                            id="isActiveError"></div>
+                        <div class="mt-1 text-danger d-none" id="isActiveError"></div>
                     </div>
 
                     <div class="px-0 modal-footer">
-                        <button type="button"
-                            class="btn btn-light-danger"
-                            data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-light-danger" data-bs-dismiss="modal">
                             Close
                         </button>
 
-                        <button type="button"
-                            class="btn btn-primary"
-                            onclick="validateForm()">
+                        <button type="button" class="btn btn-primary" onclick="validateForm()">
                             Submit
                         </button>
                     </div>
@@ -152,4 +129,3 @@
         }
     }
 </script>
-

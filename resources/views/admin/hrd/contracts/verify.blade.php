@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -289,195 +290,196 @@
         }
     </style>
 </head>
+
 <body>
 
-<div class="verify-wrapper">
-    <div class="verify-card">
+    <div class="verify-wrapper">
+        <div class="verify-card">
 
-        {{-- ============ BRAND BAR ============ --}}
-        <div class="verify-brand-bar">
-            <a href="https://bukakablp.com" target="_blank" class="verify-brand">
-                <img src="{{ asset('assets/media/logos/bukaka1.png') }}"
-                     alt="Bukaka">
-                <span class="verify-brand-name">Bukaka</span>
-            </a>
+            {{-- ============ BRAND BAR ============ --}}
+            <div class="verify-brand-bar">
+                <a href="https://bukakablp.com" target="_blank" class="verify-brand">
+                    <img src="{{ asset('assets/media/logos/bukaka1.png') }}" alt="Bukaka">
+                    <span class="verify-brand-name">Bukaka</span>
+                </a>
 
-            <span class="verify-brand-subtitle">
-                Contract Verification
-            </span>
-        </div>
-
-        {{-- ============ HEADER ============ --}}
-        <div class="verify-header">
-            <div class="verify-icon">
-                <i class="ki-outline ki-shield-tick"></i>
+                <span class="verify-brand-subtitle">
+                    Contract Verification
+                </span>
             </div>
 
-            <h1>Contract Verified</h1>
-            <p>Dokumen ini terdaftar dan sah di sistem kami.</p>
-        </div>
-
-        {{-- ============ BODY ============ --}}
-        <div class="verify-body">
-
-            {{-- Info Contract --}}
-            <div class="section-title">Contract Information</div>
-
-            <table class="info-table">
-                <tr>
-                    <td>Contract Number</td>
-                    <td>{{ $contract->contract_number }}</td>
-                </tr>
-                <tr>
-                    <td>Title</td>
-                    <td>{{ $contract->title }}</td>
-                </tr>
-                <tr>
-                    <td>Type</td>
-                    <td>{{ strtoupper($contract->type) }}</td>
-                </tr>
-                <tr>
-                    <td>Category</td>
-                    <td>{{ ucfirst($contract->category ?? '-') }}</td>
-                </tr>
-                <tr>
-                    <td>Period</td>
-                    <td>
-                        {{ optional($contract->start_date)->format('d M Y') }}
-                        &mdash;
-                        {{ optional($contract->end_date)->format('d M Y') }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>Status</td>
-                    <td>
-                        @php
-                            $statusMap = [
-                                'draft'       => ['badge-light-secondary', 'Draft'],
-                                'sent'        => ['badge-light-warning',   'Sent'],
-                                'viewed'      => ['badge-light-info',      'Viewed'],
-                                'signed'      => ['badge-light-info',      'Signed'],
-                                'signed-hrd'  => ['badge-light-info',      'Approved HRD'],
-                                'signed-head' => ['badge-light-success',   'Complete'],
-                                'expired'     => ['badge-light-danger',    'Expired'],
-                            ];
-                            [$badgeClass, $badgeLabel] = $statusMap[$contract->status]
-                                ?? ['badge-light-secondary', ucfirst($contract->status)];
-                        @endphp
-                        <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
-                    </td>
-                </tr>
-            </table>
-
-            {{-- Info Employee --}}
-            <div class="section-title">Employee Information</div>
-
-            <table class="info-table">
-                <tr>
-                    <td>Employee Name</td>
-                    <td>{{ $contract->employee_name ?? $contract->user->name ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td>Employee Number</td>
-                    <td>{{ $contract->user->employee_number ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td>Project</td>
-                    <td>{{ $contract->project->name ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <td>Position</td>
-                    <td>{{ $contract->position ?? '-' }}</td>
-                </tr>
-            </table>
-
-            {{-- Approval History --}}
-            <div class="section-title">Approval History</div>
-
-            @if ($contract->employee_signed_at)
-                <div class="approval-item">
-                    <div class="icon"><i class="ki-outline ki-check"></i></div>
-                    <div class="content">
-                        <div class="name">Signed by Employee</div>
-                        <div class="meta">
-                            {{ $contract->employee_name ?? $contract->user->name ?? '-' }}
-                            &mdash;
-                            {{ $contract->employee_signed_at->format('d M Y, H:i') }}
-                        </div>
-                    </div>
+            {{-- ============ HEADER ============ --}}
+            <div class="verify-header">
+                <div class="verify-icon">
+                    <i class="ki-outline ki-shield-tick"></i>
                 </div>
-            @endif
 
-            @if ($contract->hrd_signed_at)
-                <div class="approval-item">
-                    <div class="icon"><i class="ki-outline ki-check"></i></div>
-                    <div class="content">
-                        <div class="name">Approved by HRD</div>
-                        <div class="meta">
+                <h1>Contract Verified</h1>
+                <p>Dokumen ini terdaftar dan sah di sistem kami.</p>
+            </div>
+
+            {{-- ============ BODY ============ --}}
+            <div class="verify-body">
+
+                {{-- Info Contract --}}
+                <div class="section-title">Contract Information</div>
+
+                <table class="info-table">
+                    <tr>
+                        <td>Contract Number</td>
+                        <td>{{ $contract->contract_number }}</td>
+                    </tr>
+                    <tr>
+                        <td>Title</td>
+                        <td>{{ $contract->title }}</td>
+                    </tr>
+                    <tr>
+                        <td>Type</td>
+                        <td>{{ strtoupper($contract->type) }}</td>
+                    </tr>
+                    <tr>
+                        <td>Category</td>
+                        <td>{{ ucfirst($contract->category ?? '-') }}</td>
+                    </tr>
+                    <tr>
+                        <td>Period</td>
+                        <td>
+                            {{ optional($contract->start_date)->format('d M Y') }}
+                            &mdash;
+                            {{ optional($contract->end_date)->format('d M Y') }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Status</td>
+                        <td>
                             @php
-                                $hrdUser = $contract->hrd_signature
-                                    ? \App\Models\User::find($contract->hrd_signature)
-                                    : null;
+                                $statusMap = [
+                                    'draft' => ['badge-light-secondary', 'Draft'],
+                                    'sent' => ['badge-light-warning', 'Sent'],
+                                    'viewed' => ['badge-light-info', 'Viewed'],
+                                    'signed' => ['badge-light-info', 'Signed'],
+                                    'signed-hrd' => ['badge-light-info', 'Approved HRD'],
+                                    'signed-head' => ['badge-light-success', 'Complete'],
+                                    'expired' => ['badge-light-danger', 'Expired'],
+                                ];
+                                [$badgeClass, $badgeLabel] = $statusMap[$contract->status]
+                                    ?? ['badge-light-secondary', ucfirst($contract->status)];
                             @endphp
-                            {{ $hrdUser->name ?? '-' }}
-                            &mdash;
-                            {{ $contract->hrd_signed_at->format('d M Y, H:i') }}
+                            <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
+                        </td>
+                    </tr>
+                </table>
+
+                {{-- Info Employee --}}
+                <div class="section-title">Employee Information</div>
+
+                <table class="info-table">
+                    <tr>
+                        <td>Employee Name</td>
+                        <td>{{ $contract->employee_name ?? $contract->user->name ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Employee Number</td>
+                        <td>{{ $contract->user->employee_number ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Project</td>
+                        <td>{{ $contract->project->name ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td>Position</td>
+                        <td>{{ $contract->position ?? '-' }}</td>
+                    </tr>
+                </table>
+
+                {{-- Approval History --}}
+                <div class="section-title">Approval History</div>
+
+                @if ($contract->employee_signed_at)
+                    <div class="approval-item">
+                        <div class="icon"><i class="ki-outline ki-check"></i></div>
+                        <div class="content">
+                            <div class="name">Signed by Employee</div>
+                            <div class="meta">
+                                {{ $contract->employee_name ?? $contract->user->name ?? '-' }}
+                                &mdash;
+                                {{ $contract->employee_signed_at->format('d M Y, H:i') }}
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endif
+                @endif
 
-            @if ($contract->head_signed_at)
-                <div class="approval-item">
-                    <div class="icon"><i class="ki-outline ki-check"></i></div>
-                    <div class="content">
-                        <div class="name">Approved by General Manager</div>
-                        <div class="meta">
-                            @php
-                                $headUser = $contract->head_signature
-                                    ? \App\Models\User::find($contract->head_signature)
-                                    : null;
-                            @endphp
-                            {{ $headUser->name ?? '-' }}
-                            &mdash;
-                            {{ $contract->head_signed_at->format('d M Y, H:i') }}
+                @if ($contract->hrd_signed_at)
+                    <div class="approval-item">
+                        <div class="icon"><i class="ki-outline ki-check"></i></div>
+                        <div class="content">
+                            <div class="name">Approved by HRD</div>
+                            <div class="meta">
+                                @php
+                                    $hrdUser = $contract->hrd_signature
+                                        ? \App\Models\User::find($contract->hrd_signature)
+                                        : null;
+                                @endphp
+                                {{ $hrdUser->name ?? '-' }}
+                                &mdash;
+                                {{ $contract->hrd_signed_at->format('d M Y, H:i') }}
+                            </div>
                         </div>
                     </div>
-                </div>
-            @endif
+                @endif
 
-            @if (
-                !$contract->employee_signed_at &&
-                !$contract->hrd_signed_at &&
-                !$contract->head_signed_at
-            )
-                <div class="text-muted text-center py-4 fs-7">
-                    Belum ada riwayat approval.
+                @if ($contract->head_signed_at)
+                    <div class="approval-item">
+                        <div class="icon"><i class="ki-outline ki-check"></i></div>
+                        <div class="content">
+                            <div class="name">Approved by General Manager</div>
+                            <div class="meta">
+                                @php
+                                    $headUser = $contract->head_signature
+                                        ? \App\Models\User::find($contract->head_signature)
+                                        : null;
+                                @endphp
+                                {{ $headUser->name ?? '-' }}
+                                &mdash;
+                                {{ $contract->head_signed_at->format('d M Y, H:i') }}
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                @if (
+                        !$contract->employee_signed_at &&
+                        !$contract->hrd_signed_at &&
+                        !$contract->head_signed_at
+                    )
+                    <div class="text-muted text-center py-4 fs-7">
+                        Belum ada riwayat approval.
+                    </div>
+                @endif
+
+            </div>
+
+            {{-- ============ FOOTER ============ --}}
+            <div class="verify-footer">
+                <div class="timestamp">
+                    Halaman ini diverifikasi pada:
+                    <strong>{{ now()->format('d M Y, H:i:s') }} WIB</strong>
                 </div>
-            @endif
+                <div class="branding">
+                    Powered by <strong>Bukaka Balikpapan Brench</strong>
+                </div>
+            </div>
 
         </div>
 
-        {{-- ============ FOOTER ============ --}}
-        <div class="verify-footer">
-            <div class="timestamp">
-                Halaman ini diverifikasi pada:
-                <strong>{{ now()->format('d M Y, H:i:s') }} WIB</strong>
-            </div>
-            <div class="branding">
-                Powered by <strong>Bukaka Balikpapan Brench</strong>
-            </div>
+        <div class="help-text">
+            Jika Anda memerlukan klarifikasi lebih lanjut, silakan hubungi HRD kami.
         </div>
-
     </div>
 
-    <div class="help-text">
-        Jika Anda memerlukan klarifikasi lebih lanjut, silakan hubungi HRD kami.
-    </div>
-</div>
-
-<script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
-<script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
+    <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+    <script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
 
 </body>
+
 </html>

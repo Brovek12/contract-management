@@ -387,9 +387,17 @@
        FLOATING SIGN BUTTON
     ========================================================= */
     @keyframes floatPulse {
-        0%   { box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45); }
-        50%  { box-shadow: 0 8px 36px rgba(0, 158, 247, 0.75); }
-        100% { box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45); }
+        0% {
+            box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45);
+        }
+
+        50% {
+            box-shadow: 0 8px 36px rgba(0, 158, 247, 0.75);
+        }
+
+        100% {
+            box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45);
+        }
     }
 
     .floating-sign-btn {
@@ -580,73 +588,75 @@
        ===================================================== */
     @media (max-width: 576px) {
 
-    /* ============ MODAL CONTAINER ============ */
-    #kt_modal_sign.modal {
-        padding: 0 !important;
-        overflow-x: hidden;
-    }
+        /* ============ MODAL CONTAINER ============ */
+        #kt_modal_sign.modal {
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
 
-    /* ============ MODAL DIALOG ============ */
+        /* ============ MODAL DIALOG ============ */
 
-     #kt_modal_sign .modal-dialog {
-        margin-top: auto !important;      /* dorong ke bawah */
-        margin-bottom: 500px !important;   /* jarak dari bawah */
-        display: flex;
-       
-    }
+        #kt_modal_sign .modal-dialog {
+            margin-top: auto !important;
+            /* dorong ke bawah */
+            margin-bottom: 500px !important;
+            /* jarak dari bawah */
+            display: flex;
 
-    /* ============ MODAL CONTENT ============ */
-    #kt_modal_sign .modal-content {
-        border-radius: 20px 20px 0 0 !important;
-        max-height: 92vh;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-    }
+        }
 
-    /* ============ HEADER ============ */
-    #kt_modal_sign .modal-header {
-        padding: 18px 22px 14px;
-        flex-shrink: 0;
-    }
+        /* ============ MODAL CONTENT ============ */
+        #kt_modal_sign .modal-content {
+            border-radius: 20px 20px 0 0 !important;
+            max-height: 92vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
 
-    #kt_modal_sign .modal-title {
-        font-size: 15px;
-    }
+        /* ============ HEADER ============ */
+        #kt_modal_sign .modal-header {
+            padding: 18px 22px 14px;
+            flex-shrink: 0;
+        }
 
-    /* ============ BODY ============ */
-    #kt_modal_sign .modal-body {
-        padding: 20px 22px;
-        overflow-y: auto;
-        flex: 1;
-    }
+        #kt_modal_sign .modal-title {
+            font-size: 15px;
+        }
 
-    /* ============ FOOTER ============ */
-    #kt_modal_sign .modal-footer {
-        padding: 14px 22px 20px;
-        flex-direction: column-reverse;
-        flex-shrink: 0;
-        border-top: 1px solid #f1f5f9;
-    }
+        /* ============ BODY ============ */
+        #kt_modal_sign .modal-body {
+            padding: 20px 22px;
+            overflow-y: auto;
+            flex: 1;
+        }
 
-    #kt_modal_sign .modal-footer .btn {
-        width: 100%;
-        padding: 12px;
-        font-weight: 600;
-    }
+        /* ============ FOOTER ============ */
+        #kt_modal_sign .modal-footer {
+            padding: 14px 22px 20px;
+            flex-direction: column-reverse;
+            flex-shrink: 0;
+            border-top: 1px solid #f1f5f9;
+        }
 
-    /* ============ CANVAS ============ */
-    .signature-pad-canvas {
-        height: 160px;
-    }
+        #kt_modal_sign .modal-footer .btn {
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+        }
 
-    .signature-clear-btn {
-        top: 8px;
-        right: 8px;
-        font-size: 11px;
-        padding: 4px 10px;
+        /* ============ CANVAS ============ */
+        .signature-pad-canvas {
+            height: 160px;
+        }
+
+        .signature-clear-btn {
+            top: 8px;
+            right: 8px;
+            font-size: 11px;
+            padding: 4px 10px;
+        }
     }
-}   
 
     /* Tablet */
     @media (min-width: 577px) and (max-width: 768px) {
@@ -668,7 +678,8 @@
             margin: 0 !important;
         }
 
-        html, body {
+        html,
+        body {
             width: 210mm !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -710,7 +721,7 @@
 
         /* KUNCI 2: Whitespace antar .document-page tidak memicu page-break
            → mencegah halaman kosong di tengah */
-        .document-page + .document-page {
+        .document-page+.document-page {
             page-break-before: avoid !important;
             break-before: avoid !important;
         }

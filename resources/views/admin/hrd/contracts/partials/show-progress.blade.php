@@ -5,21 +5,21 @@
 
 @php
     $stages = [
-        'viewed'      => ['label' => 'Dilihat',        'icon' => 'eye'],
-        'signed'      => ['label' => 'Ditandatangani', 'icon' => 'sign'],
-        'signed-hrd'  => ['label' => 'Disetujui HRD',  'icon' => 'check'],
-        'signed-head' => ['label' => 'Selesai',        'icon' => 'flag'],
+        'viewed' => ['label' => 'Dilihat', 'icon' => 'eye'],
+        'signed' => ['label' => 'Ditandatangani', 'icon' => 'sign'],
+        'signed-hrd' => ['label' => 'Disetujui HRD', 'icon' => 'check'],
+        'signed-head' => ['label' => 'Selesai', 'icon' => 'flag'],
     ];
 
     $statusOrder = array_keys($stages);
 
     $statusMap = [
-        'sent'        => -1,
-        'viewed'      => 0,
-        'signed'      => 1,
-        'signed-hrd'  => 2,
+        'sent' => -1,
+        'viewed' => 0,
+        'signed' => 1,
+        'signed-hrd' => 2,
         'signed-head' => 3,
-        'expired'     => -1,
+        'expired' => -1,
     ];
 
     $currentIndex = $statusMap[$contract->status] ?? -1;
@@ -34,12 +34,12 @@
     }
 
     $statusTextMap = [
-        'sent'        => ['Belum Dibuka',            'is-active'],
-        'viewed'      => ['Menunggu Tanda Tangan',   'is-active'],
-        'signed'      => ['Menunggu Verifikasi HRD', 'is-active'],
-        'signed-hrd'  => ['Menunggu Approval Head',  'is-active'],
-        'signed-head' => ['Selesai',                 'is-done'],
-        'expired'     => ['Kontrak Berakhir',        ''],
+        'sent' => ['Belum Dibuka', 'is-active'],
+        'viewed' => ['Menunggu Tanda Tangan', 'is-active'],
+        'signed' => ['Menunggu Verifikasi HRD', 'is-active'],
+        'signed-hrd' => ['Menunggu Approval Head', 'is-active'],
+        'signed-head' => ['Selesai', 'is-done'],
+        'expired' => ['Kontrak Berakhir', ''],
     ];
     [$statusText, $statusClass] = $statusTextMap[$contract->status] ?? ['-', ''];
 @endphp
@@ -68,7 +68,7 @@
         border: 1px solid rgba(0, 0, 0, 0.05);
         border-radius: 14px;
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10),
-                    0 2px 6px rgba(0, 0, 0, 0.04);
+            0 2px 6px rgba(0, 0, 0, 0.04);
         padding: 10px 14px 12px;
         cursor: pointer;
         user-select: none;
@@ -82,7 +82,7 @@
 
     .progress-stepper-card:hover {
         box-shadow: 0 10px 32px rgba(0, 0, 0, 0.12),
-                    0 2px 8px rgba(0, 0, 0, 0.05);
+            0 2px 8px rgba(0, 0, 0, 0.05);
         transform: translateY(-1px);
     }
 
@@ -218,12 +218,10 @@
     }
 
     .stepper-track.has-progress::before {
-        background: linear-gradient(
-            to right,
-            #50CD89 0%,
-            #50CD89 var(--progress, 0%),
-            #EAEAEC var(--progress, 0%)
-        );
+        background: linear-gradient(to right,
+                #50CD89 0%,
+                #50CD89 var(--progress, 0%),
+                #EAEAEC var(--progress, 0%));
     }
 
     /* ============================================
@@ -261,18 +259,21 @@
         background: #3E97FF;
         color: #ffffff;
         box-shadow: 0 0 0 1.5px #3E97FF,
-                    0 0 0 4px rgba(62, 151, 255, 0.15);
+            0 0 0 4px rgba(62, 151, 255, 0.15);
         animation: pulse-ring 2s infinite;
     }
 
     @keyframes pulse-ring {
-        0%, 100% {
+
+        0%,
+        100% {
             box-shadow: 0 0 0 1.5px #3E97FF,
-                        0 0 0 4px rgba(62, 151, 255, 0.15);
+                0 0 0 4px rgba(62, 151, 255, 0.15);
         }
+
         50% {
             box-shadow: 0 0 0 1.5px #3E97FF,
-                        0 0 0 7px rgba(62, 151, 255, 0.05);
+                0 0 0 7px rgba(62, 151, 255, 0.05);
         }
     }
 
@@ -305,25 +306,31 @@
             top: 10px;
             width: calc(100% - 16px);
         }
+
         .progress-stepper-card {
             padding: 8px 10px 10px;
             border-radius: 12px;
         }
+
         .progress-stepper-card.is-collapsed {
             padding: 7px 12px;
             border-radius: 18px;
         }
+
         .stepper-circle {
             width: 24px;
             height: 24px;
         }
+
         .stepper-circle svg {
             width: 10px;
             height: 10px;
         }
+
         .stepper-track::before {
             top: 11px;
         }
+
         .stepper-label {
             font-size: 8px;
             max-width: 58px;
@@ -335,13 +342,16 @@
         padding-top: 110px;
         transition: padding-top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     body.stepper-collapsed {
         padding-top: 60px;
     }
+
     @media (max-width: 480px) {
         body {
             padding-top: 96px;
         }
+
         body.stepper-collapsed {
             padding-top: 54px;
         }
@@ -355,8 +365,8 @@
         <div class="progress-stepper-header">
             <h4 class="progress-stepper-title">
                 <span class="progress-stepper-chevron">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </span>
@@ -370,7 +380,7 @@
         {{-- Body --}}
         <div class="progress-stepper-body">
             <div class="stepper-track {{ $progressPercent > 0 ? 'has-progress' : '' }}"
-                 style="--progress: {{ $progressPercent }}%;">
+                style="--progress: {{ $progressPercent }}%;">
 
                 @foreach ($stages as $key => $stage)
                     @php
@@ -387,33 +397,33 @@
                     <div class="stepper-node {{ $stateClass }}">
                         <div class="stepper-circle">
                             @if ($stateClass === 'done')
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
                             @elseif ($stage['icon'] === 'eye')
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                                     <circle cx="12" cy="12" r="3"></circle>
                                 </svg>
                             @elseif ($stage['icon'] === 'sign')
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
                                     <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
                                     <path d="M2 2l7.586 7.586"></path>
                                     <circle cx="11" cy="11" r="2"></circle>
                                 </svg>
                             @elseif ($stage['icon'] === 'check')
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                                     <polyline points="22 4 12 14.01 9 11.01"></polyline>
                                 </svg>
                             @elseif ($stage['icon'] === 'flag')
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     stroke-linecap="round" stroke-linejoin="round">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                    stroke-linejoin="round">
                                     <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
                                     <line x1="4" y1="22" x2="4" y2="15"></line>
                                 </svg>
@@ -429,43 +439,43 @@
 </div>
 
 <script>
-(function () {
-    const card = document.getElementById('progressStepperCard');
-    const body = document.body;
-    if (!card) return;
+    (function () {
+        const card = document.getElementById('progressStepperCard');
+        const body = document.body;
+        if (!card) return;
 
-    // Ambil state dari localStorage (biar ingat posisi terakhir)
-    const STORAGE_KEY = 'progressStepperCollapsed';
-    const saved = localStorage.getItem(STORAGE_KEY);
+        // Ambil state dari localStorage (biar ingat posisi terakhir)
+        const STORAGE_KEY = 'progressStepperCollapsed';
+        const saved = localStorage.getItem(STORAGE_KEY);
 
-    if (saved === '1') {
-        card.classList.add('is-collapsed');
-        card.setAttribute('aria-expanded', 'false');
-        body.classList.add('stepper-collapsed');
-    }
-
-    function toggle() {
-        const collapsed = card.classList.toggle('is-collapsed');
-        card.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-
-        if (collapsed) {
+        if (saved === '1') {
+            card.classList.add('is-collapsed');
+            card.setAttribute('aria-expanded', 'false');
             body.classList.add('stepper-collapsed');
-        } else {
-            body.classList.remove('stepper-collapsed');
         }
 
-        localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
-    }
+        function toggle() {
+            const collapsed = card.classList.toggle('is-collapsed');
+            card.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
 
-    // Klik
-    card.addEventListener('click', toggle);
+            if (collapsed) {
+                body.classList.add('stepper-collapsed');
+            } else {
+                body.classList.remove('stepper-collapsed');
+            }
 
-    // Keyboard accessibility (Enter / Space)
-    card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggle();
+            localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
         }
-    });
-})();
+
+        // Klik
+        card.addEventListener('click', toggle);
+
+        // Keyboard accessibility (Enter / Space)
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggle();
+            }
+        });
+    })();
 </script>

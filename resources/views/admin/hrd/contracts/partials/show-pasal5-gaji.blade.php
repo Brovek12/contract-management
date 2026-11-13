@@ -1,6 +1,6 @@
 @php
     $type = $type ?? ($contract->type ?? null);
-    $rp   = fn ($v) => number_format((float) $v, 0, ',', '.');
+    $rp = fn($v) => number_format((float) $v, 0, ',', '.');
 @endphp
 
 @if ($type === 'all-in')
@@ -23,7 +23,8 @@
     <ol type="a" class="mt-2">
         <li>Penggajian di atas sudah termasuk perhitungan apabila terjadi kelebihan jam kerja dan bekerja dihari libur.</li>
         <li>Apabila karyawan sedang stanby maka tidak mengurangi upah di atas.</li>
-        <li>Apabila keryawan bekerja ke lokasi project maka tidak terhitung Dinas Luar, namun makan dan akomodasi akan disediakan.</li>
+        <li>Apabila keryawan bekerja ke lokasi project maka tidak terhitung Dinas Luar, namun makan dan akomodasi akan
+            disediakan.</li>
     </ol>
 
 @elseif ($type === 'gp-mahal-um-ut-fungsi')
@@ -163,8 +164,10 @@
     </table>
 
     <ul class="mt-2">
-        <li>Uang makan dan uang transport diberikan apabila Pekerja bekerja di office/workshop, dan lokasi tertentu yang tidak disediakan fasilitas makan dan transport.</li>
-        <li>Uang makan dan transport tidak diberikan apabila fasilitas makan dan transport disediakan oleh perusahaan atau user.</li>
+        <li>Uang makan dan uang transport diberikan apabila Pekerja bekerja di office/workshop, dan lokasi tertentu yang
+            tidak disediakan fasilitas makan dan transport.</li>
+        <li>Uang makan dan transport tidak diberikan apabila fasilitas makan dan transport disediakan oleh perusahaan atau
+            user.</li>
         <li>Tunjangan Laut hanya diberikan apabila Pekerja bekerja di Offshore</li>
     </ul>
 
@@ -272,7 +275,7 @@
             <td style="padding-left: 20px;">Perhari Masuk Kerja</td>
         </tr>
     </table>
-    
+
 
 @else
     <p class="indent text-center">

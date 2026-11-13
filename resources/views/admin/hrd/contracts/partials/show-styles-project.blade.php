@@ -1,62 +1,65 @@
 <style>
-   /* =========================================================
+    /* =========================================================
    RESET & BASE
 ========================================================= */
-.document-page,
-.document-page * {
-    box-sizing: border-box;
-}
+    .document-page,
+    .document-page * {
+        box-sizing: border-box;
+    }
 
-html,
-body {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #e5e5e5 !important;
-}
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #e5e5e5 !important;
+    }
 
-/* =========================================================
+    /* =========================================================
    A4 PAGE
 ========================================================= */
-.document-page {
-    width: 210mm !important;
-    min-height: 297mm !important;
-    margin: 0 auto 20px !important;
-    background: #ffffff;
-    display: flex;
-    flex-direction: column;
-    padding: 10mm 12mm 12mm 12mm;   /* ← DIPERKECIL dari 15mm */
-    position: relative;
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.25;
-    color: #000;
-    counter-increment: page-number;
-}
+    .document-page {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 auto 20px !important;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        padding: 10mm 12mm 12mm 12mm;
+        /* ← DIPERKECIL dari 15mm */
+        position: relative;
+        font-family: "Arial Narrow", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.25;
+        color: #000;
+        counter-increment: page-number;
+    }
 
-/* Nomor halaman */
-.document-page::after {
-    content: counter(page-number);
-    position: absolute;
-    top: 4mm;                        /* ← DIPERKECIL dari 6mm */
-    right: 8mm;                      /* ← DIPERKECIL dari 10mm */
-    font-size: 9pt;
-    font-family: "Arial Narrow", Arial, sans-serif;
-    color: #000;
-}
+    /* Nomor halaman */
+    .document-page::after {
+        content: counter(page-number);
+        position: absolute;
+        top: 4mm;
+        /* ← DIPERKECIL dari 6mm */
+        right: 8mm;
+        /* ← DIPERKECIL dari 10mm */
+        font-size: 9pt;
+        font-family: "Arial Narrow", Arial, sans-serif;
+        color: #000;
+    }
 
-.document-page:first-of-type {
-    counter-reset: page-number 0;
-}
+    .document-page:first-of-type {
+        counter-reset: page-number 0;
+    }
 
-.page-number {
-    display: none !important;
-}
+    .page-number {
+        display: none !important;
+    }
 
-/* =========================================================
+    /* =========================================================
    PAGE BREAK CONTROL
    ← INI YANG PALING PENTING: hapus avoid dari p/ol/ul
 ========================================================= */
-/* HAPUS blok ini:
+    /* HAPUS blok ini:
    .document-page p,
    .document-page ol,
    .document-page ul,
@@ -67,389 +70,10 @@ body {
    }
 */
 
-/* Cukup yang benar-benar tidak boleh terpotong: */
-.paraf-table,
-.signature-wrapper,
-.signature-column {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-}
-
-.pasal-title,
-.pasal-subtitle {
-    page-break-after: avoid;
-    break-after: avoid;
-}
-
-/* =========================================================
-   TYPOGRAPHY
-========================================================= */
-.document-page p {
-    display: block;
-    width: 100%;
-    margin: 0 0 3px 0;               /* ← DIPERKECIL dari 4px */
-    padding: 0;
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.25;
-    text-align: justify;
-    overflow-wrap: break-word;
-}
-
-.document-page h2 {
-    display: block;
-    margin: 0 0 4px 0;               /* ← DIPERKECIL */
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.2;
-    text-align: center;
-    font-weight: bold;
-}
-
-.document-page h3 {
-    font-size: 10pt;
-    margin: 6px 0 3px 0;             /* ← DIPERKECIL */
-}
-
-/* =========================================================
-   TITLE / PASAL
-========================================================= */
-.doc-title {
-    text-align: center;
-    font-weight: bold;
-    font-size: 10pt;
-    margin-bottom: 3px;              /* ← DIPERKECIL */
-}
-
-.doc-no {
-    text-align: center;
-    font-size: 10pt;
-    margin-bottom: 8px;              /* ← DIPERKECIL dari 14px */
-}
-
-.pasal-title {
-    text-align: center;
-    font-weight: bold;
-    font-size: 10pt;
-    margin-top: 6px;                 /* ← DIPERKECIL dari 10px */
-    margin-bottom: 0;
-    line-height: 1.2;
-}
-
-.pasal-subtitle {
-    text-align: center;
-    font-weight: bold;
-    font-size: 10pt;
-    margin-bottom: 4px;              /* ← DIPERKECIL dari 6px */
-    line-height: 1.2;
-}
-
-/* =========================================================
-   INDENT
-========================================================= */
-.indent {
-    margin-left: 0 !important;
-    padding-left: 6mm !important;    /* ← DIPERKECIL dari 8mm */
-    text-indent: -6mm !important;
-}
-
-.indent-2 {
-    margin-left: 0 !important;
-    padding-left: 12mm !important;   /* ← DIPERKECIL dari 16mm */
-    text-indent: -12mm !important;
-}
-
-/* =========================================================
-   FORMULA
-========================================================= */
-.formula {
-    text-align: center !important;
-    font-weight: bold;
-    margin-top: 2px !important;      /* ← DIPERKECIL */
-    margin-bottom: 3px !important;   /* ← DIPERKECIL dari 6px */
-}
-
-/* =========================================================
-   SIGNATURE
-========================================================= */
-.signature-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-top: 10mm;                /* ← DIPERKECIL dari 15mm */
-    text-align: center;
-}
-
-.signature-column {
-    width: 45%;
-    font-size: 10pt;
-    line-height: 1.3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.signature-space {
-    height: 18mm;
-    width: 100%;
-}
-
-.signature-space-2 {
-    height: 6mm;
-    width: 100%;
-}
-
-.signature-image-wrapper-2 {
-    height: 10mm;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 2mm;
-    position: relative;
-    overflow: visible;
-}
-
-.signature-image-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 20mm;
-    padding: 4px;
-}
-
-.signature-image-10 {
-    display: block;
-    width: 20mm;
-    height: 20mm;
-    object-fit: contain;
-}
-
-.signature-image {
-    display: block;
-    max-width: 42mm;
-    max-height: 8mm;
-    object-fit: contain;
-    transform: scale(2) translateY(-5mm);
-    transform-origin: center center;
-    position: relative;
-}
-
-.signature-image-2 {
-    display: block;
-    max-width: 42mm;
-    max-height: 8mm;
-    object-fit: contain;
-    transform: scale(2);
-    transform-origin: center center;
-    position: relative;
-    z-index: 5;
-}
-
-.signature-image-3 {
-    display: inline-block;
-    width: 20mm;
-    height: 20mm;
-    object-fit: contain;
-    vertical-align: middle;
-}
-
-.signature-name-2 {
-    font-weight: bold;
-    text-decoration: underline;
-    min-height: 1.2em;
-}
-
-.signature-name {
-    font-weight: bold;
-    text-decoration: underline;
-    min-height: 1.2em;
-    margin-top: -1mm;
-}
-
-.signature-title {
-    min-height: 1.2em;
-    font-style: italic;
-}
-
-/* =========================================================
-   PARAF TABLE
-========================================================= */
-.paraf-table {
-    margin-top: auto;
-    margin-left: auto;
-    margin-right: 0;
-    margin-bottom: 0;
-    width: 45mm;
-    table-layout: fixed;
-    height: 18mm;
-    border-collapse: collapse;
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.2;
-    page-break-inside: avoid;
-    break-inside: avoid;
-}
-
-.paraf-table td {
-    border: 1px solid #000;
-    text-align: center;
-    vertical-align: middle;
-    padding: 1mm;
-    overflow: hidden;
-}
-
-.paraf-table tr:first-child td {
-    height: 6mm;
-}
-
-.paraf-table tr:last-child td {
-    height: 12mm;
-    width: 50%;
-}
-
-.paraf-table .paraf-title {
-    font-weight: bold;
-    height: 6mm;
-}
-
-.paraf-table .paraf-box {
-    height: 12mm;
-    width: 50%;
-    vertical-align: middle;
-    text-align: center;
-}
-
-.paraf-box-hrd {
-    text-align: center;
-    vertical-align: middle;
-    padding: 4px;
-}
-
-.paraf-table .paraf-box img {
-    display: block;
-    margin: 0 auto;
-    margin-left: -3mm;
-    max-width: 140%;
-    max-height: 140%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    transform: scale(1.4);
-    transform-origin: center center;
-}
-
-/* =========================================================
-   DATA TABLE
-========================================================= */
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 4px 0 6px 0;             /* ← DIPERKECIL dari 6px 0 10px */
-}
-
-.data-table td {
-    vertical-align: top;
-    padding: 0;                      /* ← DIPERKECIL dari 1px 0 */
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.25;
-}
-
-.data-table .data-label {
-    width: 30mm;                     /* ← DIPERKECIL dari 32mm */
-    white-space: nowrap;
-    font-weight: bold;
-    padding-right: 2mm;
-    vertical-align: top;
-}
-
-.data-table .data-sep {
-    width: 4mm;
-    text-align: center;
-    vertical-align: top;
-}
-
-.data-table .data-value {
-    vertical-align: top;
-}
-
-/* =========================================================
-   TWO-COLUMN LIST (BPJS)
-========================================================= */
-.two-col-list {
-    width: 100%;
-    margin: 2px 0 4px 6mm;
-    border-collapse: collapse;
-}
-
-.two-col-list td {
-    width: 50%;
-    padding: 0;
-    vertical-align: top;
-    font-size: 10pt;
-    line-height: 1.25;
-    border: none;
-}
-
-/* =========================================================
-   PRINT — FINAL FIX
-========================================================= */
-@media print {
-    @page {
-        size: A4 portrait;
-        margin: 0 !important;
-    }
-
-    html, body {
-        width: 210mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-    }
-
-    /* Sembunyikan elemen UI */
-    .floating-sign-btn,
-    .floating-sign-btn-2,
-    .modal,
-    .modal-backdrop,
-    .progress-stepper-float,
-    .progress-stepper-card,
-    .app-sidebar,
-    .app-header,
-    .app-toolbar {
-        display: none !important;
-    }
-
-    .document-page {
-        width: 210mm !important;
-        min-height: 297mm !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 10mm 12mm 12mm 12mm !important;  /* ← DIPERKECIL */
-        position: relative;
-        page-break-after: always;
-        break-after: page;
-    }
-
-    .document-page:last-of-type {
-        page-break-after: auto !important;
-        break-after: auto !important;
-    }
-
-    .document-page + .document-page {
-        page-break-before: avoid !important;
-        break-before: avoid !important;
-    }
-
-    /* Hanya ini yang tidak boleh terpotong */
+    /* Cukup yang benar-benar tidak boleh terpotong: */
     .paraf-table,
     .signature-wrapper,
-    .signature-column,
-    .data-table,
-    .two-col-list {
+    .signature-column {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
     }
@@ -460,18 +84,423 @@ body {
         break-after: avoid;
     }
 
-    body,
-    body.stepper-collapsed {
-        padding-top: 0 !important;
+    /* =========================================================
+   TYPOGRAPHY
+========================================================= */
+    .document-page p {
+        display: block;
+        width: 100%;
+        margin: 0 0 3px 0;
+        /* ← DIPERKECIL dari 4px */
+        padding: 0;
+        font-family: "Arial Narrow", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.25;
+        text-align: justify;
+        overflow-wrap: break-word;
     }
-}
- /* =========================================================
+
+    .document-page h2 {
+        display: block;
+        margin: 0 0 4px 0;
+        /* ← DIPERKECIL */
+        font-family: "Arial Narrow", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.2;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .document-page h3 {
+        font-size: 10pt;
+        margin: 6px 0 3px 0;
+        /* ← DIPERKECIL */
+    }
+
+    /* =========================================================
+   TITLE / PASAL
+========================================================= */
+    .doc-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 10pt;
+        margin-bottom: 3px;
+        /* ← DIPERKECIL */
+    }
+
+    .doc-no {
+        text-align: center;
+        font-size: 10pt;
+        margin-bottom: 8px;
+        /* ← DIPERKECIL dari 14px */
+    }
+
+    .pasal-title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 10pt;
+        margin-top: 6px;
+        /* ← DIPERKECIL dari 10px */
+        margin-bottom: 0;
+        line-height: 1.2;
+    }
+
+    .pasal-subtitle {
+        text-align: center;
+        font-weight: bold;
+        font-size: 10pt;
+        margin-bottom: 4px;
+        /* ← DIPERKECIL dari 6px */
+        line-height: 1.2;
+    }
+
+    /* =========================================================
+   INDENT
+========================================================= */
+    .indent {
+        margin-left: 0 !important;
+        padding-left: 6mm !important;
+        /* ← DIPERKECIL dari 8mm */
+        text-indent: -6mm !important;
+    }
+
+    .indent-2 {
+        margin-left: 0 !important;
+        padding-left: 12mm !important;
+        /* ← DIPERKECIL dari 16mm */
+        text-indent: -12mm !important;
+    }
+
+    /* =========================================================
+   FORMULA
+========================================================= */
+    .formula {
+        text-align: center !important;
+        font-weight: bold;
+        margin-top: 2px !important;
+        /* ← DIPERKECIL */
+        margin-bottom: 3px !important;
+        /* ← DIPERKECIL dari 6px */
+    }
+
+    /* =========================================================
+   SIGNATURE
+========================================================= */
+    .signature-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 10mm;
+        /* ← DIPERKECIL dari 15mm */
+        text-align: center;
+    }
+
+    .signature-column {
+        width: 45%;
+        font-size: 10pt;
+        line-height: 1.3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .signature-space {
+        height: 18mm;
+        width: 100%;
+    }
+
+    .signature-space-2 {
+        height: 6mm;
+        width: 100%;
+    }
+
+    .signature-image-wrapper-2 {
+        height: 10mm;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2mm;
+        position: relative;
+        overflow: visible;
+    }
+
+    .signature-image-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 20mm;
+        padding: 4px;
+    }
+
+    .signature-image-10 {
+        display: block;
+        width: 20mm;
+        height: 20mm;
+        object-fit: contain;
+    }
+
+    .signature-image {
+        display: block;
+        max-width: 42mm;
+        max-height: 8mm;
+        object-fit: contain;
+        transform: scale(2) translateY(-5mm);
+        transform-origin: center center;
+        position: relative;
+    }
+
+    .signature-image-2 {
+        display: block;
+        max-width: 42mm;
+        max-height: 8mm;
+        object-fit: contain;
+        transform: scale(2);
+        transform-origin: center center;
+        position: relative;
+        z-index: 5;
+    }
+
+    .signature-image-3 {
+        display: inline-block;
+        width: 20mm;
+        height: 20mm;
+        object-fit: contain;
+        vertical-align: middle;
+    }
+
+    .signature-name-2 {
+        font-weight: bold;
+        text-decoration: underline;
+        min-height: 1.2em;
+    }
+
+    .signature-name {
+        font-weight: bold;
+        text-decoration: underline;
+        min-height: 1.2em;
+        margin-top: -1mm;
+    }
+
+    .signature-title {
+        min-height: 1.2em;
+        font-style: italic;
+    }
+
+    /* =========================================================
+   PARAF TABLE
+========================================================= */
+    .paraf-table {
+        margin-top: auto;
+        margin-left: auto;
+        margin-right: 0;
+        margin-bottom: 0;
+        width: 45mm;
+        table-layout: fixed;
+        height: 18mm;
+        border-collapse: collapse;
+        font-family: "Arial Narrow", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.2;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .paraf-table td {
+        border: 1px solid #000;
+        text-align: center;
+        vertical-align: middle;
+        padding: 1mm;
+        overflow: hidden;
+    }
+
+    .paraf-table tr:first-child td {
+        height: 6mm;
+    }
+
+    .paraf-table tr:last-child td {
+        height: 12mm;
+        width: 50%;
+    }
+
+    .paraf-table .paraf-title {
+        font-weight: bold;
+        height: 6mm;
+    }
+
+    .paraf-table .paraf-box {
+        height: 12mm;
+        width: 50%;
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .paraf-box-hrd {
+        text-align: center;
+        vertical-align: middle;
+        padding: 4px;
+    }
+
+    .paraf-table .paraf-box img {
+        display: block;
+        margin: 0 auto;
+        margin-left: -3mm;
+        max-width: 140%;
+        max-height: 140%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        transform: scale(1.4);
+        transform-origin: center center;
+    }
+
+    /* =========================================================
+   DATA TABLE
+========================================================= */
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 4px 0 6px 0;
+        /* ← DIPERKECIL dari 6px 0 10px */
+    }
+
+    .data-table td {
+        vertical-align: top;
+        padding: 0;
+        /* ← DIPERKECIL dari 1px 0 */
+        font-family: "Arial Narrow", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.25;
+    }
+
+    .data-table .data-label {
+        width: 30mm;
+        /* ← DIPERKECIL dari 32mm */
+        white-space: nowrap;
+        font-weight: bold;
+        padding-right: 2mm;
+        vertical-align: top;
+    }
+
+    .data-table .data-sep {
+        width: 4mm;
+        text-align: center;
+        vertical-align: top;
+    }
+
+    .data-table .data-value {
+        vertical-align: top;
+    }
+
+    /* =========================================================
+   TWO-COLUMN LIST (BPJS)
+========================================================= */
+    .two-col-list {
+        width: 100%;
+        margin: 2px 0 4px 6mm;
+        border-collapse: collapse;
+    }
+
+    .two-col-list td {
+        width: 50%;
+        padding: 0;
+        vertical-align: top;
+        font-size: 10pt;
+        line-height: 1.25;
+        border: none;
+    }
+
+    /* =========================================================
+   PRINT — FINAL FIX
+========================================================= */
+    @media print {
+        @page {
+            size: A4 portrait;
+            margin: 0 !important;
+        }
+
+        html,
+        body {
+            width: 210mm !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+        }
+
+        /* Sembunyikan elemen UI */
+        .floating-sign-btn,
+        .floating-sign-btn-2,
+        .modal,
+        .modal-backdrop,
+        .progress-stepper-float,
+        .progress-stepper-card,
+        .app-sidebar,
+        .app-header,
+        .app-toolbar {
+            display: none !important;
+        }
+
+        .document-page {
+            width: 210mm !important;
+            min-height: 297mm !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 10mm 12mm 12mm 12mm !important;
+            /* ← DIPERKECIL */
+            position: relative;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .document-page:last-of-type {
+            page-break-after: auto !important;
+            break-after: auto !important;
+        }
+
+        .document-page+.document-page {
+            page-break-before: avoid !important;
+            break-before: avoid !important;
+        }
+
+        /* Hanya ini yang tidak boleh terpotong */
+        .paraf-table,
+        .signature-wrapper,
+        .signature-column,
+        .data-table,
+        .two-col-list {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+
+        .pasal-title,
+        .pasal-subtitle {
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+
+        body,
+        body.stepper-collapsed {
+            padding-top: 0 !important;
+        }
+    }
+
+    /* =========================================================
        FLOATING SIGN BUTTON
     ========================================================= */
     @keyframes floatPulse {
-        0%   { box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45); }
-        50%  { box-shadow: 0 8px 36px rgba(0, 158, 247, 0.75); }
-        100% { box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45); }
+        0% {
+            box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45);
+        }
+
+        50% {
+            box-shadow: 0 8px 36px rgba(0, 158, 247, 0.75);
+        }
+
+        100% {
+            box-shadow: 0 8px 24px rgba(0, 158, 247, 0.45);
+        }
     }
 
     .floating-sign-btn {
@@ -662,73 +691,75 @@ body {
        ===================================================== */
     @media (max-width: 576px) {
 
-    /* ============ MODAL CONTAINER ============ */
-    #kt_modal_sign.modal {
-        padding: 0 !important;
-        overflow-x: hidden;
-    }
+        /* ============ MODAL CONTAINER ============ */
+        #kt_modal_sign.modal {
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
 
-    /* ============ MODAL DIALOG ============ */
+        /* ============ MODAL DIALOG ============ */
 
-     #kt_modal_sign .modal-dialog {
-        margin-top: auto !important;      /* dorong ke bawah */
-        margin-bottom: 500px !important;   /* jarak dari bawah */
-        display: flex;
-       
-    }
+        #kt_modal_sign .modal-dialog {
+            margin-top: auto !important;
+            /* dorong ke bawah */
+            margin-bottom: 500px !important;
+            /* jarak dari bawah */
+            display: flex;
 
-    /* ============ MODAL CONTENT ============ */
-    #kt_modal_sign .modal-content {
-        border-radius: 20px 20px 0 0 !important;
-        max-height: 92vh;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-    }
+        }
 
-    /* ============ HEADER ============ */
-    #kt_modal_sign .modal-header {
-        padding: 18px 22px 14px;
-        flex-shrink: 0;
-    }
+        /* ============ MODAL CONTENT ============ */
+        #kt_modal_sign .modal-content {
+            border-radius: 20px 20px 0 0 !important;
+            max-height: 92vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
 
-    #kt_modal_sign .modal-title {
-        font-size: 15px;
-    }
+        /* ============ HEADER ============ */
+        #kt_modal_sign .modal-header {
+            padding: 18px 22px 14px;
+            flex-shrink: 0;
+        }
 
-    /* ============ BODY ============ */
-    #kt_modal_sign .modal-body {
-        padding: 20px 22px;
-        overflow-y: auto;
-        flex: 1;
-    }
+        #kt_modal_sign .modal-title {
+            font-size: 15px;
+        }
 
-    /* ============ FOOTER ============ */
-    #kt_modal_sign .modal-footer {
-        padding: 14px 22px 20px;
-        flex-direction: column-reverse;
-        flex-shrink: 0;
-        border-top: 1px solid #f1f5f9;
-    }
+        /* ============ BODY ============ */
+        #kt_modal_sign .modal-body {
+            padding: 20px 22px;
+            overflow-y: auto;
+            flex: 1;
+        }
 
-    #kt_modal_sign .modal-footer .btn {
-        width: 100%;
-        padding: 12px;
-        font-weight: 600;
-    }
+        /* ============ FOOTER ============ */
+        #kt_modal_sign .modal-footer {
+            padding: 14px 22px 20px;
+            flex-direction: column-reverse;
+            flex-shrink: 0;
+            border-top: 1px solid #f1f5f9;
+        }
 
-    /* ============ CANVAS ============ */
-    .signature-pad-canvas {
-        height: 160px;
-    }
+        #kt_modal_sign .modal-footer .btn {
+            width: 100%;
+            padding: 12px;
+            font-weight: 600;
+        }
 
-    .signature-clear-btn {
-        top: 8px;
-        right: 8px;
-        font-size: 11px;
-        padding: 4px 10px;
+        /* ============ CANVAS ============ */
+        .signature-pad-canvas {
+            height: 160px;
+        }
+
+        .signature-clear-btn {
+            top: 8px;
+            right: 8px;
+            font-size: 11px;
+            padding: 4px 10px;
+        }
     }
-}   
 
     /* Tablet */
     @media (min-width: 577px) and (max-width: 768px) {

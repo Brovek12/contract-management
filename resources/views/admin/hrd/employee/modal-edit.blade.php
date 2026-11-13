@@ -3,7 +3,8 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Edit Project</h5>
-                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
+                    aria-label="Close">
                     <i class="ki-duotone ki-cross fs-2x"><span class="path1"></span><span class="path2"></span></i>
                 </div>
             </div>
@@ -19,14 +20,8 @@
                             Kode
                             <span class="text-danger">*</span>
                         </label>
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="edit_code{{ $item->id }}"
-                            name="code"
-                            value="{{ $item->code }}"
-                            required
-                        >
+                        <input type="text" class="form-control" id="edit_code{{ $item->id }}" name="code"
+                            value="{{ $item->code }}" required>
                     </div>
 
                     <!-- Nama -->
@@ -35,14 +30,8 @@
                             Nama Project
                             <span class="text-danger">*</span>
                         </label>
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="edit_name{{ $item->id }}"
-                            name="name"
-                            value="{{ $item->name }}"
-                            required
-                        >
+                        <input type="text" class="form-control" id="edit_name{{ $item->id }}" name="name"
+                            value="{{ $item->name }}" required>
                     </div>
 
                     <!-- Lokasi -->
@@ -50,13 +39,8 @@
                         <label for="edit_location{{ $item->id }}" class="form-label">
                             Lokasi
                         </label>
-                        <input
-                            type="text"
-                            class="form-control"
-                            id="edit_location{{ $item->id }}"
-                            name="location"
-                            value="{{ $item->location }}"
-                        >
+                        <input type="text" class="form-control" id="edit_location{{ $item->id }}" name="location"
+                            value="{{ $item->location }}">
                     </div>
 
                     <!-- Status -->
@@ -66,12 +50,7 @@
                             <span class="text-danger">*</span>
                         </label>
 
-                        <select
-                            class="form-select"
-                            id="edit_is_active{{ $item->id }}"
-                            name="is_active"
-                            required
-                        >
+                        <select class="form-select" id="edit_is_active{{ $item->id }}" name="is_active" required>
                             <option value="1" {{ $item->is_active == 1 ? 'selected' : '' }}>
                                 Aktif
                             </option>

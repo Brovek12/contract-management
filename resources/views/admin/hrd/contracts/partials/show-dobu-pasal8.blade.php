@@ -5,7 +5,7 @@
 @if ($type === 'ipfms-dobu' || $type === 'ipfms-dobu-2')
 
     {{-- ========================================================= --}}
-    {{-- IPFMS-DOBU: PAKAIAN DAN SEPATU KERJA                     --}}
+    {{-- IPFMS-DOBU: PAKAIAN DAN SEPATU KERJA --}}
     {{-- ========================================================= --}}
     <div class="pasal-title">PASAL 8</div>
     <div class="pasal-subtitle">PAKAIAN DAN SEPATU KERJA</div>

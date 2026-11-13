@@ -73,9 +73,9 @@
 @else
 
     {{-- ============================================ --}}
-    {{-- DEFAULT — 5 hari kerja 08.00–17.00           --}}
-    {{-- (managerial & project lain: PEP, ELIS 5.2,   --}}
-    {{--  ENI Lembur, non-managerial lain)            --}}
+    {{-- DEFAULT — 5 hari kerja 08.00–17.00 --}}
+    {{-- (managerial & project lain: PEP, ELIS 5.2, --}}
+    {{-- ENI Lembur, non-managerial lain) --}}
     {{-- ============================================ --}}
     <div class="pasal-title">PASAL 2</div>
     <div class="pasal-subtitle">HARI DAN JAM KERJA</div>

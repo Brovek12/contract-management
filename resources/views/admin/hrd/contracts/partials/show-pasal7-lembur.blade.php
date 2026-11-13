@@ -1,22 +1,22 @@
 {{-- ============================================================= --}}
-{{-- PASAL 7 - KETENTUAN LEMBUR / PIKET / ALL-IN                   --}}
+{{-- PASAL 7 - KETENTUAN LEMBUR / PIKET / ALL-IN --}}
 {{-- ============================================================= --}}
 
 @php
     $category = $category ?? ($contract->category ?? null);
-    $type     = $type     ?? ($contract->type     ?? null);
+    $type = $type ?? ($contract->type ?? null);
 @endphp
 
 @if ($category === 'managerial' && $type !== 'all-in')
 
     {{-- ============================= --}}
-    {{-- MANAGERIAL: KETENTUAN ALL-IN  --}}
+    {{-- MANAGERIAL: KETENTUAN ALL-IN --}}
 
     {{-- ============================= --}}
-    {{-- MANAGERIAL: KETENTUAN LEMBUR  --}}
+    {{-- MANAGERIAL: KETENTUAN LEMBUR --}}
 
     {{-- ============================= --}}
-    {{-- MANAGERIAL: KETENTUAN PIKET  --}}
+    {{-- MANAGERIAL: KETENTUAN PIKET --}}
     {{-- ============================= --}}
     <div class="pasal-title">PASAL 7</div>
     <div class="pasal-subtitle">KETENTUAN PIKET</div>
@@ -51,30 +51,35 @@
         sama dengan perhitungan Piket pada Hari Libur
     </p>
 
-    @elseif ($type === 'all-in')
+@elseif ($type === 'all-in')
 
     {{-- ============================================ --}}
-    {{-- ALL-IN: KETENTUAN KOMPENSASI GAJI ALL-IN     --}}
+    {{-- ALL-IN: KETENTUAN KOMPENSASI GAJI ALL-IN --}}
     {{-- ============================================ --}}
     <div class="pasal-title">PASAL 7</div>
     <div class="pasal-subtitle">KETENTUAN ALL-IN</div>
 
     <p>
-       1. Karyawan bersedia untuk bekerja melebihi jam kerja yang telah ditetapkan bilamana Pengusaha memandang perlu berdasarkan perintah Pengusaha, demikian pula halnya Karyawan bersedia melaksanakan tugas pada hari-hari libur atau hari raya.
+        1. Karyawan bersedia untuk bekerja melebihi jam kerja yang telah ditetapkan bilamana Pengusaha memandang perlu
+        berdasarkan perintah Pengusaha, demikian pula halnya Karyawan bersedia melaksanakan tugas pada hari-hari libur atau
+        hari raya.
     </p>
 
     <p>
-       2.	Karyawan menyetujui bahwa Upah/Gaji bulanan yang diterima merupakan sistem upah All-In, di mana seluruh imbalan atas pelaksanaan kerja di luar jam kerja biasa, baik pada hari kerja, hari libur mingguan, maupun hari raya, telah masuk dan diperhitungkan secara menyeluruh ke dalam gaji bulanan Karyawan
+        2. Karyawan menyetujui bahwa Upah/Gaji bulanan yang diterima merupakan sistem upah All-In, di mana seluruh imbalan
+        atas pelaksanaan kerja di luar jam kerja biasa, baik pada hari kerja, hari libur mingguan, maupun hari raya, telah
+        masuk dan diperhitungkan secara menyeluruh ke dalam gaji bulanan Karyawan
     </p>
 
     <p>
-      3.	Berdasarkan sistem All-In tersebut, Pengusaha tidak membayarkan upah atau biaya tambahan per jam maupun per hari untuk kelebihan jam kerja yang dilakukan Karyawan.
+        3. Berdasarkan sistem All-In tersebut, Pengusaha tidak membayarkan upah atau biaya tambahan per jam maupun per hari
+        untuk kelebihan jam kerja yang dilakukan Karyawan.
     </p>
 
 @else
 
     {{-- ============================= --}}
-    {{-- DEFAULT: KETENTUAN LEMBUR    --}}
+    {{-- DEFAULT: KETENTUAN LEMBUR --}}
     {{-- ============================= --}}
     <div class="pasal-title">PASAL 7</div>
     <div class="pasal-subtitle">KETENTUAN LEMBUR</div>

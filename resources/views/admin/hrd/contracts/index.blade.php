@@ -352,7 +352,7 @@
                                             {{-- Status --}}
                                             <td class="text-center">
                                                 @php
-                                                   $statusAction = null;
+                                                    $statusAction = null;
                                                     $isHarian = ($item->category === 'harian' || $item->type === 'harian-biasa');
                                                     if ($isHarian) {
                                                         $statusMap = [
@@ -360,8 +360,7 @@
                                                             'sent' => ['badge-light-warning', 'Sent'],
                                                             'signed-hrd' => ['badge-light-success', 'Complete'], // <-- TAMBAHKAN INI
                                                         ];
-                                                    }
-                                                     else {
+                                                    } else {
                                                         // Mapping Kontrak (yang sudah kamu buat sebelumnya)
                                                         $statusMap = [
                                                             'draft' => ['badge-light-secondary', 'Draft'],
@@ -501,14 +500,14 @@
                                                                 @endif
 
                                                                 {{-- Stop Contract hanya muncul jika belum complete/stop --}}
-                                                               
-                                                                    <li>
-                                                                        <a class="dropdown-item text-danger" href="javascript:void(0)"
-                                                                            onclick="confirmStop({{ $item->id }})">
-                                                                            <i class="ki-outline ki-cross-circle fs-4 me-2"></i>
-                                                                            Stop Contract
-                                                                        </a>
-                                                                    </li>
+
+                                                                <li>
+                                                                    <a class="dropdown-item text-danger" href="javascript:void(0)"
+                                                                        onclick="confirmStop({{ $item->id }})">
+                                                                        <i class="ki-outline ki-cross-circle fs-4 me-2"></i>
+                                                                        Stop Contract
+                                                                    </a>
+                                                                </li>
                                                             @endcan
 
                                                             {{-- Aksi status (Send / Approve HRD / Approve GM) --}}
@@ -550,9 +549,11 @@
 
                                                 {{-- Form tersembunyi Stop --}}
                                                 {{-- Form tersembunyi Stop --}}
-                                               <form id="stop-form-{{ $item->id }}" action="{{ route('contracts.stop', $item->id) }}" method="POST" style="display:none;">
+                                                <form id="stop-form-{{ $item->id }}"
+                                                    action="{{ route('contracts.stop', $item->id) }}" method="POST"
+                                                    style="display:none;">
                                                     @csrf
-                                                 @method('PUT')
+                                                    @method('PUT')
 
                                                     {{-- hidden input untuk alasan & tanggal --}}
                                                     <input type="hidden" name="stop_reason" value="">
@@ -1122,63 +1123,63 @@
             });
         }
 
-       function confirmStop(id) {
-    Swal.fire({
-        title: 'Hentikan Kontrak?',
-        html: `
-            <div style="text-align:left; font-size:14px; line-height:1.6;">
-                <p style="margin-bottom:10px;">Kontrak ini akan dihentikan (Stop) dan tidak bisa dilanjutkan kembali.</p>
+        function confirmStop(id) {
+            Swal.fire({
+                title: 'Hentikan Kontrak?',
+                html: `
+                <div style="text-align:left; font-size:14px; line-height:1.6;">
+                    <p style="margin-bottom:10px;">Kontrak ini akan dihentikan (Stop) dan tidak bisa dilanjutkan kembali.</p>
 
-                <label style="font-weight:600; display:block; margin-bottom:4px;">Alasan Penghentian</label>
-                <select id="swal-stop-reason" class="form-select form-select-sm" style="width:100%; margin-bottom:12px;">
-                    <option value="">-- Pilih Alasan --</option>
-                    <option value="meninggal_dunia">Meninggal Dunia</option>
-                    <option value="resign">Resign</option>
-                    <option value="phk">PHK</option>
-                    <option value="naik_pkwtt">Naik PKWTT</option>
-                </select>
+                    <label style="font-weight:600; display:block; margin-bottom:4px;">Alasan Penghentian</label>
+                    <select id="swal-stop-reason" class="form-select form-select-sm" style="width:100%; margin-bottom:12px;">
+                        <option value="">-- Pilih Alasan --</option>
+                        <option value="meninggal_dunia">Meninggal Dunia</option>
+                        <option value="resign">Resign</option>
+                        <option value="phk">PHK</option>
+                        <option value="naik_pkwtt">Naik PKWTT</option>
+                    </select>
 
-                <label style="font-weight:600; display:block; margin-bottom:4px;">Tanggal Penghentian</label>
-                <input type="date" id="swal-stop-date" class="form-control form-control-sm" style="width:100%;">
-            </div>
-        `,
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'Ya, Hentikan',
-        cancelButtonText: 'Batal',
-        customClass: {
-            confirmButton: 'btn btn-danger',
-            cancelButton: 'btn btn-light'
-        },
-        buttonsStyling: false,
-        focusConfirm: false,
-        preConfirm: () => {
-            const reason = document.getElementById('swal-stop-reason').value;
-            const date   = document.getElementById('swal-stop-date').value;
+                    <label style="font-weight:600; display:block; margin-bottom:4px;">Tanggal Penghentian</label>
+                    <input type="date" id="swal-stop-date" class="form-control form-control-sm" style="width:100%;">
+                </div>
+            `,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Hentikan',
+                cancelButtonText: 'Batal',
+                customClass: {
+                    confirmButton: 'btn btn-danger',
+                    cancelButton: 'btn btn-light'
+                },
+                buttonsStyling: false,
+                focusConfirm: false,
+                preConfirm: () => {
+                    const reason = document.getElementById('swal-stop-reason').value;
+                    const date = document.getElementById('swal-stop-date').value;
 
-            if (!reason) {
-                Swal.showValidationMessage('Alasan penghentian wajib dipilih.');
-                return false;
-            }
-            if (!date) {
-                Swal.showValidationMessage('Tanggal penghentian wajib diisi.');
-                return false;
-            }
+                    if (!reason) {
+                        Swal.showValidationMessage('Alasan penghentian wajib dipilih.');
+                        return false;
+                    }
+                    if (!date) {
+                        Swal.showValidationMessage('Tanggal penghentian wajib diisi.');
+                        return false;
+                    }
 
-            return { reason, date };
+                    return { reason, date };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.getElementById('stop-form-' + id);
+
+                    // isi hidden input sebelum submit
+                    form.querySelector('input[name="stop_reason"]').value = result.value.reason;
+                    form.querySelector('input[name="stopped_at"]').value = result.value.date;
+
+                    form.submit();
+                }
+            });
         }
-    }).then((result) => {
-        if (result.isConfirmed) {
-            const form = document.getElementById('stop-form-' + id);
-
-            // isi hidden input sebelum submit
-            form.querySelector('input[name="stop_reason"]').value = result.value.reason;
-            form.querySelector('input[name="stopped_at"]').value  = result.value.date;
-
-            form.submit();
-        }
-    });
-}
 
         $('#btnExportExcel').on('click', function () {
             var params = new URLSearchParams({
