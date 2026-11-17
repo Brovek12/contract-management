@@ -866,7 +866,7 @@ public function stop(Request $request, Contract $contract)
             $contracts = Contract::whereIn('id', $ids)->get();
 
             // Validasi: semua harus draft
-            $invalid = $contracts->where('status', '!=', 'draft');
+            $invalid = $contracts->where('status', '!=', 'signed-hrd')->where('status', '!=', 'draft');
             if ($invalid->isNotEmpty()) {
                 return back()->with('ERR', 'Beberapa contract tidak berstatus Draft. Bulk send dibatalkan.');
             }
@@ -890,9 +890,9 @@ public function stop(Request $request, Contract $contract)
         try {
             $contracts = Contract::whereIn('id', $ids)->get();
 
-            $invalid = $contracts->where('status', '!=', 'signed');
+            $invalid = $contracts->where('status', '!=', 'signed-hrd')->where('status', '!=', 'draft');
             if ($invalid->isNotEmpty()) {
-                return back()->with('ERR', 'Beberapa contract tidak berstatus Signed. Bulk approve HRD dibatalkan.');
+                return back()->with('ERR', 'Beberapa contract tidak berstatus Draft atau Signed-HRD. Bulk approve HRD dibatalkan.');
             }
 
             foreach ($contracts as $contract) {
@@ -924,10 +924,10 @@ public function stop(Request $request, Contract $contract)
         try {
             $contracts = Contract::whereIn('id', $ids)->get();
 
-            $invalid = $contracts->where('status', '!=', 'signed-hrd');
-            if ($invalid->isNotEmpty()) {
-                return back()->with('ERR', 'Beberapa contract tidak berstatus Signed-HRD. Bulk approve Head dibatalkan.');
-            }
+            // $invalid = $contracts->where('status', '!=', 'signed-hrd');
+            // if ($invalid->isNotEmpty()) {
+            //     return back()->with('ERR', 'Beberapa contract tidak berstatus Signed-HRD. Bulk approve Head dibatalkan.');
+            // }
 
             foreach ($contracts as $contract) {
                 $qrPath = $this->generateQrForContract($contract, 'head');
