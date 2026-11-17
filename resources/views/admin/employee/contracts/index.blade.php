@@ -35,6 +35,110 @@
 
     <div id="kt_app_content_container"
          class="app-container container-xxl">
+   @php
+    // Kategori status
+    $needReview = $contracts->whereIn('status', ['sent', 'viewed']);
+    
+    $signed = $contracts->where('status', 'signed');
+    
+    // Mendekati habis: end_date < 1 minggu dari sekarang,
+    // belum signed, belum expired, dan end_date belum lewat
+    $expiringSoon = $contracts->filter(function ($c) {
+        if (in_array($c->status, ['signed', 'expired'])) {
+            return false;
+        }
+        if (!$c->end_date) {
+            return false;
+        }
+        return $c->end_date->isFuture()
+            && $c->end_date->lte(now()->addWeek());
+    });
+    
+    $total = $contracts->count();
+@endphp
+
+<!--begin::Summary Cards-->
+<div class="row g-5 g-xl-8 mb-5 mb-xl-8">
+
+    <!--begin::Perlu Review-->
+    <div class="col-xl-3">
+        <div class="card card-flush h-md-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="d-flex flex-center rounded-circle bg-light-warning w-50px h-50px me-4">
+                    <i class="ki-duotone ki-time fs-2x text-warning">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="text-gray-500 fw-semibold fs-7">Perlu Review</span>
+                    <span class="text-gray-800 fw-bold fs-2">{{ $needReview->count() }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::Perlu Review-->
+
+    <!--begin::Akan Habis-->
+    <div class="col-xl-3">
+        <div class="card card-flush h-md-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="d-flex flex-center rounded-circle bg-light-danger w-50px h-50px me-4">
+                    <i class="ki-duotone ki-information-5 fs-2x text-danger">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                        <span class="path3"></span>
+                    </i>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="text-gray-500 fw-semibold fs-7">Akan Habis (< 1 Minggu)</span>
+                    <span class="text-gray-800 fw-bold fs-2">{{ $expiringSoon->count() }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::Akan Habis-->
+
+    <!--begin::Selesai-->
+    <div class="col-xl-3">
+        <div class="card card-flush h-md-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="d-flex flex-center rounded-circle bg-light-success w-50px h-50px me-4">
+                    <i class="ki-duotone ki-check-circle fs-2x text-success">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="text-gray-500 fw-semibold fs-7">Selesai</span>
+                    <span class="text-gray-800 fw-bold fs-2">{{ $signed->count() }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::Selesai-->
+
+    <!--begin::Total-->
+    <div class="col-xl-3">
+        <div class="card card-flush h-md-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="d-flex flex-center rounded-circle bg-light-primary w-50px h-50px me-4">
+                    <i class="ki-duotone ki-document fs-2x text-primary">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="text-gray-500 fw-semibold fs-7">Total Kontrak</span>
+                    <span class="text-gray-800 fw-bold fs-2">{{ $total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::Total-->
+
+</div>
+<!--end::Summary Cards-->
 
         <!--begin::Card-->
         <div class="card">
