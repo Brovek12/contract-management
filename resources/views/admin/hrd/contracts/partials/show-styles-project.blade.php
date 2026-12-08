@@ -161,14 +161,14 @@
         margin-left: 0 !important;
         padding-left: 6mm !important;
         /* ← DIPERKECIL dari 8mm */
-        text-indent: -6mm !important;
+        text-indent: 0mm !important;
     }
 
     .indent-2 {
         margin-left: 0 !important;
         padding-left: 12mm !important;
         /* ← DIPERKECIL dari 16mm */
-        text-indent: -12mm !important;
+        text-indent: 0mm !important;
     }
 
     /* =========================================================

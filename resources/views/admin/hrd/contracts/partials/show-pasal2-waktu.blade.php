@@ -86,10 +86,10 @@
     </p>
 
     <p class="indent">o Senin s/d Kamis : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 1 (satu) jam</p>
-    <p class="indent-2">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
+    <p class="indent">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
 
     <p class="indent">o Jum'at : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 2 (dua) jam</p>
-    <p class="indent-2">Jam 11.30 WITA s/d 13.30 WITA</p>
+    <p class="indent">Jam 11.30 WITA s/d 13.30 WITA</p>
 
     <p class="indent">o Sabtu s/d Minggu : Libur</p>
 

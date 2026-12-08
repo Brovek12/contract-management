@@ -472,9 +472,9 @@
         </p>
 
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
-        <p class="indent-2">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
-        <p class="indent-2">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
+        <p class="indent">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
+        <p class="indent">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
+        <p class="indent">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
 
         <p class="indent"><strong>b. Ketidakhadiran Berturut-turut (Mangkir)</strong></p>
         <p class="indent">
@@ -494,9 +494,9 @@
             memperoleh persetujuan.
         </p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
-        <p class="indent-2">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
-        <p class="indent-2">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
+        <p class="indent">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
+        <p class="indent">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
+        <p class="indent">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
 
         <p>3. <strong>Keselamatan, Kesehatan Kerja (K3), dan Fasilitas</strong></p>
         <p class="indent">
@@ -506,10 +506,10 @@
             berada di area kerja.
         </p>
         <p class="indent">Sanksi :</p>
-        <p class="indent-2">- Pelanggaran ke-1: Teguran tertulis</p>
-        <p class="indent-2">- Pelanggaran ke-2: Surat Peringatan Pertama (SP I)</p>
-        <p class="indent-2">- Pelanggaran ke-3: Surat Peringatan Kedua (SP II)</p>
-        <p class="indent-2">- Pelanggaran ke-4: Surat Peringatan Ketiga (SP III)</p>
+        <p class="indent">- Pelanggaran ke-1: Teguran tertulis</p>
+        <p class="indent">- Pelanggaran ke-2: Surat Peringatan Pertama (SP I)</p>
+        <p class="indent">- Pelanggaran ke-3: Surat Peringatan Kedua (SP II)</p>
+        <p class="indent">- Pelanggaran ke-4: Surat Peringatan Ketiga (SP III)</p>
 
         <table class="paraf-table">
             <tr>
@@ -561,9 +561,9 @@
             dengan standar operasional prosedur Perusahaan.
         </p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
-        <p class="indent-2">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
-        <p class="indent-2">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
+        <p class="indent">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
+        <p class="indent">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
+        <p class="indent">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
 
         <p>5. <strong>Larangan Tidur dan Kelalaian di Jam Kerja</strong></p>
         <p class="indent">
@@ -572,9 +572,9 @@
             kerja, dan/atau operasional Perusahaan.
         </p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
-        <p class="indent-2">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
-        <p class="indent-2">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
+        <p class="indent">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
+        <p class="indent">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
+        <p class="indent">- Pelanggaran ketiga: Surat Peringatan Ketiga (SP III)</p>
 
         <p>6. <strong>Kewajiban Pemutakhiran Data Pekerja</strong></p>
         <p class="indent">
@@ -656,37 +656,37 @@
             yang tidak sesuai dengan ketentuan kerapian dan standar penampilan Perusahaan.</p>
         <p class="indent">Kategori Pelanggaran: Ringan</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama (SP I)</p>
-        <p class="indent-2">Pelanggaran ke-2: Surat Peringatan Kedua (SP II)</p>
-        <p class="indent-2">Pelanggaran ke-3: Skorsing 1 (satu) minggu</p>
+        <p class="indent">Pelanggaran ke-1: Surat Peringatan Pertama (SP I)</p>
+        <p class="indent">Pelanggaran ke-2: Surat Peringatan Kedua (SP II)</p>
+        <p class="indent">Pelanggaran ke-3: Skorsing 1 (satu) minggu</p>
 
         <p>2. <strong>Penyalahgunaan Waktu Kerja:</strong> Pekerja dilarang berdagang bukan untuk kepentingan perusahaan dan
             tidak berkaitan dengan tugas dan tanggung jawab pekerjaan pada jam kerja.</p>
         <p class="indent">Kategori Pelanggaran: Sedang</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: SP I</p>
-        <p class="indent-2">Pelanggaran ke-2: SP II</p>
-        <p class="indent-2">Pelanggaran ke-3: SP III atau Skorsing</p>
+        <p class="indent">Pelanggaran ke-1: SP I</p>
+        <p class="indent">Pelanggaran ke-2: SP II</p>
+        <p class="indent">Pelanggaran ke-3: SP III atau Skorsing</p>
 
         <p>3. <strong>Insubordinasi:</strong> Pekerja dilarang menolak atau mengabaikan perintah atasan yang sah dan
             berkaitan langsung dengan pelaksanaan tugas pekerjaan.</p>
         <p class="indent">Kategori Pelanggaran: Sedang</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: SP I</p>
-        <p class="indent-2">Pelanggaran ke-2: SP II</p>
-        <p class="indent-2">Pelanggaran ke-3: SP III atau Skorsing</p>
+        <p class="indent">Pelanggaran ke-1: SP I</p>
+        <p class="indent">Pelanggaran ke-2: SP II</p>
+        <p class="indent">Pelanggaran ke-3: SP III atau Skorsing</p>
         <p>4. <strong>Mengabaikan Prosedur Kerja:</strong> Pekerja wajib mematuhi prosedur kerja sesuai surat edaran
             instruksi teknis, serta program kerja yang ditetapkan oleh Perusahaan atau User.</p>
         <p class="indent">Kategori Pelanggaran: Sedang - Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
         <p>5. <strong>Keterangan Tidak Benar:</strong> Pekerja dilarang memberikan laporan, data, atau informasi yang tidak
             benar terkait aset, pekerjaan, atau kegiatan operasional Perusahaan.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Skorsing</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <p>6. <strong>Kerahasiaan Perusahaan:</strong> Pekerja terbukti membocorkan informasi atau rahasia internal
             Perusahaan tanpa izin yang sah.</p>
@@ -697,9 +697,9 @@
             terhadap aset Perusahaan/User atau mempersulit kegiatan perusahaan dan atau menyebabkan kecelakaan kerja.</p>
         <p class="indent">Kategori Pelanggaran: Ringan / Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Apabila berdampak ringan dan tidak menimbulkan kerugian material yang signifikan: Surat
+        <p class="indent">a. Apabila berdampak ringan dan tidak menimbulkan kerugian material yang signifikan: Surat
             Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi
+        <p class="indent">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi
             fatalitas, kebakaran, ledakan, atau pelanggaran K3 berat: Pemutusan Hubungan Kerja (PHK)</p>
 
 
@@ -743,8 +743,8 @@
             dengan senjata tajam, senjata api, maupun minuman keras di lingkungan kerja.</p>
         <p class="indent">Kategori Pelanggaran: Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Apabila hanya membawa: Skorsing</p>
-        <p class="indent-2">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi
+        <p class="indent">a. Apabila hanya membawa: Skorsing</p>
+        <p class="indent">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi
             fatalitas, kebakaran, ledakan, atau pelanggaran K3 berat: Pemutusan Hubungan Kerja (PHK)</p>
 
         <p>9. <strong>Narkotika:</strong> Pekerja dilarang membawa, menyimpan, menjual, membeli, atau mengonsumsi narkotika
@@ -757,32 +757,32 @@
         <p>10. Merokok pada waktu jam kerja di area yang dilarang merokok/ area terbatas di Office &amp; Workshop.</p>
         <p class="indent">Kategori Pelanggaran: Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+        <p class="indent">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-2: PHK</p>
+        <p class="indent">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
 
         <p>11. Merokok pada waktu jam istirahat di area yang dilarang merokok/ area terbatas di Office &amp; Workshop</p>
         <p class="indent">Kategori Pelanggaran: Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+        <p class="indent">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-2: PHK</p>
+        <p class="indent">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
 
         <p>12. Merokok pada waktu jam kerja di area yang dilarang merokok/area terbatas di wilayah User.</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+        <p class="indent">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-2: PHK</p>
+        <p class="indent">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
 
         <p>13. Merokok pada waktu jam istirahat di area yang dilarang merokok/area terbatas di wilayah User.</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+        <p class="indent">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent" style="margin-left:5mm !important;">Pelanggaran ke-2: PHK</p>
+        <p class="indent">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
 
 
 
@@ -828,23 +828,23 @@
             elektronik sejenis di area yang dilarang/ area terbatas yang ditetapkan Perusahaan/User.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <p>15. <strong>Pemalsuan Administrasi:</strong> Pekerja dilarang menggunakan atau menyerahkan dokumen palsu (ijazah,
             sertifikat, surat keterangan dokter atau surat keterangan resmi lainnya) yang berhubungan dengan prosedur kerja
             atau kepentingan hubungan kerja.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <p>16. <strong>Manipulasi MCU/Kesehatan:</strong> Pekerja dilarang memanipulasi pemeriksaan kesehatan atau
             menggunakan identitas orang lain atau diwakilkan orang lain dalam pelaksanaan Medical Check-Up.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <p>17. <strong>Pencurian:</strong> Terbukti mengambil barang atau aset perusahaan, kepemilikan pekerja lain yang
             bukan miliknya secara tidak sah di lingkungan kerja.</p>
@@ -855,21 +855,21 @@
             lingkungan kerja.</p>
         <p class="indent">Kategori Pelanggaran: Ringan</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <p>19. <strong>Vandalisme:</strong> Merusak atau mencoret fasilitas Perusahaan/User secara sengaja.</p>
         <p class="indent">Kategori Pelanggaran: Sedang</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing maksimal 1 (satu) minggu</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Skorsing maksimal 1 (satu) minggu</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <p>20. <strong>Intimidasi:</strong> Mengancam secara fisik atau psikis terhadap atasan, bawahan, rekan kerja, atau
             keluarganya.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing maksimal 2 (dua) minggu</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Skorsing maksimal 2 (dua) minggu</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <table class="paraf-table">
             <tr>
@@ -928,18 +928,18 @@
             pimpinan perusahaan.</p>
         <p class="indent">Kategori Pelanggaran: Ringan → Sedang</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: SP I</p>
-        <p class="indent-2">Pelanggaran ke-2: SP II</p>
-        <p class="indent-2">Pelanggaran ke-3: SP III</p>
-        <p class="indent-2">Pelanggaran ke-4: PHK</p>
+        <p class="indent">Pelanggaran ke-1: SP I</p>
+        <p class="indent">Pelanggaran ke-2: SP II</p>
+        <p class="indent">Pelanggaran ke-3: SP III</p>
+        <p class="indent">Pelanggaran ke-4: PHK</p>
 
         <p>25. <strong>Kecerobohan Alat Kerja</strong>: Menggunakan peralatan/perangkat kerja, bahan-bahan baku serta barang
             lain milik perusahaan/user secara sengaja ceroboh hingga menimbulkan kerusakan atau kerugian bagi perusahaan.
         </p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing minimal 1 (satu) minggu</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+        <p class="indent">Pelanggaran ke-1: Skorsing minimal 1 (satu) minggu</p>
+        <p class="indent">Pelanggaran ke-2: PHK</p>
 
         <div class="pasal-title">PASAL 12</div>
         <div class="pasal-subtitle">ALIH TUGAS</div>
@@ -1103,13 +1103,6 @@
     </div>
     {{-- PAGE 15 END --}}
 
-
-@endsection
-
-
-{{-- =========================================================
-FLOATING SIGN BUTTON
-========================================================= --}}
 @if ($canSign)
     <button type="button" class="floating-sign-btn {{ $isEditing ? 'is-edit' : '' }}" data-bs-toggle="modal"
         data-bs-target="#kt_modal_sign">
@@ -1118,15 +1111,15 @@ FLOATING SIGN BUTTON
     </button>
 @endif
 
-<a href="{{ url()->previous() }}" class="floating-sign-btn-2">
+<a href="{{ route('contracts.index') }}" class="floating-sign-btn-2">
     <i class="ki-outline ki-arrow-right"></i>
     Back
 </a>
 
+@endsection
 
-{{-- =========================================================
-SIGNATURE MODAL
-========================================================= --}}
+
+
 @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
 

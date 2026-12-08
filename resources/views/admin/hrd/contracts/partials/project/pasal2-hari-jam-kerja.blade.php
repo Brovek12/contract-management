@@ -26,10 +26,10 @@
     <p>1. Hari dan jam kerja dalam satu Minggu adalah 5 (Lima) hari dan jumlah jam kerja tidak melebihi 40 (empat puluh) jam seminggu, dengan ketentuan sebagai berikut :</p>
 
     <p class="indent">o Senin s/d Kamis : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 1 (satu) jam</p>
-    <p class="indent-2">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
+    <p class="indent">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
 
     <p class="indent">o Jum'at : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 2 (dua) jam</p>
-    <p class="indent-2">Jam 11.30 WITA s/d 13.30 WITA</p>
+    <p class="indent">Jam 11.30 WITA s/d 13.30 WITA</p>
 
     <p class="indent">o Sabtu s/d Minggu : Libur</p>
 
@@ -55,10 +55,10 @@
     <p>1. Hari dan jam kerja dalam satu Minggu adalah 5 (Lima) hari dan jumlah jam kerja tidak melebihi 40 (empat puluh) jam seminggu, dengan ketentuan sebagai berikut :</p>
 
     <p class="indent">o Senin s/d Kamis : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 1 (satu) jam</p>
-    <p class="indent-2">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
+    <p class="indent">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
 
     <p class="indent">o Jum'at : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 2 (dua) jam</p>
-    <p class="indent-2">Jam 11.30 WITA s/d 13.30 WITA</p>
+    <p class="indent">Jam 11.30 WITA s/d 13.30 WITA</p>
 
     <p class="indent">o Sabtu s/d Minggu : Libur (hari dan jam kerja normal di office)</p>
     <p class="indent">o Diluar hari dan jam kerja diatas, apabila diperlukan masuk kerja sesuai dengan kebutuhan pekerjaan, maka wajib masuk dan tidak dihitung Overtime</p>
@@ -72,10 +72,10 @@
     <p>1. Hari dan jam kerja dalam satu Minggu adalah 5 (Lima) hari dan jumlah jam kerja tidak melebihi 40 (empat puluh) jam seminggu, dengan ketentuan sebagai berikut :</p>
 
     <p class="indent">o Senin s/d Kamis : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 1 (satu) jam</p>
-    <p class="indent-2">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
+    <p class="indent">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
 
     <p class="indent">o Jum'at : Jam 08.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat 2 (dua) jam</p>
-    <p class="indent-2">Jam 11.30 WITA s/d 13.30 WITA</p>
+    <p class="indent">Jam 11.30 WITA s/d 13.30 WITA</p>
 
     <p class="indent">o Sabtu s/d Minggu : Libur</p>
 
@@ -97,17 +97,17 @@
     <p>1. Hari dan jam kerja dalam satu Minggu adalah 6 (Enam) hari dan 1 (Satu) hari libur dengan skema seperti dibawah ini:</p>
 
     <p class="indent">o Senin s/d Kamis : Jam 07.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat</p>
-    <p class="indent-2">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
+    <p class="indent">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
 
     <p class="indent">o Jum'at : Jam 07.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat</p>
-    <p class="indent-2">Jam 11.30 WITA s/d Jam 13.30 WITA</p>
+    <p class="indent">Jam 11.30 WITA s/d Jam 13.30 WITA</p>
     
     @if (in_array($type, [ 'eni-smallcapital-reguler', 'eni-smallcapital-reguler']))
 
     <p class="indent">o Sabtu : Jam 07.00 WITA s/d Jam 12.00 WITA </p>
     @else
      <p class="indent">o Sabtu : Jam 07.00 WITA s/d Jam 17.00 WITA dengan waktu istirahat</p>
-    <p class="indent-2">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
+    <p class="indent">Jam 12.00 WITA s/d Jam 13.00 WITA</p>
     @endif
 
     <p class="indent">o Minggu : Libur</p>
@@ -143,7 +143,7 @@
     @if ($type === 'sandmon-teknisi-1' || $type === 'sandmon-teknisi-2')
         <p>1. Hari kerja yang di gunakan adalah sesuai dengan ketentuan yang ditetapkan oleh User- Pertamina Hulu Mahakam (PHM) yaitu :</p>
         <p class="indent">2 : 2 (14 hari kerja dan 14 hari libur)*</p>
-        <p class="indent-2">*Awal project menggunakan schedule 2:2 (14 hari kerja dan 14 hari libur) & Apabila ada perubahan schedule dari project atau User maka akan disesuaikan.</p>
+        <p class="indent">*Awal project menggunakan schedule 2:2 (14 hari kerja dan 14 hari libur) & Apabila ada perubahan schedule dari project atau User maka akan disesuaikan.</p>
         <p>2. Jam kerja adalah dari jam 06:00 – 18:00 dengan jam istirahat mengikuti aturan yang berlaku di Pertamina Hulu Mahakam (PHM) sesuai kondisi di lapangan kerja berada.</p>
     @endif
 
