@@ -169,6 +169,7 @@
                                     <option value="draft">Draft</option>
                                     <option value="signed-hrd">Ready to Send</option>
                                     <option value="signed">Need GM Approval</option>
+                                    <option value="sent">Sent</option>
                                     <option value="signed-head">Complete</option>
                                     <option value="stop">Stop</option>
                                     <option value="expired">Expired</option>
@@ -767,6 +768,7 @@
                     'signed': 'Need GM Approval',
                     'signed-head': 'Complete',
                     'stop': 'Stop',
+                    'sent': 'Sent',
                     'expired': 'Expired'
                 };
                 table.column(COL.STATUS).search(val ? labelMap[val] : '', true, false).draw();
