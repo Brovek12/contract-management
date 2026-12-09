@@ -297,7 +297,7 @@
         margin-left: auto;
         margin-right: 0;
         margin-bottom: 0;
-        width: 45mm;
+        width: 56mm;
         table-layout: fixed;
         height: 18mm;
         border-collapse: collapse;
@@ -320,10 +320,22 @@
         height: 6mm;
     }
 
-    .paraf-table tr:last-child td {
-        height: 12mm;
-        width: 50%;
-    }
+   .paraf-table tr:last-child td {
+    height: 22mm;       /* sama dengan hasil di Chrome: QR 20mm + padding */
+    width: 50%;
+    overflow: visible;
+}
+.paraf-table .paraf-box img {
+    position: static;      /* membatalkan position: relative dari .signature-image */
+    display: block;
+    margin: 0 auto;
+    width: 24mm;           /* sel sekarang 28mm, jadi muat */
+    height: 17mm;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    transform: none;
+}
 
     .paraf-table .paraf-title {
         font-weight: bold;
@@ -343,7 +355,7 @@
         padding: 4px;
     }
 
-    .paraf-table .paraf-box img {
+    /* .paraf-table .paraf-box img {
         display: block;
         margin: 0 auto;
         margin-left: -3mm;
@@ -354,7 +366,7 @@
         object-fit: contain;
         transform: scale(1.4);
         transform-origin: center center;
-    }
+    } */
 
     /* =========================================================
    DATA TABLE
