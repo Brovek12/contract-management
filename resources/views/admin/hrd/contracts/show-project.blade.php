@@ -1375,7 +1375,7 @@
 @endif
 
 @role('Employee')
-    <a href="{{ route('my-contracts.index') }}" class="floating-sign-btn-2">
+    <a href="{{ auth()->user()->hasRole('Employee') ? route('employee.contracts.index') : route('contracts.index') }}" class="floating-sign-btn-2">
         <i class="ki-outline ki-arrow-right"></i>
         Back
     </a>
