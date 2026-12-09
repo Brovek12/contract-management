@@ -1374,17 +1374,10 @@
     </button>
 @endif
 
-@role('employee')
-    <a href="{{ route('my-contracts.index') }}" class="floating-sign-btn-2">
-        <i class="ki-outline ki-arrow-right"></i>
-        Back
-    </a>
-@else
-    <a href="{{ route('contracts.index') }}" class="floating-sign-btn-2">
-        <i class="ki-outline ki-arrow-right"></i>
-        Back
-    </a>
-@endrole
+<a href="{{ auth()->user()->hasRole('employee') ? route('my-contracts.index') : route('contracts.index') }}" class="floating-sign-btn-2">
+    <i class="ki-outline ki-arrow-right"></i>
+    Back
+</a>
 
 
 {{-- =========================================================
