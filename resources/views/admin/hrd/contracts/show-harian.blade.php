@@ -356,10 +356,17 @@ FLOATING SIGN BUTTON & MODAL
 @endif
 
 
-<a href="{{ url()->previous() }}" class="floating-sign-btn-2">
-    <i class="ki-outline ki-arrow-right"></i>
-    Back
-</a>
+@role('Employee')
+    <a href="{{ auth()->user()->hasRole('Employee') ? route('employee.contracts.index') : route('contracts.index') }}" class="floating-sign-btn-2">
+        <i class="ki-outline ki-arrow-right"></i>
+        Back
+    </a>
+@else
+    <a href="{{ route('contracts.index') }}" class="floating-sign-btn-2">
+        <i class="ki-outline ki-arrow-right"></i>
+        Back
+    </a>
+@endrole
 
 @push('scripts')
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
