@@ -284,6 +284,7 @@
             sampai dengan tanggal
             <strong>{{ $contract->end_date?->translatedFormat('d F Y') ?? '................' }}</strong>
         </p>
+          @include('partials.document-footer')
 
     </div>
     {{-- PAGE 1 END --}}
@@ -1434,7 +1435,7 @@
                     <div>
                         <div class="d-flex align-items-center" style="padding-left: 50px;">
                             <!-- Teks dikunci di sini -->
-                            <strong>PT BUKAKA TEKNIK UTAMA Tbk</strong>
+                           <strong style="font-size: 12px;">PT BUKAKA TEKNIK UTAMA Tbk</strong>
 
                             <!-- Gambar dibungkus wadah dengan lebar statis agar tidak mendorong teks -->
                             <div style="width: 40px; margin-left: 10px;">
@@ -1444,7 +1445,7 @@
                                 @endif
                             </div>
                         </div>
-                        <div><strong>Cabang Balikpapan</strong></div>
+                        <div><strong style="font-size: 12px;">Cabang Balikpapan</strong></div>
                     </div>
 
                 </div>
@@ -1455,7 +1456,7 @@
                     @endif
                 </div>
                 <div class="signature-name">Muslimin</div>
-                <div class="signature-title">General Manager</div>
+                <div class="signature-title">General Manager of Balikpapan Branch</div>
             </div>
         </div>
 
@@ -1477,10 +1478,17 @@ FLOATING SIGN BUTTON
     </button>
 @endif
 
-<a href="{{ url()->previous() }}" class="floating-sign-btn-2">
-    <i class="ki-outline ki-arrow-right"></i>
-    Back
-</a>
+@role('Employee')
+    <a href="{{ auth()->user()->hasRole('Employee') ? route('employee.contracts.index') : route('contracts.index') }}" class="floating-sign-btn-2">
+        <i class="ki-outline ki-arrow-right"></i>
+        Back
+    </a>
+@else
+    <a href="{{ route('contracts.index') }}" class="floating-sign-btn-2">
+        <i class="ki-outline ki-arrow-right"></i>
+        Back
+    </a>
+@endrole
 {{-- =========================================================
 TOMBOL PRINT (PC & HP)
 ========================================================= --}}

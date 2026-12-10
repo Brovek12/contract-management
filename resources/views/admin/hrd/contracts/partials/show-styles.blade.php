@@ -153,14 +153,14 @@
     ========================================================= */
     .indent {
         margin-left: 0 !important;
-        padding-left: 8mm !important;
-        text-indent: -8mm !important;
+        padding-left: 4mm !important;
+        text-indent: 4mm !important;
     }
 
     .indent-2 {
         margin-left: 0 !important;
-        padding-left: 16mm !important;
-        text-indent: -16mm !important;
+        padding-left: 4mm !important;
+        text-indent: 4mm !important;
     }
 
     /* =========================================================
