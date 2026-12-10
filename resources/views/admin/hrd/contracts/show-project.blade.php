@@ -1352,8 +1352,8 @@
                             alt="QR Head Approval">
                     @endif
                 </div>
-                <div class="signature-name">IR. Muslimin Sanafi</div>
-                <div class="signature-title">Head Of Balikpapan Branch</div>
+                <div class="signature-name">Muslimin</div>
+                <div class="signature-title">General Manager Of Balikpapan Branch</div>
             </div>
         </div>
         @include('partials.document-footer')

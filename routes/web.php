@@ -110,6 +110,7 @@ Route::delete('notes/{note}',    [ContractNoteController::class, 'destroy'])->na
     */
     Route::resource('user', UserController::class);
     Route::get('/users/{id}/contracts', [UserController::class, 'getUserContracts'])->name('user.contracts');
+    Route::get('/users/{id}/contracts/profile', [UserController::class, 'getUserContractsProfile'])->name('user.contracts.profile');
     Route::resource('sop',  SopController::class);
     Route::resource('role', RoleController::class);
 

@@ -680,7 +680,7 @@ Pada hari ini <strong>
         <tr>
             <td class="data-label">Jabatan</td>
             <td class="data-sep">:</td>
-            <td class="data-value">Head Of Balikpapan Branch</td>
+            <td class="data-value">General Manager Of Balikpapan Branch</td>
         </tr>
         <tr>
             <td class="data-label">Perusahaan</td>
@@ -2134,11 +2134,11 @@ Pada hari ini <strong>
             </div>
 
             <div class="signature-name">
-                IR. Muslimin Sanafi
+                Muslimin
             </div>
 
             <div class="signature-title">
-                Head Of Balikpapan Branch
+                General Manager Of Balikpapan Branch
             </div>
 
         </div>

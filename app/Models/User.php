@@ -20,6 +20,8 @@ class User extends Authenticatable
         'username',
         'email',
         'password',
+        'no_ktp',
+        'tanggal_lahir',
         'employee_number',
         'phone',
     ];

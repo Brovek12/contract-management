@@ -72,9 +72,9 @@
                                     value="{{ old('title', 'Perjanjian Kerja Karyawan Harian') }}" required>
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label fw-semibold">Head of Branch</label>
+                                <label class="form-label fw-semibold">General Manager of Balikpapan Branch</label>
                                 <select name="head_user_id" class="form-select" data-control="select2"
-                                    data-placeholder="Pilih Head of Branch">
+                                    data-placeholder="Pilih General Manager of Balikpapan Branch">
                                     <option value=""></option>
                                     @foreach ($heads as $head)
                                         <option value="{{ $head->id }}" {{ old('head_user_id') == $head->id ? 'selected' : '' }}>

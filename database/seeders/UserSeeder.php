@@ -28,65 +28,56 @@ class UserSeeder extends Seeder
                 'role'            => 'Admin',
             ],
 
-            // ============================
-            // HRD & Management
-            // ============================
             [
-                'name'            => 'Orang HRD',
-                'email'           => 'hrd@example.com',
+                'name'            => 'Alfian Nur Effendi',
+                'email'           => 'alfian.nur@btubpn.com',
                 'phone'           => '08123456789',
-                'username'        => 'hrdbukaka',
-                'employee_number' => 'HRD-BPN-ADM-002',
-                'password'        => Hash::make('bukakaMaju12?'),
+                'username'        => '70780',
+                'employee_number' => 'BB0226080780',
+                'password'        => Hash::make('050699'),
                 'role'            => 'HRD',
+                'no_ktp'          => '6471054506990004',
+                'tanggal_lahir'   => '1999-06-05',
                 'projects_id'     => '2',
             ],
             [
-                'name'            => 'Kepala HRD',
-                'email'           => 'kepalahrd@example.com',
+                'name'            => 'Tantri Ayu Relatami',
+                'email'           => 'tantri@btubpn.com',
                 'phone'           => '08123456789',
-                'username'        => 'kepalahrd',
-                'employee_number' => 'HRD-BPN-HEAD-001',
-                'password'        => Hash::make('bukakaMaju12?'),
+                'username'        => '70599',
+                'employee_number' => 'BB0226030599',
+                'password'        => Hash::make('291285'),
+                'role'            => 'HRD',
+                'tanggal_lahir'   => '1985-12-29',
+                'no_ktp'          => '6471052912850003',
+                'projects_id'     => '2',
+            ],
+            [
+                'name'            => 'Ismi Titis Anasya',
+                'email'           => 'anasya@btubpn.com',
+                'phone'           => '08123456789',
+                'username'        => '70664',
+                'employee_number' => 'BB0226030664',
+                'password'        => Hash::make('190193'),
                 'role'            => 'HRD_Head',
+                'tanggal_lahir'   => '1993-01-19',
+                 'no_ktp'          => '6471055901930006',
                 'projects_id'     => '2',
             ],
             [
                 'name'            => 'Muslimin Sanafi',
-                'email'           => 'muslimin@example.com',
+                'email'           => 'muslimin@btubpn.com',
                 'phone'           => '08123456789',
-                'username'        => 'musliminsanafi',
-                'employee_number' => 'MAN-BPN-HEAD-001',
-                'password'        => Hash::make('bukakaMaju12?'),
+                'username'        => '1649',
+                'employee_number' => '1649',
+                'password'        => Hash::make('070266'),
                 'role'            => 'General_Manager',
+                'tanggal_lahir'   => '1966-02-07',
+                'no_ktp'          => '6471050702660001',
                 'projects_id'     => '2',
             ],
 
-            // ============================
-            // Employee (existing)
-            // ============================
-
-            [
-                'name'            => 'Budi Santoso',
-                'email'           => 'budi@example.com',
-                'phone'           => '08123456701',
-                'username'        => 'budisantoso',
-                'password'        => Hash::make('bukakaMaju12?'),
-                'role'            => 'Employee',
-                'employee_number' => 'EMP-PHSS-RIG-003',
-                'projects_id'     => '1',
-            ],
           
-            [
-                'name'            => 'Joko Widodo',
-                'email'           => 'joko@example.com',
-                'phone'           => '08123456705',
-                'username'        => 'jokowidodo',
-                'password'        => Hash::make('bukakaMaju12?'),
-                'role'            => 'Employee',
-                'employee_number' => 'EMP-PHKT-OFF-007',
-                'projects_id'     => '3',
-            ],
         ];
 
         foreach ($users as $userData) {
@@ -98,6 +89,8 @@ class UserSeeder extends Seeder
                 'password'        => $userData['password'],
                 'projects_id'     => $userData['projects_id'] ?? null,
                 'employee_number' => $userData['employee_number'] ?? null,
+                'no_ktp'          => $userData['no_ktp'] ?? null,
+                'tanggal_lahir'   => $userData['tanggal_lahir'] ?? null,
             ]);
 
             $user->assignRole($userData['role']);

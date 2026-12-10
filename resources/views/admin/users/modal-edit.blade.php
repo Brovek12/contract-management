@@ -53,6 +53,23 @@
                         <input type="text" class="form-control" id="edit_phone_{{ $item->id }}" name="phone"
                             value="{{ $item->phone }}" required>
                     </div>
+                    <!-- No KTP -->
+<div class="mb-3">
+    <label for="edit_no_ktp_{{ $item->id }}" class="form-label">No. KTP <span
+            class="text-danger">*</span></label>
+    <input type="text" class="form-control" id="edit_no_ktp_{{ $item->id }}" name="no_ktp"
+        value="{{ $item->no_ktp }}" maxlength="16" inputmode="numeric" required>
+</div>
+
+<!-- Tanggal Lahir -->
+<div class="mb-3">
+    <label for="edit_tanggal_lahir_{{ $item->id }}" class="form-label">Tanggal Lahir <span
+            class="text-danger">*</span></label>
+    <input type="date" class="form-control" id="edit_tanggal_lahir_{{ $item->id }}"
+        name="tanggal_lahir"
+        value="{{ $item->tanggal_lahir ? \Carbon\Carbon::parse($item->tanggal_lahir)->format('Y-m-d') : '' }}"
+        max="{{ now()->subDay()->format('Y-m-d') }}" required>
+</div>
 
                     <!-- Name -->
                     <div class="mb-3">
@@ -83,16 +100,19 @@
                     <div class="mb-3">
                         <label for="edit_role_{{ $item->id }}" class="form-label">Role <span
                                 class="text-danger">*</span></label>
-                        <select class="form-control" id="edit_role_{{ $item->id }}" name="role" required>
+                        <select class="form-control" data-control="select2"  id="edit_role_{{ $item->id }}" name="role" required>
                             <option disabled value="">Pilih Role</option>
                             @foreach ($role as $userRole)
+                            @if (auth()->user()->hasRole('Admin') || $userRole->name === 'Employee')
                                 <option value="{{ $userRole->name }}"
                                     {{ $item->hasRole($userRole->name) ? 'selected' : '' }}>
                                     {{ ucfirst($userRole->name) }}
                                 </option>
-                            @endforeach
+                            @endif
+                        @endforeach
                         </select>
                     </div>
+                    
 
                     <!-- Kelurahan -->
                     {{-- <div class="mb-3" id="kelurahan-select-{{ $item->id }}"

@@ -91,6 +91,7 @@
                                     <tr class="p-0 fw-bold text-muted">
                                         <th class="text-center bg-light">No</th>
                                         <th class="text-center bg-light">Foto</th>
+                                        <th class="text-center bg-light">No. KTP</th>
                                         <th class="text-center bg-light">Nama</th>
                                         <th class="text-center bg-light">Email</th>
                                         <th class="text-center bg-light">Username</th>
@@ -107,6 +108,7 @@
                                     @foreach ($data as $index => $item)
                                         <tr>
                                             <td class="text-center">{{ $index + 1 }}</td>
+                                              
                                             <td class="text-center">
                                                 @if ($item->foto)
                                                     <img src="{{ asset($item->foto) }}" alt="User Foto"
@@ -118,17 +120,18 @@
                                                         style="width: 50px; height: 50px; object-fit: cover; border: 2px solid #DBDFE9">
                                                 @endif
                                             </td>
+                                               <td class="text-center">{{ $item->no_ktp ?? '-' }}</td>
                                             <td class="ps-4">
                                                 <a href="{{ route('user.show', $item->id) }}"
                                                     class="mb-1 text-gray-900 text-hover-primary">
                                                     {{ $item->name }}
                                                 </a>
                                             </td>
+                                         
                                             <td>{{ $item->email }}</td>
                                             <td>{{ $item->username }}</td>
                                             <td class="text-center">{{ $item->phone ?? '-' }}</td>
                                             <td>{{ $item->getRoleNames()->first() ?? 'N/A' }}</td>
-                                          
                                           <td class="text-center">
     {{-- TOMBOL BARU: Riwayat Kontrak --}}
     @can('read-contracts')
@@ -207,6 +210,7 @@
     <tr>
         <th class="text-center">#</th>
         <th>No. Kontrak</th>
+        <th>NIK</th>
         <th>Judul / Posisi</th>
         <th>Departemen</th>
         <th>Customer</th>
@@ -281,11 +285,13 @@ $.each(data, function (index, contract) {
     const projectCode   = project.code         || '-';
     const projectLoc    = contract.work_location || project.location || '-';
     const department    = contract.department  || '-';
+    const nik    = contract.nik  || '-';
 
     html += `
         <tr>
             <td class="text-center">${index + 1}</td>
             <td><strong>${contract.contract_number || '-'}</strong></td>
+            <td><strong>${contract.nik || '-'}</strong></td>
             <td>${contract.title || '-'} <br> <small class="text-muted">${contract.position || '-'}</small></td>
             <td>${department}</td>
             <td>${customer}</td>

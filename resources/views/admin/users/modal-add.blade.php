@@ -61,6 +61,27 @@
                         <input type="text" class="form-control" id="employee_number" name="employee_number">
                         <div class="mt-1 text-danger d-none" id="employee_numberError"></div>
                     </div>
+                    <!-- No KTP -->
+<div class="mb-3">
+    <label for="no_ktp" class="form-label">
+        No. KTP
+        <span class="text-danger">*</span>
+    </label>
+    <input type="text" class="form-control" id="no_ktp" name="no_ktp"
+        maxlength="16" inputmode="numeric">
+    <div class="mt-1 text-danger d-none" id="no_ktpError"></div>
+</div>
+
+<!-- Tanggal Lahir -->
+<div class="mb-3">
+    <label for="tanggal_lahir" class="form-label">
+        Tanggal Lahir
+        <span class="text-danger">*</span>
+    </label>
+    <input type="date" class="form-control" id="tanggal_lahir" name="tanggal_lahir"
+        max="{{ now()->subDay()->format('Y-m-d') }}">
+    <div class="mt-1 text-danger d-none" id="tanggal_lahirError"></div>
+</div>
 
                     <!-- Photo -->
                     <div class="mb-3">
@@ -93,13 +114,15 @@
                             Role
                             <span class="text-danger">*</span>
                         </label>
-                        <select class="form-control" id="role" name="role">
-                            <option selected disabled value="">Pilih Role</option>
-                            @foreach ($role as $item)
-                                <option value="{{ $item->name }}" {{ old('role') == $item->name ? 'selected' : '' }}>
-                                    {{ $item->name }}
-                                </option>
-                            @endforeach
+                        <select class="form-control"data-control="select2" id="role" name="role">
+                            <option selected disabled    value="">Pilih Role</option>
+                                @foreach ($role as $item)
+                                        @if (auth()->user()->hasRole('Admin') || $item->name === 'Employee')
+                                            <option value="{{ $item->name }}" {{ old('role') == $item->name ? 'selected' : '' }}>
+                                                {{ $item->name }}
+                                            </option>
+                                        @endif
+                                    @endforeach
                         </select>
                         <div class="mt-1 text-danger d-none" id="roleError"></div>
                     </div>
@@ -185,10 +208,28 @@
                 name: 'Password'
             },
             {
+    id: 'no_ktp',
+    errorId: 'no_ktpError',
+    name: 'No. KTP',
+    pattern: /^[0-9]{16}$/,
+    message: 'No. KTP harus 16 digit angka.'
+},
+{
+    id: 'tanggal_lahir',
+    errorId: 'tanggal_lahirError',
+    name: 'Tanggal Lahir'
+},
+            {
+                id: 'employee_number',
+                errorId: 'employee_numberError',
+                name: 'Employee Number'
+            },
+            {
                 id: 'role',
                 errorId: 'roleError',
                 name: 'Role'
             }
+            
         ];
 
         fields.forEach(field => {

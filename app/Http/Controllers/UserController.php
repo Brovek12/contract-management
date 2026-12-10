@@ -62,75 +62,79 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $user = Auth::user();
+  public function store(Request $request)
+{
+    $user = Auth::user();
 
-        // if (!$user->hasPermissionTo('create-users')) {
-        //     abort(403, 'Unallowed.');
-        // }
+    DB::beginTransaction();
+    try {
+        $request->validate([
+            'username'        => 'required|string',
+            'email'           => 'required|string|email',
+            'phone'           => 'required|string',
+            'employee_number' => 'required|string|unique:users,employee_number',
+            'name'            => 'required|string',
+            'no_ktp'          => 'required|digits:16|unique:users,no_ktp',
+            'tanggal_lahir'   => 'required|date|before:today',
+            'password'        => 'required|string|min:6',
+            'role'            => 'required|string',
+            'foto'            => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+        ]);
 
-        DB::beginTransaction();
-        try {
-            $request->validate([
-                'username' => 'required|string',
-                'email' => 'required|string|email',
-                'phone' => 'required|string',
-                'employee_number' => 'required|string|unique:users,employee_number',
-                'name' => 'required|string',
-                'password' => 'required|string|min:6',
-                'role' => 'required|string',
-                'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
-            ]);
-
-            $usernameTersedia = $this->manajemenUser->where('username', $request->username)->first();
-            if ($usernameTersedia !== null) {
-                throw new Exception('Username Telah Dipakai!');
-            }
-
-            $emailTersedia = $this->manajemenUser->where('email', $request->email)->first();
-            if ($emailTersedia !== null) {
-                throw new Exception('Email Telah Dipakai!');
-            }
-
-            $data = [
-                'username' => $request->username,
-                'name' => $request->name,
-                'email' => $request->email,
-                'phone' => $request->phone,
-                'employee_number' => $request->employee_number,
-                'password' => bcrypt($request->password),
-            ];
-
-            if ($request->hasFile('foto')) {
-                $image = $request->file('foto');
-                $imageName = time() . '.' . $image->getClientOriginalExtension();
-                $image->move(public_path('photos'), $imageName);
-                $data['foto'] = 'photos/' . $imageName;
-            }
-
-            $user = $this->manajemenUser->create($data);
-            $user->syncRoles([$request->role]);
-
-            DB::commit();
-
-            session()->flash('OK', 'Data berhasil ditambahkan!');
-            return redirect()->route('user.index');
-        } catch (Exception $e) {
-            DB::rollBack();
-
-            session()->flash('ERR', 'Data gagal ditambahkan: ' . $e->getMessage());
-            return redirect()->back()->withInput();
+        $usernameTersedia = $this->manajemenUser->where('username', $request->username)->first();
+        if ($usernameTersedia !== null) {
+            throw new Exception('Username Telah Dipakai!');
         }
+
+        $emailTersedia = $this->manajemenUser->where('email', $request->email)->first();
+        if ($emailTersedia !== null) {
+            throw new Exception('Email Telah Dipakai!');
+        }
+
+        $data = [
+            'username'        => $request->username,
+            'name'            => $request->name,
+            'email'           => $request->email,
+            'phone'           => $request->phone,
+            'employee_number' => $request->employee_number,
+            'no_ktp'          => $request->no_ktp,
+            'tanggal_lahir'   => $request->tanggal_lahir,
+            'password'        => bcrypt($request->password),
+        ];
+
+        if ($request->hasFile('foto')) {
+            $image = $request->file('foto');
+            $imageName = time() . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('photos'), $imageName);
+            $data['foto'] = 'photos/' . $imageName;
+        }
+
+        $user = $this->manajemenUser->create($data);
+        $user->syncRoles([$request->role]);
+
+        DB::commit();
+
+        session()->flash('OK', 'Data berhasil ditambahkan!');
+        return redirect()->route('user.index');
+    } catch (Exception $e) {
+        DB::rollBack();
+
+        session()->flash('ERR', 'Data gagal ditambahkan: ' . $e->getMessage());
+        return redirect()->back()->withInput();
     }
+}
 
     /**
      * Display the specified resource.
      */
-    public function show(User $user)
-    {
-        return view('admin.users.detail', compact('user'));
-    }
+   public function show(User $user)
+{
+    $contracts = Contract::where('user_id', $user->id)
+        ->orderByDesc('start_date')
+        ->get(['id', 'contract_number', 'start_date', 'end_date']);
+
+    return view('admin.users.detail', compact('user', 'contracts'));
+}
 
     /**
      * Show the form for editing the specified resource.
@@ -143,90 +147,58 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
-    {
-        DB::beginTransaction();
+   public function update(Request $request, User $user)
+{
+    DB::beginTransaction();
 
-        try {
+    try {
+        $request->validate([
+            'username'      => 'required|string|unique:users,username,' . $user->id,
+            'email'         => 'required|email|unique:users,email,' . $user->id,
+            'phone'         => 'required|string',
+            'name'          => 'required|string',
+            'no_ktp'        => 'required|digits:16|unique:users,no_ktp,' . $user->id,
+            'tanggal_lahir' => 'required|date|before:today',
+            'role'          => 'required|string',
+            'foto'          => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'password'      => 'nullable|string|min:6',
+        ]);
 
-            $request->validate([
-                'username' => 'required|string|unique:users,username,' . $user->id,
-                'email' => 'required|email|unique:users,email,' . $user->id,
-                'phone' => 'required|string',
-                'name' => 'required|string',
-                'role' => 'required|string',
-                'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
-                'password' => 'nullable|string|min:6',
-            ]);
+        $user->username      = $request->username;
+        $user->email         = $request->email;
+        $user->phone         = $request->phone;
+        $user->name          = $request->name;
+        $user->no_ktp        = $request->no_ktp;
+        $user->tanggal_lahir = $request->tanggal_lahir;
 
-            // ==========================================
-            // UPDATE DATA USER
-            // ==========================================
-
-            $user->username = $request->username;
-            $user->email = $request->email;
-            $user->phone = $request->phone;
-            $user->name = $request->name;
-
-            // ==========================================
-            // UPDATE FOTO
-            // ==========================================
-
-            if ($request->hasFile('foto')) {
-
-                if ($user->foto && file_exists(public_path($user->foto))) {
-                    unlink(public_path($user->foto));
-                }
-
-                $image = $request->file('foto');
-
-                $imageName = time() . '_' . $user->id . '.' .
-                    $image->getClientOriginalExtension();
-
-                $image->move(
-                    public_path('photos'),
-                    $imageName
-                );
-
-                $user->foto = 'photos/' . $imageName;
+        if ($request->hasFile('foto')) {
+            if ($user->foto && file_exists(public_path($user->foto))) {
+                unlink(public_path($user->foto));
             }
 
-            // ==========================================
-            // UPDATE PASSWORD
-            // ==========================================
+            $image = $request->file('foto');
+            $imageName = time() . '_' . $user->id . '.' . $image->getClientOriginalExtension();
+            $image->move(public_path('photos'), $imageName);
 
-            if ($request->filled('password')) {
-                $user->password = bcrypt($request->password);
-            }
-
-            // ==========================================
-            // SAVE USER
-            // ==========================================
-
-            $user->save();
-
-            // ==========================================
-            // UPDATE ROLE
-            // ==========================================
-
-            $user->syncRoles([$request->role]);
-
-            DB::commit();
-
-            return redirect()
-                ->route('user.index')
-                ->with('OK', 'Data berhasil diupdate!');
-
-        } catch (\Exception $e) {
-
-            DB::rollBack();
-
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with('ERR', 'Data gagal diupdate: ' . $e->getMessage());
+            $user->foto = 'photos/' . $imageName;
         }
+
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->password);
+        }
+
+        $user->save();
+        $user->syncRoles([$request->role]);
+
+        DB::commit();
+
+        return redirect()->route('user.index')->with('OK', 'Data berhasil diupdate!');
+    } catch (\Exception $e) {
+        DB::rollBack();
+
+        return redirect()->back()->withInput()->with('ERR', 'Data gagal diupdate: ' . $e->getMessage());
     }
+}
 
     /**
      * Remove the specified resource from storage.
@@ -276,6 +248,23 @@ class UserController extends Controller
         ->where('user_id', $id)
         ->orderBy('start_date', 'desc')
         ->get();
+
+    return response()->json($contracts);
+}
+public function getUserContractsProfile($id)
+{
+    abort_unless(auth()->user()->can('read-contracts'), 403);
+
+    $contracts = Contract::where('user_id', $id)
+        ->orderBy('start_date', 'desc')
+        ->get(['id', 'contract_number', 'start_date', 'end_date'])
+        ->map(fn ($c) => [
+            'contract_number' => $c->contract_number,
+            'year'            => $c->start_date?->format('Y'),
+            'start_date'      => $c->start_date?->translatedFormat('d M Y'),
+            'end_date'        => $c->end_date?->translatedFormat('d M Y'),
+            'is_active'       => $c->end_date ? $c->end_date->gte(today()) : false,
+        ]);
 
     return response()->json($contracts);
 }
