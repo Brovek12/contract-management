@@ -180,7 +180,7 @@
 body.print-mode-hp .document-page {
     width: 100% !important;
     height: auto !important;
-    min-height: 252mm !important;      /* isi 1 halaman, paraf turun ke bawah */
+    min-height: 232mm !important;      /* isi 1 halaman, paraf turun ke bawah */
     padding: 10mm 15mm 8mm 15mm !important;
     margin: 0 !important;
     box-shadow: none !important;
