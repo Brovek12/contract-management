@@ -9,98 +9,36 @@
         /* =========================================
            1. TAMPILAN DI HP (SCREEN MAX-WIDTH 768PX)
            ========================================= */
-      @media screen and (max-width: 768px) {
-    html, body {
-        overflow-x: hidden !important;
-    }
+        @media screen and (max-width: 768px) {
+            .document-page {
+                width: 100% !important;
+                height: auto !important;
+                min-height: auto !important;
+                padding: 15px !important;
+                font-size: 11px !important;
+                overflow-x: hidden !important;
+                margin-bottom: 15px !important;
+            }
 
-    .document-page {
-        box-sizing: border-box !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        padding: 16px 14px !important;
-        margin: 0 0 14px 0 !important;
-        overflow-x: hidden !important;
-        word-wrap: break-word;
-        overflow-wrap: anywhere;
-    }
+            .document-page p,
+            .document-page td,
+            .document-page th,
+            .document-page h4,
+            .document-page div {
+                font-size: 11px !important;
+                line-height: 1.3 !important;
+            }
 
-    .document-page p,
-    .document-page td,
-    .document-page th,
-    .document-page li {
-        font-size: 11px !important;
-        line-height: 1.4 !important;
-        text-align: left !important;      /* justify di layar sempit bikin spasi renggang */
-    }
+            .signature-wrapper {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 20px !important;
+            }
 
-    .document-page .pasal-title,
-    .document-page .pasal-subtitle {
-        font-size: 12px !important;
-        text-align: center !important;
-    }
-
-    .document-page .doc-title { font-size: 14px !important; }
-
-    /* Tabel data: label & isi rapi */
-    .document-page .data-table {
-        width: 100% !important;
-        table-layout: fixed;
-    }
-    .document-page .data-label { width: 34% !important; }
-    .document-page .data-sep   { width: 12px !important; }
-    .document-page .data-value { width: auto !important; }
-
-    /* Indent diperkecil supaya teks tidak sempit */
-    .document-page .indent   { margin-left: 14px !important; }
-    .document-page .indent-2 { margin-left: 28px !important; }
-    .document-page .indent-2[style] { margin-left: 40px !important; }
-
-    /* Tabel paraf */
-    .document-page .paraf-table {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-
-    /* Gambar tanda tangan / QR */
-    .document-page img {
-        max-width: 100% !important;
-        height: auto !important;
-    }
-
-    /* Tanda tangan bertumpuk */
-    .signature-wrapper {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 24px !important;
-        width: 100% !important;
-    }
-    .signature-column {
-        width: 100% !important;
-        text-align: center !important;
-    }
-    .signature-column [style*="padding-left"] {
-        padding-left: 0 !important;
-        justify-content: center;
-    }
-
-    /* Tombol floating jangan menutupi isi */
-    .floating-sign-btn,
-    .floating-sign-btn-2 {
-        font-size: 12px !important;
-        padding: 8px 12px !important;
-        right: 10px !important;
-    }
-    .floating-sign-btn-2 { bottom: 10px !important; }
-    .floating-sign-btn   { bottom: 56px !important; }
-    #btn-print-mobile    { bottom: 150px !important; }
-    #btn-print-pc        { bottom: 104px !important; }
-
-    /* Ruang bawah supaya baris terakhir tidak tertutup tombol */
-    .document-page:last-of-type { padding-bottom: 200px !important; }
-}
+            .signature-column {
+                width: 100% !important;
+            }
+        }
 
         /* =========================================
            2. STYLING PRINT KHUSUS PC (Hanya aktif jika body punya class print-mode-pc)
@@ -176,74 +114,35 @@
 
             /* KHUSUS HP: Paksa background putih dan hilangkan bayangan, tapi jangan set width ke 210mm */
             /* KHUSUS HP: Paksa background putih dan beri jarak margin kiri-kanan */
-          /* ===== KHUSUS HP ===== */
-body.print-mode-hp .document-page {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 232mm !important;      /* isi 1 halaman, paraf turun ke bawah */
-    padding: 10mm 15mm 8mm 15mm !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    page-break-after: always;
-    break-after: page;
-}
+            body.print-mode-hp .document-page {
+                width: 100% !important;
+                height: auto !important;
+                min-height: auto !important;
+                padding: 10mm 15mm 0 15mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                page-break-after: always;
+            }
 
-body.print-mode-hp .document-page:last-of-type {
-    page-break-after: auto !important;
-    break-after: auto !important;
-}
+            /* --- TAMBAHKAN INI UNTUK MENGECILKAN FONT DI MODE HP --- */
+            body.print-mode-hp .document-page,
+            body.print-mode-hp .document-page p,
+            body.print-mode-hp .document-page td,
+            body.print-mode-hp .document-page th,
+            body.print-mode-hp .document-page h4,
+            body.print-mode-hp .document-page div,
+            body.print-mode-hp .document-page span {
+                font-size: 9pt !important;
+                /* Ubah angka ini jika masih kurang kecil */
+                line-height: 1.2 !important;
+            }
 
-/* Font lebih besar supaya halaman terisi (sebelumnya 9pt) */
-body.print-mode-hp .document-page p,
-body.print-mode-hp .document-page td,
-body.print-mode-hp .document-page th {
-    font-size: 11pt !important;
-    line-height: 1.3 !important;
-}
-
-body.print-mode-hp .document-page .pasal-title,
-body.print-mode-hp .document-page .pasal-subtitle {
-    font-size: 11.5pt !important;
-}
-
-body.print-mode-hp .document-page .doc-title {
-    font-size: 13pt !important;
-}
-
-/* Tabel paraf: lebih besar, selalu di kanan bawah */
-body.print-mode-hp .document-page .paraf-table {
-    margin-top: auto !important;
-    margin-left: auto !important;
-    width: 60mm !important;
-    height: 26mm !important;
-}
-
-body.print-mode-hp .paraf-table .paraf-box,
-body.print-mode-hp .paraf-table .paraf-box-hrd {
-    height: 20mm !important;
-    padding: 1mm !important;
-}
-
-/* Tanda tangan karyawan memenuhi kotak */
-body.print-mode-hp .paraf-table .paraf-box img {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 18mm !important;
-    max-height: 18mm !important;
-    margin: 0 auto !important;
-    object-fit: contain !important;
-    transform: scale(1.25) !important;
-}
-
-/* QR HRD */
-body.print-mode-hp .paraf-table .signature-image-3 {
-    width: 18mm !important;
-    height: 18mm !important;
-}
+            /* Kecilkan juga judul pasal agar tidak terlalu besar */
+            body.print-mode-hp .document-page .pasal-title,
+            body.print-mode-hp .document-page .pasal-subtitle {
+                font-size: 10pt !important;
+            }
 
             * {
                 color: #000 !important;
