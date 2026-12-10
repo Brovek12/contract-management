@@ -31,13 +31,14 @@ class ContractController extends Controller
         if (!$user->hasPermissionTo('read-contracts')) {
             abort(403);
         }
-        $data = Contract::with([
-            'user',
-            'project',
-            'creator'
-        ])
-            ->latest()
-            ->get();
+     $data = Contract::with([
+        'user',
+        'project',
+        'creator',
+    ])
+    ->withCount('notes')
+    ->latest()
+    ->get();
 
         $employees = User::whereNotNull('employee_number')
             ->orderBy('name')

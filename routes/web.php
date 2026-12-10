@@ -12,6 +12,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\Project\ProjectController;
 use App\Http\Controllers\HRD\EmployeeController;
 use App\Http\Controllers\HRD\ContractController;
+use App\Http\Controllers\HRD\ContractNoteController;
 use App\Http\Controllers\Employee\ContractController as EmployeeContractController;
 
 Route::get('verify/{token}', [ContractController::class, 'verify'])
@@ -89,6 +90,10 @@ Route::middleware('auth')->group(function () {
         Route::post('bulk-send',          [ContractController::class, 'bulkSend'])->name('bulk-send');
         Route::post('bulk-approve-hrd',   [ContractController::class, 'bulkApproveHRD'])->name('bulk-approve-hrd');
         Route::post('bulk-approve-head',  [ContractController::class, 'bulkApproveHead'])->name('bulk-approve-head');
+
+         Route::get('{contract}/notes',   [ContractNoteController::class, 'index'])->name('notes.index');
+Route::post('{contract}/notes',  [ContractNoteController::class, 'store'])->name('notes.store');
+Route::delete('notes/{note}',    [ContractNoteController::class, 'destroy'])->name('notes.destroy');
     });
 
     // -- Resource (index, create, store, show, edit, update, destroy) --

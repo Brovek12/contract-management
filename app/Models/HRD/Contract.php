@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
 class Contract extends Model
 {
     use SoftDeletes;
@@ -239,5 +238,9 @@ class Contract extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+      public function notes()
+    {
+        return $this->hasMany(ContractNote::class)->latest();
     }
 }

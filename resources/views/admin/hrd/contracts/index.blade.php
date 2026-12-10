@@ -252,6 +252,7 @@
                                         <th class="text-center min-w-100px">Start Date</th>
                                         <th class="text-center min-w-100px">End Date</th>
                                         <th class="text-center min-w-150px">Status</th>
+                                        <th class="text-center min-w-150px">Notes</th>
                                         <th class="text-center min-w-125px">Action</th>
                                     </tr>
                                 </thead>
@@ -379,6 +380,14 @@
                                                 @endphp
                                                 <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                                             </td>
+                                            {{-- CATATAN --}}
+<td class="text-center">
+    <button type="button" class="btn btn-sm btn-light-primary btn-note"
+        data-id="{{ $item->id }}" data-title="{{ $item->contract_number }}">
+        <i class="ki-outline ki-notepad fs-5"></i>
+        <span data-count-for="{{ $item->id }}">{{ $item->notes_count ?? 0 }}</span>
+    </button>
+</td>
 
                                             {{-- AKSI --}}
                                             <td class="text-center">
@@ -586,24 +595,25 @@
         <!--end::Post-->
     </div>
     <!--end::Content-->
+    @include('admin.hrd.contracts.modal.modal_notes')
 @endsection
-
 @section('script')
     <script>
         // ============================================
         // Index kolom
         // ============================================
-        const COL = {
-            CHECKBOX: 0,
-            NO: 1,
-            CATEGORY: 3,
-            TYPE: 4,
-            PROJECT: 6,
-            START: 9,
-            END: 10,
-            STATUS: 11,
-            ACTION: 12,
-        };
+     const COL = {
+    CHECKBOX: 0,
+    NO: 1,
+    CATEGORY: 3,
+    TYPE: 4,
+    PROJECT: 6,
+    START: 9,
+    END: 10,
+    STATUS: 11,
+    NOTES: 12,
+    ACTION: 13,
+};
 
         // ============================================
         // Permission flags dari Blade
@@ -671,9 +681,9 @@
                     regex: false,
                     caseInsensitive: true
                 },
-                columnDefs: [
-                    { orderable: false, targets: [COL.CHECKBOX, COL.NO, COL.ACTION] }
-                ]
+             columnDefs: [
+    { orderable: false, targets: [COL.CHECKBOX, COL.NO, COL.NOTES, COL.ACTION] }
+]
             });
 
             // ============================================
@@ -1196,4 +1206,119 @@
             window.location.href = '{{ route("contracts.export") }}?' + params.toString();
         });
     </script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '{{ csrf_token() }}';
+    const urlList    = '{{ route('contracts.notes.index', ':id') }}';
+    const urlStore   = '{{ route('contracts.notes.store', ':id') }}';
+    const urlDestroy = '{{ route('contracts.notes.destroy', ':id') }}';
+
+    const modalEl = document.getElementById('noteModal');
+    const listEl  = document.getElementById('noteList');
+    const input   = document.getElementById('noteInput');
+    let currentId = null;
+
+    function showModal() {
+        if (window.bootstrap && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        } else {
+            $(modalEl).modal('show');
+        }
+    }
+
+    function setCount(id, count) {
+        document.querySelectorAll('[data-count-for="' + id + '"]').forEach(el => el.textContent = count);
+    }
+
+    function render(notes) {
+        listEl.innerHTML = '';
+        if (!notes.length) {
+            listEl.innerHTML = '<div class="text-muted">Belum ada catatan.</div>';
+            return;
+        }
+        notes.forEach(n => {
+            const box = document.createElement('div');
+            box.className = 'border rounded p-3 mb-3';
+
+            const head = document.createElement('div');
+            head.className = 'd-flex justify-content-between';
+            const who = document.createElement('strong');
+            who.textContent = n.author;
+            const when = document.createElement('small');
+            when.className = 'text-muted';
+            when.textContent = n.date;
+            head.append(who, when);
+
+            const body = document.createElement('div');
+            body.className = 'mt-2';
+            body.style.whiteSpace = 'pre-wrap';
+            body.textContent = n.note;
+
+            box.append(head, body);
+
+            if (n.mine) {
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'btn btn-sm btn-light-danger mt-2';
+                del.textContent = 'Hapus';
+                del.onclick = () => removeNote(n.id);
+                box.append(del);
+            }
+            listEl.append(box);
+        });
+    }
+
+    async function load() {
+        listEl.innerHTML = '<div class="text-muted">Memuat...</div>';
+        const res = await fetch(urlList.replace(':id', currentId), {
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) { listEl.textContent = 'Gagal memuat catatan.'; return; }
+        render(await res.json());
+    }
+
+   async function removeNote(noteId) {
+    const res = await fetch(urlDestroy.replace(':id', noteId), {
+        method: 'DELETE',
+        headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+        setCount(currentId, (await res.json()).count);
+        load();
+    }
+}
+
+    // delegasi event: tetap jalan setelah DataTables redraw / pindah halaman
+    document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.btn-note');
+        if (!btn) return;
+        currentId = btn.dataset.id;
+        document.getElementById('noteContractTitle').textContent = '— ' + (btn.dataset.title || '');
+        if (input) input.value = '';
+        showModal();
+        load();
+    });
+
+    document.getElementById('noteSave')?.addEventListener('click', async function () {
+        const text = input.value.trim();
+        if (!text) return;
+        this.disabled = true;
+        const res = await fetch(urlStore.replace(':id', currentId), {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': csrf,
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ note: text })
+        });
+        this.disabled = false;
+        if (res.ok) {
+            input.value = '';
+            setCount(currentId, (await res.json()).count);
+            load();
+        }
+    });
+});
+</script>
 @endsection
