@@ -363,31 +363,7 @@
 
         @include('admin.hrd.contracts.partials.show-pasal5-attendance', ['contract' => $contract, 'type' => $type])
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 3 END --}}
 
@@ -434,31 +410,7 @@
             </p>
         @endif
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 4 END --}}
 
@@ -536,31 +488,7 @@
             bertahap dengan prosedur sebagai berikut:
         </p>
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 5 END --}}
 
@@ -622,31 +550,7 @@
         <p class="indent-2">- Pelanggaran pertama: Surat Peringatan Pertama (SP I)</p>
         <p class="indent-2">- Pelanggaran kedua: Surat Peringatan Kedua (SP II)</p>
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 6 END --}}
 
@@ -718,31 +622,7 @@
         <p class="indent">Sanksi:</p>
         <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama (SP I)</p>
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 7 END --}}
 
@@ -807,31 +687,7 @@
             menyebabkan kecelakaan kerja.
         </p>
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 8 END --}}
 
@@ -889,31 +745,7 @@
         <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
 
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 9 END --}}
 
@@ -974,31 +806,7 @@
 
 
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 10 END --}}
 
@@ -1056,31 +864,7 @@
 
 
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 11 END --}}
 
@@ -1134,31 +918,7 @@
             putusan aparat penegak hukum.</p>
 
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 12 END --}}
 
@@ -1232,31 +992,7 @@
             telah dilaksanakan oleh Pekerja (sesuai poin 1).
         </p>
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 13 END --}}
 
@@ -1327,31 +1063,7 @@
             menurut peraturan perundang -- undangan yang berlaku di Wilayah Republik Indonesia.
         </p>
 
-        <table class="paraf-table">
-            <tr>
-                <td colspan="2" class="paraf-title">Paraf</td>
-            </tr>
-            <tr>
-                <td class="paraf-title">Karyawan</td>
-                <td class="paraf-title">HRD</td>
-            </tr>
-            <tr>
-                <td class="paraf-box">
-                    @if ($contract->employee_signature)
-                        <img src="{{ asset('storage/' . $contract->employee_signature) }}" class="signature-image"
-                            alt="Employee Signature">
-                    @endif
-                </td>
-                <td class="paraf-box-hrd">
-                    @if ($contract->hrd_qr_path)
-                        <img src="{{ asset('storage/' . $contract->hrd_qr_path) }}" class="signature-image-3"
-                            alt="QR HRD Approval">
-                    @else
-                        <div class="text-muted fs-8">Belum di-approve</div>
-                    @endif
-                </td>
-            </tr>
-        </table>
+         @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
     </div>
     {{-- PAGE 14 END --}}
 

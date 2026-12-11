@@ -1,4 +1,4 @@
-<table class="paraf-table">
+{{-- <table class="paraf-table">
     <tr>
         <td colspan="2" class="paraf-title">Paraf</td>
     </tr>
@@ -21,4 +21,4 @@
             @endif
         </td>
     </tr>
-</table>
+</table> --}}
