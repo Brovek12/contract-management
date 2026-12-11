@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
             [
                 'name'            => 'Alfian Nur Effendi',
                 'email'           => 'alfian.nur@btubpn.com',
-                'phone'           => '08123456789',
+                'phone'           => '087823279088',
                 'username'        => '70780',
                 'employee_number' => 'BB0226080780',
                 'password'        => Hash::make('050699'),
@@ -40,10 +40,14 @@ class UserSeeder extends Seeder
                 'tanggal_lahir'   => '1999-06-05',
                 'projects_id'     => '2',
             ],
+          
+
+
+
             [
                 'name'            => 'Tantri Ayu Relatami',
                 'email'           => 'tantri@btubpn.com',
-                'phone'           => '08123456789',
+                'phone'           => '082148597846',
                 'username'        => '70599',
                 'employee_number' => 'BB0226030599',
                 'password'        => Hash::make('291285'),
@@ -55,7 +59,7 @@ class UserSeeder extends Seeder
             [
                 'name'            => 'Ismi Titis Anasya',
                 'email'           => 'anasya@btubpn.com',
-                'phone'           => '08123456789',
+                'phone'           => '082151577893',
                 'username'        => '70664',
                 'employee_number' => 'BB0226030664',
                 'password'        => Hash::make('190193'),
@@ -67,7 +71,7 @@ class UserSeeder extends Seeder
             [
                 'name'            => 'Muslimin Sanafi',
                 'email'           => 'muslimin@btubpn.com',
-                'phone'           => '08123456789',
+                'phone'           => '081349474738',
                 'username'        => '1649',
                 'employee_number' => '1649',
                 'password'        => Hash::make('070266'),
