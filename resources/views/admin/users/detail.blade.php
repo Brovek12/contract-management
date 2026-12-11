@@ -110,7 +110,7 @@
                             <div class="mt-4 border-0 card-header align-items-center">
                                 <h3 class="card-title align-items-start flex-column">
                                     <span class="mb-2 text-gray-900 fw-bold">Activities</span>
-                                    <span class="text-muted fw-semibold fs-7">890,344 Sales</span>
+                                    {{-- <span class="text-muted fw-semibold fs-7">890,344 Sales</span> --}}
                                 </h3>
                                 <div class="card-toolbar">
                                     <!--begin::Menu-->
