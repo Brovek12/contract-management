@@ -7,67 +7,6 @@
 @section('currentSection', 'Contract')
 
 @section('content')
-    <style>
-        #contractTable {
-            width: 100% !important;
-            table-layout: auto;
-        }
-
-        /* matikan min-width bawaan di setiap kolom */
-        #contractTable th[class*="min-w-"] {
-            min-width: 0 !important;
-        }
-
-        /* izinkan teks turun ke bawah, padding lebih rapat */
-        #contractTable th,
-        #contractTable td {
-            white-space: normal;
-            word-break: break-word;
-            padding: .5rem .4rem !important;
-            vertical-align: middle;
-        }
-
-        /* badge ikut wrap supaya tidak melebar */
-        #contractTable .badge {
-            white-space: normal;
-            line-height: 1.3;
-            text-align: center;
-        }
-
-        /* tombol notes lebih kecil */
-        #contractTable .btn-note {
-            padding: .2rem .4rem;
-        }
-
-        /* kolom sempit: checkbox, No, Action */
-        #contractTable th:nth-child(1),
-        #contractTable td:nth-child(1),
-        #contractTable th:nth-child(2),
-        #contractTable td:nth-child(2) {
-            width: 32px;
-        }
-
-        #contractTable th:last-child,
-        #contractTable td:last-child {
-            width: 50px;
-        }
-
-        /* ===== FILTER ===== */
-        .contract-filter .form-control,
-        .contract-filter .form-select,
-        .contract-filter .select2-container .select2-selection {
-            min-height: 42px;
-        }
-
-        /* HP: font 16px supaya iOS tidak auto-zoom saat input difokuskan */
-        @media (max-width: 767.98px) {
-            .contract-filter .form-control,
-            .contract-filter .form-select {
-                font-size: 16px;
-            }
-        }
-    </style>
-
     <!--begin::Content-->
     <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
 
@@ -75,7 +14,7 @@
         <div class="post d-flex flex-column-fluid" id="kt_post">
 
             <!--begin::Container-->
-            <div id="kt_content_container" class="container-fluid">
+            <div id="kt_content_container" class="container-xxl">
 
                 <!--begin::Card-->
                 <div class="card mb-5 mb-xl-8">
@@ -142,141 +81,124 @@
                     <!--end::Header-->
 
                     <!--begin::Filter-->
-                    <div class="card-body border-top pt-4 pb-3">
+                    <div class="card-body border-top pt-5 pb-4">
+                        <div class="row g-3 align-items-end">
 
-                        {{-- Tombol toggle: hanya tampil di HP --}}
-                        <button class="btn btn-light-primary btn-sm w-100 d-md-none mb-3" type="button"
-                            data-bs-toggle="collapse" data-bs-target="#filterCollapse" aria-expanded="false"
-                            aria-controls="filterCollapse">
-                            <i class="ki-outline ki-filter fs-3"></i> Tampilkan / Sembunyikan Filter
-                        </button>
-
-                        {{-- Di HP: tertutup default. Di PC (md ke atas): selalu terbuka --}}
-                        <div class="collapse d-md-block" id="filterCollapse">
-                            <div class="contract-filter">
-
-                                {{-- BARIS 1: Search + Reset --}}
-                                <div class="row g-3 mb-3">
-                                    <div class="col-12 col-md-8 col-lg-9">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Search</label>
-                                        <div class="position-relative">
-                                            <i
-                                                class="ki-outline ki-magnifier fs-3 position-absolute ms-4 top-50 translate-middle-y"></i>
-                                            <input type="text" id="filterSearch" data-kt-docs-table-filter="search"
-                                                class="form-control form-control-solid ps-12"
-                                                placeholder="Cari nomor kontrak, nama, project...">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-4 col-lg-3 d-flex align-items-end">
-                                        <button type="button" id="resetFilter" class="btn btn-light w-100"
-                                            title="Reset Filter">
-                                            <i class="ki-outline ki-arrows-circle fs-3"></i> Reset Filter
-                                        </button>
-                                    </div>
+                            {{-- Search --}}
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold fs-7 mb-2">Search</label>
+                                <div class="position-relative">
+                                    <i
+                                        class="ki-outline ki-magnifier fs-3 position-absolute ms-4 top-50 translate-middle-y"></i>
+                                    <input type="text" id="filterSearch" data-kt-docs-table-filter="search"
+                                        class="form-control form-control-solid ps-12" placeholder="Cari Contract...">
                                 </div>
-
-                                {{-- BARIS 2: Category, Type, Project, Status --}}
-                                <div class="row g-3 mb-3">
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Category</label>
-                                        <select id="filterCategory" data-control="select2"
-                                            data-placeholder="All Category" data-allow-clear="true"
-                                            class="form-select form-select-solid">
-                                            <option value=""></option>
-                                            <option value="managerial">Managerial</option>
-                                            <option value="non-managerial">Non-Managerial</option>
-                                            <option value="project">Project</option>
-                                            <option value="harian">Harian</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Type</label>
-                                        <select id="filterType" data-control="select2" data-placeholder="All Type"
-                                            data-allow-clear="true" class="form-select form-select-solid">
-                                            <option value=""></option>
-
-                                            {{-- MANAGERIAL --}}
-                                            <optgroup label="Managerial">
-                                                <option value="gp-um-ut-fungsi">gp-um-ut-fungsi</option>
-                                                <option value="gp-mahal-um-ut-fungsi">gp-mahal-um-ut-fungsi</option>
-                                                <option value="all-in">all-in</option>
-                                            </optgroup>
-
-                                            {{-- NON-MANAGERIAL --}}
-                                            <optgroup label="Non-Managerial">
-                                                <option value="security">security</option>
-                                                <option value="ob">ob</option>
-                                                <option value="gp-um-ut-laut">gp-um-ut-laut</option>
-                                                <option value="gp-um-ut">gp-um-ut</option>
-                                                <option value="gp-mahal-um-ut-fungsi-pls">gp-mahal-um-ut-fungsi-pls</option>
-                                                <option value="gp-mahal-um-ut">gp-mahal-um-ut</option>
-                                            </optgroup>
-
-                                            {{-- PROJECT --}}
-                                            <optgroup label="Project">
-                                                <option value="pep-lokal-buny">pep-lokal-buny</option>
-                                                <option value="elis-phkt-5-2">elis-phkt-5-2</option>
-                                                <option value="elis-phkt-6-1">elis-phkt-6-1</option>
-                                                <option value="eni-muara-bakau-lembur">eni-muara-bakau-lembur</option>
-                                                <option value="eni-muara-bakau-all-in">eni-muara-bakau-all-in</option>
-                                                <option value="ipfms-dobu">ipfms-dobu Tidak Tetap</option>
-                                                <option value="ipfms-dobu-2">ipfms-dobu Tetap</option>
-                                            </optgroup>
-                                            <optgroup label="Harian">
-                                                <option value="harian-biasa">harian-biasa</option>
-                                            </optgroup>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Project</label>
-                                        <select id="filterProject" data-control="select2"
-                                            data-placeholder="Semua Project" data-allow-clear="true"
-                                            class="form-select form-select-solid">
-                                            <option value=""></option>
-                                            @foreach ($projects as $project)
-                                                <option value="{{ $project->name }}">{{ $project->name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Status</label>
-                                        <select id="filterStatus" data-control="select2"
-                                            data-placeholder="Semua Status" data-allow-clear="true"
-                                            class="form-select form-select-solid">
-                                            <option value=""></option>
-                                            <option value="draft">Draft</option>
-                                            <option value="signed-hrd">Need General Manager Approval</option>
-                                            <option value="signed">Need HRD Head Approval</option>
-                                            <option value="sent">Sent</option>
-                                            <option value="signed-head">Complete</option>
-                                            <option value="stop">Stop</option>
-                                            <option value="expired">Expired</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                {{-- BARIS 3: Tanggal --}}
-                                <div class="row g-3">
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Start Date From</label>
-                                        <input type="date" id="filterStartDate"
-                                            class="form-control form-control-solid">
-                                    </div>
-                                    <div class="col-6 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">Start Date To</label>
-                                        <input type="date" id="filterEndDate" class="form-control form-control-solid">
-                                    </div>
-                                    <div class="col-12 col-md-3">
-                                        <label class="form-label fw-semibold fs-7 mb-1">End Date</label>
-                                        <input type="date" id="filterEndDateOnly"
-                                            class="form-control form-control-solid">
-                                    </div>
-                                </div>
-
                             </div>
+
+                            {{-- Category --}}
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">Category</label>
+                                <select id="filterCategory" data-control="select2" data-placeholder="All Category"
+                                    data-allow-clear="true" class="form-select form-select-solid">
+                                    <option value=""></option>
+                                    <option value="managerial">Managerial</option>
+                                    <option value="non-managerial">Non-Managerial</option>
+                                    <option value="project">Project</option>
+                                    <option value="harian">Harian</option>
+                                </select>
+                            </div>
+
+                            {{-- Type --}}
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">Type</label>
+                                <select id="filterType" data-control="select2" data-placeholder="All Type"
+                                    data-allow-clear="true" class="form-select form-select-solid">
+                                    <option value=""></option>
+
+                                    {{-- MANAGERIAL --}}
+                                    <optgroup label="Managerial">
+                                        <option value="gp-um-ut-fungsi">gp-um-ut-fungsi</option>
+                                        <option value="gp-mahal-um-ut-fungsi">gp-mahal-um-ut-fungsi</option>
+                                        <option value="all-in">all-in</option>
+                                    </optgroup>
+
+                                    {{-- NON-MANAGERIAL --}}
+                                    <optgroup label="Non-Managerial">
+                                        <option value="security">security</option>
+                                        <option value="ob">ob</option>
+                                        <option value="gp-um-ut-laut">gp-um-ut-laut</option>
+                                        <option value="gp-um-ut">gp-um-ut</option>
+                                        <option value="gp-mahal-um-ut-fungsi-pls">gp-mahal-um-ut-fungsi-pls</option>
+                                        <option value="gp-mahal-um-ut">gp-mahal-um-ut</option>
+                                    </optgroup>
+
+                                    {{-- PROJECT --}}
+                                    <optgroup label="Project">
+                                        <option value="pep-lokal-buny">pep-lokal-buny</option>
+                                        <option value="elis-phkt-5-2">elis-phkt-5-2</option>
+                                        <option value="elis-phkt-6-1">elis-phkt-6-1</option>
+                                        <option value="eni-muara-bakau-lembur">eni-muara-bakau-lembur</option>
+                                        <option value="eni-muara-bakau-all-in">eni-muara-bakau-all-in</option>
+                                        <option value="ipfms-dobu">ipfms-dobu Tidak Tetap</option>
+                                        <option value="ipfms-dobu-2">ipfms-dobu Tetap</option>
+                                    </optgroup>
+                                    <optgroup label="Harian">
+                                        <option value="harian-biasa">harian-biasa</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            {{-- Project --}}
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">Project</label>
+                                <select id="filterProject" data-control="select2" data-placeholder="Semua Project"
+                                    data-allow-clear="true" class="form-select form-select-solid">
+                                    <option value=""></option>
+                                    @foreach ($projects as $project)
+                                        <option value="{{ $project->name }}">{{ $project->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            {{-- Status --}}
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">Status</label>
+                                <select id="filterStatus" data-control="select2" data-placeholder="Semua Status"
+                                    data-allow-clear="true" class="form-select form-select-solid">
+                                    <option value=""></option>
+                                    <option value="draft">Draft</option>
+                                    <option value="signed-hrd">Need General Manager Approval</option>
+                                    <option value="signed">Need HRD Head Approval</option>
+                                    <option value="sent">Sent</option>
+                                    <option value="signed-head">Complete</option>
+                                    <option value="stop">Stop</option>
+                                    <option value="expired">Expired</option>
+                                </select>
+                            </div>
+
+                            {{-- Start Date From --}}
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">Start Date From</label>
+                                <input type="date" id="filterStartDate" class="form-control form-control-solid">
+                            </div>
+
+                            {{-- Start Date To --}}
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">Start Date To</label>
+                                <input type="date" id="filterEndDate" class="form-control form-control-solid">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-semibold fs-7 mb-2">End Date</label>
+                                <input type="date" id="filterEndDateOnly" class="form-control form-control-solid">
+                            </div>
+
+                            {{-- Reset --}}
+                            <div class="col-md-1">
+                                <button type="button" id="resetFilter" class="btn btn-light w-100" title="Reset Filter">
+                                    <i class="ki-outline ki-arrows-circle fs-2"></i>
+                                </button>
+                            </div>
+
                         </div>
                     </div>
                     <!--end::Filter-->
@@ -305,7 +227,7 @@
                         </div>
                         <!--end::Bulk Action Bar-->
 
-                        <div class="table-responsive-xl">
+                        <div class="table-responsive">
                             <table
                                 class="table table-row-bordered table-row-gray-300 align-middle gs-0 gy-4 datatable-custom"
                                 style="font-size: 10px;" id="contractTable">
@@ -467,6 +389,7 @@
                                                 @endphp
                                                 <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                                             </td>
+                          
 
                                             {{-- CATATAN --}}
                                             <td class="text-center">
@@ -476,16 +399,14 @@
                                                     <span data-count-for="{{ $item->id }}">{{ $item->notes_count ?? 0 }}</span>
                                                 </button>
                                             </td>
-
-                                            {{-- PROCESSED BY --}}
-                                            <td class="text-center">
-                                                <span class="text-gray-900 fw-semibold d-block">
-                                                    {{ $item->creator->name ?? '-' }}
-                                                </span>
-                                                <small class="text-muted">
-                                                    {{ $item->created_at?->format('d M Y') }}
-                                                </small>
-                                            </td>
+                                                             <td class="text-center">
+    <span class="text-gray-900 fw-semibold d-block">
+        {{ $item->creator->name ?? '-' }}
+    </span>
+    <small class="text-muted">
+        {{ $item->created_at?->format('d M Y') }}
+    </small>
+</td>
 
                                             {{-- AKSI --}}
                                             <td class="text-center">
@@ -656,6 +577,7 @@
                                                 @endif
 
                                                 {{-- Form tersembunyi Stop --}}
+                                                {{-- Form tersembunyi Stop --}}
                                                 <form id="stop-form-{{ $item->id }}"
                                                     action="{{ route('contracts.stop', $item->id) }}" method="POST"
                                                     style="display:none;">
@@ -709,8 +631,7 @@
             END: 10,
             STATUS: 11,
             NOTES: 12,
-            PROCESSED: 13,
-            ACTION: 14,
+            ACTION: 13,
         };
 
         // ============================================
@@ -768,7 +689,6 @@
             // Inisialisasi DataTable
             // ============================================
             var table = $('#contractTable').DataTable({
-                autoWidth: false,
                 searching: true,
                 ordering: true,
                 paging: true,
