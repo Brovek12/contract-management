@@ -146,6 +146,9 @@ class Contract extends Model
         'work_end_time',
         'has_bpjs',
 
+        'has_bpjs_tk',
+'has_bpjs_kes',
+
         // =====================================================
         // CREATOR
         // =====================================================

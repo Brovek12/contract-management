@@ -207,7 +207,9 @@
                             @php
                                 $startVal = old('work_start_time', $contract->work_start_time ? \Carbon\Carbon::parse($contract->work_start_time)->format('H:i') : '');
                                 $endVal = old('work_end_time', $contract->work_end_time ? \Carbon\Carbon::parse($contract->work_end_time)->format('H:i') : '');
-                                $bpjsVal = old('has_bpjs', ($contract->has_bpjs ?? true) ? '1' : '0');
+                              // Kalau kolom baru masih kosong (kontrak lama), pakai nilai has_bpjs lama
+$bpjsTkVal  = old('has_bpjs_tk',  ($contract->has_bpjs_tk  ?? $contract->has_bpjs ?? true) ? '1' : '0');
+$bpjsKesVal = old('has_bpjs_kes', ($contract->has_bpjs_kes ?? $contract->has_bpjs ?? true) ? '1' : '0');
                             @endphp
 
                             <div class="col-md-3">
@@ -262,15 +264,27 @@
                                         value="{{ old('payment_date', $contract->payment_date ?? '05') }}">
                                 </div>
                             </div>
-                            <div class="col-md-3 mt-4">
-                                <label class="form-label fw-semibold">BPJS</label>
-                                <div class="form-check form-switch form-check-custom form-check-solid mt-3">
-                                    <input type="hidden" name="has_bpjs" value="0">
-                                    <input class="form-check-input" type="checkbox" name="has_bpjs" value="1" id="has-bpjs"
-                                        {{ $bpjsVal == '1' ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="has-bpjs">Peserta BPJS</label>
-                                </div>
-                            </div>
+                           {{-- BPJS Ketenagakerjaan --}}
+<div class="col-md-3 mt-4">
+    <label class="form-label fw-semibold">BPJS Ketenagakerjaan</label>
+    <div class="form-check form-switch form-check-custom form-check-solid mt-3">
+        <input type="hidden" name="has_bpjs_tk" value="0">
+        <input class="form-check-input" type="checkbox" name="has_bpjs_tk" value="1" id="has-bpjs-tk"
+            {{ $bpjsTkVal == '1' ? 'checked' : '' }}>
+        <label class="form-check-label" for="has-bpjs-tk">Peserta BPJS TK</label>
+    </div>
+</div>
+
+{{-- BPJS Kesehatan --}}
+<div class="col-md-3 mt-4">
+    <label class="form-label fw-semibold">BPJS Kesehatan</label>
+    <div class="form-check form-switch form-check-custom form-check-solid mt-3">
+        <input type="hidden" name="has_bpjs_kes" value="0">
+        <input class="form-check-input" type="checkbox" name="has_bpjs_kes" value="1" id="has-bpjs-kes"
+            {{ $bpjsKesVal == '1' ? 'checked' : '' }}>
+        <label class="form-check-label" for="has-bpjs-kes">Peserta BPJS Kesehatan</label>
+    </div>
+</div>
 
                             <div class="col-md-6 mt-4">
                                 <label class="required form-label fw-semibold">Upah Per Hari</label>

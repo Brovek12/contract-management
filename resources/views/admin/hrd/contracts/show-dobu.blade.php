@@ -996,13 +996,26 @@
             </div>
 
             <div class="signature-column">
-                <!-- Bungkus teks dan gambar dengan d-flex agar sejajar ke samping -->
-
                 <div class="d-flex align-items-center mb-1">
                     <div>
                         <div class="d-flex align-items-center" style="padding-left: 50px;">
                             <!-- Teks dikunci di sini -->
-                            <strong>PT BUKAKA TEKNIK UTAMA Tbk</strong>
+                               <div style="width: 40px; margin-left: -30px;">
+                              
+                                    @php
+                                        // ID user pembuat kontrak => file gambar di folder public/images
+                                        $hrdImages = [
+                                            2 => 'images/algy.jpg',
+                                            3 => 'images/tantri_hrd.jpg',
+                                        ];
+                                    @endphp
+
+                                    @if (isset($hrdImages[$contract->created_by]))
+                                        <img src="{{ asset($hrdImages[$contract->created_by]) }}" alt=""
+                                            style="width: 30px; height: 20px; opacity: 0.9; display: block;">
+                                    @endif
+                            </div>
+                           <strong style="font-size: 12px;">PT BUKAKA TEKNIK UTAMA Tbk</strong>
 
                             <!-- Gambar dibungkus wadah dengan lebar statis agar tidak mendorong teks -->
                             <div style="width: 40px; margin-left: 10px;">
@@ -1012,22 +1025,18 @@
                                 @endif
                             </div>
                         </div>
-                        <div><strong>Cabang Balikpapan</strong></div>
+                        <div><strong style="font-size: 12px;">Cabang Balikpapan</strong></div>
                     </div>
 
                 </div>
-
-                <!-- QR Code Head Approval -->
                 <div class="signature-image-wrapper">
                     @if ($contract->head_qr_path)
                         <img src="{{ asset('storage/' . $contract->head_qr_path) }}" class="signature-image-10"
                             alt="QR Head Approval">
                     @endif
                 </div>
-
-                <!-- Nama dan Jabatan -->
                 <div class="signature-name">Muslimin</div>
-                <div class="signature-title">General Manager</div>
+                <div class="signature-title">General Manager of Balikpapan Branch</div>
             </div>
         </div>
 

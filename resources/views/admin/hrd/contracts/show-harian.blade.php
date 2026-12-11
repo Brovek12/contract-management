@@ -270,14 +270,25 @@
                         <br>Dihitung berdasarkan absensi / Timesheet kehadiran.
                     </td>
                 </tr>
-              @if ($contract->has_bpjs)
-                    <tr>
-                        <td>9.</td>
-                        <td>Fasilitas</td>
-                        <td>:</td>
-                        <td>BPJS</td>
-                    </tr>
-                @endif
+            @php
+    // Kontrak lama yang kolom barunya masih kosong ikut nilai has_bpjs lama
+    $bpjsTk  = $contract->has_bpjs_tk  ?? $contract->has_bpjs;
+    $bpjsKes = $contract->has_bpjs_kes ?? $contract->has_bpjs;
+
+    $bpjsText = collect([
+        $bpjsTk  ? 'BPJS Ketenagakerjaan' : null,
+        $bpjsKes ? 'BPJS Kesehatan' : null,
+    ])->filter()->implode(' dan ');
+@endphp
+
+@if ($bpjsText)
+    <tr>
+        <td>9.</td>
+        <td>Fasilitas</td>
+        <td>:</td>
+        <td>{{ $bpjsText }}</td>
+    </tr>
+@endif
             </table>
 
             {{-- Hapus inline style line-height 1.6 agar ikut CSS ketat di atas --}}

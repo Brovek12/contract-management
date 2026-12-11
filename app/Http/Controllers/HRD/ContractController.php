@@ -290,7 +290,11 @@ class ContractController extends Controller
         $paymentDate  = $request->input('payment_date', '05');
         $workStartTime = $request->input('work_start_time', '08:00');
         $workEndTime   = $request->input('work_end_time', '17:00');
-        $hasBPJS       = $request->input('has_bpjs', true);
+     $hasBPJSTK  = $request->boolean('has_bpjs_tk', true);
+$hasBPJSKES = $request->boolean('has_bpjs_kes', true);
+
+// kolom lama has_bpjs tetap diisi supaya halaman/PDF lama tidak rusak
+$hasBPJS    = $hasBPJSTK || $hasBPJSKES;
         $department   = $request->department ?? ($category === 'harian' ? 'Harian' : null);
 
         /*
@@ -338,6 +342,8 @@ class ContractController extends Controller
             'work_start_time' => $workStartTime,
             'work_end_time'   => $workEndTime,
             'has_bpjs'        => $hasBPJS,
+            'has_bpjs_tk'     => $hasBPJSTK,
+            'has_bpjs_kes'    => $hasBPJSKES,
 
             // Allowances
             'project_allowance'      => $allowances['project_allowance'],
@@ -593,6 +599,11 @@ public function edit(Contract $contract)
 
             // Salary
             'basic_salary'    => 'required|numeric|min:0',
+            'has_bpjs_tk'  => 'nullable|boolean',
+'has_bpjs_kes' => 'nullable|boolean',
+
+            
+            
         ]);
 
 
@@ -669,7 +680,9 @@ public function edit(Contract $contract)
         $paymentDate  = $request->input('payment_date', $contract->payment_date ?? '05');
         $workStartTime = $request->input('work_start_time', $contract->work_start_time ?? '08:00');
         $workEndTime   = $request->input('work_end_time', $contract->work_end_time ?? '17:00');
-        $hasBPJS       = $request->input('has_bpjs', $contract->has_bpjs ?? true);
+       $hasBPJSTK  = $request->boolean('has_bpjs_tk',  (bool) ($contract->has_bpjs_tk  ?? true));
+$hasBPJSKES = $request->boolean('has_bpjs_kes', (bool) ($contract->has_bpjs_kes ?? true));
+
 
 
         /*
@@ -723,7 +736,9 @@ public function edit(Contract $contract)
 
             'work_start_time' => $workStartTime,
             'work_end_time'   => $workEndTime,
-            'has_bpjs'        => $hasBPJS,
+           'has_bpjs'        => $hasBPJSTK || $hasBPJSKES,
+'has_bpjs_tk'     => $hasBPJSTK,
+'has_bpjs_kes'    => $hasBPJSKES,
 
             // Allowances — EXISTING
             'project_allowance'      => $allowances['project_allowance'],

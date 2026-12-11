@@ -1123,8 +1123,7 @@
             ditandatanganinya Perjanjian Kerja ini, Para Pihak menyatakan telah membaca, memahami, dan
             menyetujui seluruh isi Perjanjian Kerja ini.
         </p>
-
-        <div class="signature-wrapper">
+<div class="signature-wrapper">
             <div class="signature-column">
                 <div><strong>Pekerja</strong></div>
                 <div>&nbsp;</div>
@@ -1147,10 +1146,19 @@
                         <div class="d-flex align-items-center" style="padding-left: 50px;">
                             <!-- Teks dikunci di sini -->
                                <div style="width: 40px; margin-left: -30px;">
-                                @if ($contract->hrd_qr_path)
-                                    <img src="{{ asset('images/alfian.jpeg') }}" alt=""
-                                        style="width: 30px; height: 20px; opacity: 0.9; display: block;">
-                                @endif
+                              
+                                    @php
+                                        // ID user pembuat kontrak => file gambar di folder public/images
+                                        $hrdImages = [
+                                            2 => 'images/algy.jpg',
+                                            3 => 'images/tantri_hrd.jpg',
+                                        ];
+                                    @endphp
+
+                                    @if (isset($hrdImages[$contract->created_by]))
+                                        <img src="{{ asset($hrdImages[$contract->created_by]) }}" alt=""
+                                            style="width: 30px; height: 20px; opacity: 0.9; display: block;">
+                                    @endif
                             </div>
                            <strong style="font-size: 12px;">PT BUKAKA TEKNIK UTAMA Tbk</strong>
 

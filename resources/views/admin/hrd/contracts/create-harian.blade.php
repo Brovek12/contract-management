@@ -256,15 +256,27 @@
                                         value="{{ old('payment_date', '05') }}">
                                 </div>
                             </div>
-                            <div class="col-md-3 mt-4">
-                                <label class="form-label fw-semibold">BPJS</label>
-                                <div class="form-check form-switch form-check-custom form-check-solid mt-3">
-                                    <input type="hidden" name="has_bpjs" value="0">
-                                    <input class="form-check-input" type="checkbox" name="has_bpjs" value="1" id="has-bpjs"
-                                        {{ old('has_bpjs', '1') == '1' ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="has-bpjs">Peserta BPJS</label>
-                                </div>
-                            </div>
+                        {{-- BPJS Ketenagakerjaan --}}
+<div class="col-md-3 mt-4">
+    <label class="form-label fw-semibold">BPJS Ketenagakerjaan</label>
+    <div class="form-check form-switch form-check-custom form-check-solid mt-3">
+        <input type="hidden" name="has_bpjs_tk" value="0">
+        <input class="form-check-input" type="checkbox" name="has_bpjs_tk" value="1" id="has-bpjs-tk"
+            {{ old('has_bpjs_tk', '1') == '1' ? 'checked' : '' }}>
+        <label class="form-check-label" for="has-bpjs-tk">Peserta BPJS TK</label>
+    </div>
+</div>
+
+{{-- BPJS Kesehatan --}}
+<div class="col-md-3 mt-4">
+    <label class="form-label fw-semibold">BPJS Kesehatan</label>
+    <div class="form-check form-switch form-check-custom form-check-solid mt-3">
+        <input type="hidden" name="has_bpjs_kes" value="0">
+        <input class="form-check-input" type="checkbox" name="has_bpjs_kes" value="1" id="has-bpjs-kes"
+            {{ old('has_bpjs_kes', '1') == '1' ? 'checked' : '' }}>
+        <label class="form-check-label" for="has-bpjs-kes">Peserta BPJS Kesehatan</label>
+    </div>
+</div>
 
                             {{-- Upah Harian --}}
                             <div class="col-md-6 mt-4">
