@@ -147,8 +147,8 @@
     @php
         $editableStatuses = ['sent', 'viewed', 'signed'];
         $isEditing = $contract->status === 'signed' && $contract->employee_signature;
-        $canSign = auth()->user()->hasRole('Employee')
-            && in_array($contract->status, $editableStatuses);
+      $canSign = (int) auth()->id() === (int) $contract->user_id
+        && in_array($contract->status, $editableStatuses);
     @endphp
     <div class="document-page">
         @include('partials.document-header')

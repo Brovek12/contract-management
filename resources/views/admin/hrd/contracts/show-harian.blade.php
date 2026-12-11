@@ -103,8 +103,8 @@
     @php
         $editableStatuses = ['sent', 'viewed', 'signed'];
         $isEditing = $contract->status === 'signed' && $contract->employee_signature;
-        $canSign = auth()->user()->hasRole('Employee')
-            && in_array($contract->status, $editableStatuses);
+         $canSign = (int) auth()->id() === (int) $contract->user_id
+        && in_array($contract->status, $editableStatuses);
 
         $workHours = $contract->work_hours ?: 8;
         $startTime = $contract->work_start_time ? \Carbon\Carbon::parse($contract->work_start_time)->format('H:i') : '..:..';
@@ -212,9 +212,15 @@
                     <td>Upah Kerja</td>
                     <td>:</td>
                     <td>
-                        Per hari Rp {{ number_format($contract->basic_salary, 0, ',', '.') }} ( {{ $workHours }} jam kerja
+                       Per hari Rp {{ number_format($contract->basic_salary, 0, ',', '.') }} ( {{ $workHours }} jam kerja
                         dan {{ $contract->break_hours ?? '1' }} jam istirahat).
-                        <br>a. Perhitungan kelebihan jam kerja adalah (Upah Kerja / {{ $workHours }}) x Jumlah jam lembur.
+                        <br>a. Perhitungan kelebihan jam kerja adalah (Upah Kerja / {{ $workHours }}) x Jumlah jam lembur
+                        @if ($workHours > 0)
+                            (Rp {{ number_format($contract->basic_salary, 0, ',', '.') }} / {{ $workHours }} jam
+                            = Rp {{ number_format($contract->basic_salary / $workHours, 0, ',', '.') }} per jam x Jumlah jam lembur).
+                        @else
+                            .
+                        @endif
                         <br>b. Apabila karyawan tidak hadir, maka upah kerja tidak dibayarkan.
                     </td>
                 </tr>
@@ -264,12 +270,14 @@
                         <br>Dihitung berdasarkan absensi / Timesheet kehadiran.
                     </td>
                 </tr>
-                <tr>
-                    <td>9.</td>
-                    <td>Fasilitas</td>
-                    <td>:</td>
-                    <td>{{ ($contract->has_bpjs ?? true) ? 'BPJS' : '-' }}</td>
-                </tr>
+              @if ($contract->has_bpjs)
+                    <tr>
+                        <td>9.</td>
+                        <td>Fasilitas</td>
+                        <td>:</td>
+                        <td>BPJS</td>
+                    </tr>
+                @endif
             </table>
 
             {{-- Hapus inline style line-height 1.6 agar ikut CSS ketat di atas --}}

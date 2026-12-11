@@ -155,12 +155,14 @@
 @section('document-content')
     @include('admin.hrd.contracts.partials.show-progress', ['contract' => $contract])
 
-    @php
-        $editableStatuses = ['sent', 'viewed', 'signed'];
-        $isEditing = $contract->status === 'signed' && $contract->employee_signature;
-        $canSign = auth()->user()->hasRole('Employee')
-            && in_array($contract->status, $editableStatuses);
-    @endphp
+
+      @php
+    $editableStatuses = ['sent', 'viewed', 'signed'];
+    $isEditing = $contract->status === 'signed' && $contract->employee_signature;
+    $canSign = (int) auth()->id() === (int) $contract->user_id
+        && in_array($contract->status, $editableStatuses);
+@endphp
+
 
     {{-- =========================================================
     PAGE 1

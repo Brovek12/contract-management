@@ -425,42 +425,42 @@
                                                     // ==========================================
                                                     // FLOW BIASA (PROJECT / MANAGERIAL / DLL)
                                                     // ==========================================
-                                                    else {
-                                                        // 1. DRAFT -> Paraf HRD
-                                                        if ($item->status === 'draft' && auth()->user()->can('edit-contracts')) {
-                                                            $statusAction = [
-                                                                'route' => route('contracts.approve.hrd', $item->id),
-                                                                'formId' => "approve-hrd-form-{$item->id}",
-                                                                'onclick' => "confirmApproveHRD({$item->id})",
-                                                                'icon' => 'ki-send',
-                                                                'label' => 'Send to Head HRD',
-                                                                'color' => 'text-primary',
-                                                            ];
-                                                        }
-                                                        // 2. SIGNED-HRD -> Kirim ke Karyawan
-                                                        elseif ($item->status === 'signed-hrd' && auth()->user()->can('edit-contracts')) {
-                                                            $statusAction = [
-                                                                'route' => route('contracts.send', $item->id),
-                                                                'formId' => "send-form-{$item->id}",
-                                                                'onclick' => "confirmSend({$item->id})",
-                                                                'icon' => 'ki-user-tick',
-                                                                'label' => 'Send to Employee',
-                                                                'color' => 'text-info',
-                                                            ];
-                                                        }
-                                                        // 3. SIGNED (Karyawan TTD) -> Approve GM
-                                                        elseif ($item->status === 'signed' && auth()->user()->can('approve-contracts-head')) {
-                                                            $statusAction = [
-                                                                'route' => route('contracts.approve.head', $item->id),
-                                                                'formId' => "approve-gm-form-{$item->id}",
-                                                                'onclick' => "confirmApproveHead({$item->id})",
-                                                                'icon' => 'ki-check-circle',
-                                                                'label' => 'Approve General Manager',
-                                                                'color' => 'text-success',
-                                                            ];
-                                                        }
+                                                   else {
+                                                    // 1. DRAFT -> Kirim ke Karyawan
+                                                    if ($item->status === 'draft' && auth()->user()->can('edit-contracts')) {
+                                                        $statusAction = [
+                                                            'route' => route('contracts.send', $item->id),
+                                                            'formId' => "send-form-{$item->id}",
+                                                            'onclick' => "confirmSend({$item->id})",
+                                                            'icon' => 'ki-user-tick',
+                                                            'label' => 'Send to Employee',
+                                                            'color' => 'text-info',
+                                                        ];
                                                     }
-                                                @endphp
+                                                    // 2. SIGNED (Karyawan TTD) -> Paraf HRD
+                                                    elseif ($item->status === 'signed' && auth()->user()->can('edit-contracts')) {
+                                                        $statusAction = [
+                                                            'route' => route('contracts.approve.hrd', $item->id),
+                                                            'formId' => "approve-hrd-form-{$item->id}",
+                                                            'onclick' => "confirmApproveHRD({$item->id})",
+                                                            'icon' => 'ki-send',
+                                                            'label' => 'Send to Head HRD',
+                                                            'color' => 'text-primary',
+                                                        ];
+                                                    }
+                                                    // 3. SIGNED-HRD -> Approve GM
+                                                    elseif ($item->status === 'signed-hrd' && auth()->user()->can('approve-contracts-head')) {
+                                                        $statusAction = [
+                                                            'route' => route('contracts.approve.head', $item->id),
+                                                            'formId' => "approve-gm-form-{$item->id}",
+                                                            'onclick' => "confirmApproveHead({$item->id})",
+                                                            'icon' => 'ki-check-circle',
+                                                            'label' => 'Approve General Manager',
+                                                            'color' => 'text-success',
+                                                        ];
+                                                    }
+                                                }
+                                                                                                @endphp
 
                                                 @if (
                                                         auth()->user()->can('read-contracts') ||
