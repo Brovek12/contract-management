@@ -138,19 +138,22 @@
                                     data-control="select2"
                                     data-placeholder="Pilih Employee" required>
                                 <option value=""></option>
-                                @foreach ($employees as $employee)
-                                    <option value="{{ $employee->id }}"
-                                            data-name="{{ $employee->name }}"
-                                            data-employee-number="{{ $employee->employee_number }}"
-                                            data-email="{{ $employee->email }}"
-                                            data-phone="{{ $employee->phone }}"
-                                            {{ old('user_id') == $employee->id ? 'selected' : '' }}>
-                                        {{ $employee->name }}
-                                        @if ($employee->employee_number)
-                                            - {{ $employee->employee_number }}
-                                        @endif
-                                    </option>
-                                @endforeach
+                               @foreach ($employees as $employee)
+    <option value="{{ $employee->id }}"
+            data-name="{{ $employee->name }}"
+            data-employee-number="{{ $employee->employee_number }}"
+            data-email="{{ $employee->email }}"
+            data-phone="{{ $employee->phone }}"
+            data-nik="{{ $employee->employee_number }}"
+            data-ktp="{{ $employee->no_ktp }}"
+            data-birth-date="{{ $employee->tanggal_lahir ? \Carbon\Carbon::parse($employee->tanggal_lahir)->format('Y-m-d') : '' }}"
+            {{ old('user_id') == $employee->id ? 'selected' : '' }}>
+        {{ $employee->name }}
+        @if ($employee->employee_number)
+            - {{ $employee->employee_number }}
+        @endif
+    </option>
+@endforeach
                             </select>
                         </div>
                         @if ($category === 'managerial' || $category === 'non-managerial')
@@ -197,17 +200,17 @@
                         {{-- NIK --}}
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">NIK</label>
-                            <input type="text" name="nik" class="form-control"
-                                   placeholder="Nomor Induk Karyawan"
-                                   value="{{ old('nik') }}">
+                          <input type="text" name="nik" id="employee-nik" class="form-control"
+       placeholder="Nomor Induk Karyawan"
+       value="{{ old('nik') }}">
                         </div>
 
                         {{-- KTP --}}
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">No. KTP</label>
-                            <input type="text" name="ktp_number" class="form-control"
-                                   placeholder="Nomor KTP"
-                                   value="{{ old('ktp_number') }}">
+                           <input type="text" name="ktp_number" id="employee-ktp" class="form-control"
+       placeholder="Nomor KTP"
+       value="{{ old('ktp_number') }}">
                         </div>
 
                         {{-- Birth Place --}}
@@ -461,20 +464,52 @@ $(document).ready(function () {
     // EMPLOYEE
     // =========================================================
 
-    function fillEmployeeData() {
-
+        function fillEmployeeData(force) {
         let employeeId = $('#employee-select').val();
+        let $opt = $('#employee-select').find('option:selected');
 
         if (!employeeId) {
             $('#employee-name').val('');
+            if (force) {
+                $('#employee-nik, #employee-ktp, #birth-date').val('');
+                calculateAge();
+            }
             return;
         }
 
-        let selectedOption = $('#employee-select').find('option:selected');
-        let employeeName   = selectedOption.attr('data-name');
+        $('#employee-name').val($opt.attr('data-name') || '');
 
-        $('#employee-name').val(employeeName || '');
+        let fields = {
+            '#employee-nik': $opt.attr('data-nik'),
+            '#employee-ktp': $opt.attr('data-ktp'),
+            '#birth-date':   $opt.attr('data-birth-date'),
+        };
+
+        $.each(fields, function (selector, value) {
+            if (force || $(selector).val() === '') {
+                $(selector).val(value || '');
+            }
+        });
+
+        calculateAge();
     }
+
+    $('#employee-select').on('change', function () {
+        fillEmployeeData(true);
+    });
+
+
+    // =========================================================
+    // BIRTH DATE / CONTRACT DATE -> AGE
+    // =========================================================
+
+    $('#birth-date').on('change', function () {
+        calculateAge();
+    });
+
+    $('#contract-date').on('change', function () {
+        calculateAge();
+    });
 
     $('#employee-select').on('select2:select', function () {
         fillEmployeeData();
