@@ -263,7 +263,7 @@ $(document).on('click', '.btn-view-contracts', function () {
             $('#trackTableWrapper').removeClass('d-none');
 
             if (data.length === 0) {
-                $('#trackTableBody').html('<tr><td colspan="6" class="text-center text-muted">Belum ada riwayat kontrak.</td></tr>');
+                $('#trackTableBody').html('<tr><td colspan="11" class="text-center text-muted">Belum ada riwayat kontrak.</td></tr>');
                 return;
             }
 
