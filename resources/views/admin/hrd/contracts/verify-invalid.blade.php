@@ -159,7 +159,7 @@
 
         {{-- FOOTER --}}
         <div class="invalid-footer">
-            Powered by <strong>Bukaka Balikpapan Brench</strong>
+            Powered by <strong>Bukaka Balikpapan Branch</strong>
         </div>
     </div>
 

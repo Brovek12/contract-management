@@ -253,6 +253,7 @@
                                         <th class="text-center min-w-100px">End Date</th>
                                         <th class="text-center min-w-150px">Status</th>
                                         <th class="text-center min-w-150px">Notes</th>
+                                        <th class="text-center min-w-150px">Processed By</th>
                                         <th class="text-center min-w-125px">Action</th>
                                     </tr>
                                 </thead>
@@ -388,6 +389,8 @@
                                                 @endphp
                                                 <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                                             </td>
+                          
+
                                             {{-- CATATAN --}}
                                             <td class="text-center">
                                                 <button type="button" class="btn btn-sm btn-light-primary btn-note"
@@ -396,6 +399,14 @@
                                                     <span data-count-for="{{ $item->id }}">{{ $item->notes_count ?? 0 }}</span>
                                                 </button>
                                             </td>
+                                                             <td class="text-center">
+    <span class="text-gray-900 fw-semibold d-block">
+        {{ $item->creator->name ?? '-' }}
+    </span>
+    <small class="text-muted">
+        {{ $item->created_at?->format('d M Y') }}
+    </small>
+</td>
 
                                             {{-- AKSI --}}
                                             <td class="text-center">

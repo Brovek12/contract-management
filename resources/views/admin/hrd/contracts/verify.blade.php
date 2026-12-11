@@ -466,7 +466,7 @@
                     <strong>{{ now()->format('d M Y, H:i:s') }} WIB</strong>
                 </div>
                 <div class="branding">
-                    Powered by <strong>Bukaka Balikpapan Brench</strong>
+                    Powered by <strong>Bukaka Balikpapan Branch</strong>
                 </div>
             </div>
 

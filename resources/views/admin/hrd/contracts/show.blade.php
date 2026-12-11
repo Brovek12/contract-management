@@ -1146,6 +1146,12 @@
                     <div>
                         <div class="d-flex align-items-center" style="padding-left: 50px;">
                             <!-- Teks dikunci di sini -->
+                               <div style="width: 40px; margin-left: -30px;">
+                                @if ($contract->hrd_qr_path)
+                                    <img src="{{ asset('images/alfian.jpeg') }}" alt=""
+                                        style="width: 30px; height: 20px; opacity: 0.9; display: block;">
+                                @endif
+                            </div>
                            <strong style="font-size: 12px;">PT BUKAKA TEKNIK UTAMA Tbk</strong>
 
                             <!-- Gambar dibungkus wadah dengan lebar statis agar tidak mendorong teks -->
