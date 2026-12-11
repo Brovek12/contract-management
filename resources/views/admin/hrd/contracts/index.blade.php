@@ -167,8 +167,8 @@
                                     data-allow-clear="true" class="form-select form-select-solid">
                                     <option value=""></option>
                                     <option value="draft">Draft</option>
-                                    <option value="signed-hrd">Ready to Send</option>
-                                    <option value="signed">Need GM Approval</option>
+                                    <option value="signed-hrd">Need General Manager Approval</option>
+                                    <option value="signed">Need HRD Head Approval</option>
                                     <option value="sent">Sent</option>
                                     <option value="signed-head">Complete</option>
                                     <option value="stop">Stop</option>
@@ -360,34 +360,42 @@
                                                         $statusMap = [
                                                             'draft' => ['badge-light-secondary', 'Draft and Checking'],
                                                             'sent' => ['badge-light-warning', 'Sent'],
-                                                            'signed-hrd' => ['badge-light-success', 'Complete'], // <-- TAMBAHKAN INI
+                                                            'signed-hrd' => ['badge-light-success', 'Complete'],
                                                         ];
                                                     } else {
-                                                        // Mapping Kontrak (yang sudah kamu buat sebelumnya)
                                                         $statusMap = [
                                                             'draft' => ['badge-light-secondary', 'Draft'],
-                                                            'signed-hrd' => ['badge-light-info', 'Ready to Send'],
+                                                            'signed-hrd' => ['badge-light-info', 'Need General Manager Approval'],
                                                             'sent' => ['badge-light-warning', 'Sent'],
                                                             'viewed' => ['badge-light-info', 'Viewed'],
-                                                            'signed' => ['badge-light-primary', 'Need GM Approval'],
+                                                            'signed' => ['badge-light-primary', 'Need HRD Head Approval'],
                                                             'signed-head' => ['badge-light-success', 'Complete'],
                                                             'stop' => ['badge-light-danger', 'Stop'],
                                                         ];
                                                     }
 
-                                                    // Ambil badge dan label, jika status tidak ditemukan pakai fallback
                                                     [$badgeClass, $badgeLabel] = $statusMap[$item->status] ?? ['badge-light-secondary', ucfirst($item->status)];
+
+                                                    // Expired: end_date sudah lewat dan kontrak sudah selesai (Complete)
+                                                    $isExpired = $item->status === 'signed-head'
+                                                        && $item->end_date
+                                                        && $item->end_date->lt(today());
+
+                                                    if ($isExpired) {
+                                                        $badgeClass = 'badge-light-dark';
+                                                        $badgeLabel = 'Expired';
+                                                    }
                                                 @endphp
                                                 <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                                             </td>
                                             {{-- CATATAN --}}
-<td class="text-center">
-    <button type="button" class="btn btn-sm btn-light-primary btn-note"
-        data-id="{{ $item->id }}" data-title="{{ $item->contract_number }}">
-        <i class="ki-outline ki-notepad fs-5"></i>
-        <span data-count-for="{{ $item->id }}">{{ $item->notes_count ?? 0 }}</span>
-    </button>
-</td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-sm btn-light-primary btn-note"
+                                                    data-id="{{ $item->id }}" data-title="{{ $item->contract_number }}">
+                                                    <i class="ki-outline ki-notepad fs-5"></i>
+                                                    <span data-count-for="{{ $item->id }}">{{ $item->notes_count ?? 0 }}</span>
+                                                </button>
+                                            </td>
 
                                             {{-- AKSI --}}
                                             <td class="text-center">
@@ -425,42 +433,42 @@
                                                     // ==========================================
                                                     // FLOW BIASA (PROJECT / MANAGERIAL / DLL)
                                                     // ==========================================
-                                                   else {
-                                                    // 1. DRAFT -> Kirim ke Karyawan
-                                                    if ($item->status === 'draft' && auth()->user()->can('edit-contracts')) {
-                                                        $statusAction = [
-                                                            'route' => route('contracts.send', $item->id),
-                                                            'formId' => "send-form-{$item->id}",
-                                                            'onclick' => "confirmSend({$item->id})",
-                                                            'icon' => 'ki-user-tick',
-                                                            'label' => 'Send to Employee',
-                                                            'color' => 'text-info',
-                                                        ];
+                                                    else {
+                                                        // 1. DRAFT -> Kirim ke Karyawan
+                                                        if ($item->status === 'draft' && auth()->user()->can('approve-contracts-hrd')) {
+                                                            $statusAction = [
+                                                                'route' => route('contracts.send', $item->id),
+                                                                'formId' => "send-form-{$item->id}",
+                                                                'onclick' => "confirmSend({$item->id})",
+                                                                'icon' => 'ki-user-tick',
+                                                                'label' => 'Send to Employee',
+                                                                'color' => 'text-info',
+                                                            ];
+                                                        }
+                                                        // 2. SIGNED (Karyawan TTD) -> Paraf HRD
+                                                        elseif ($item->status === 'signed' && auth()->user()->can('approve-contracts-head-hrd')) {
+                                                            $statusAction = [
+                                                                'route' => route('contracts.approve.hrd', $item->id),
+                                                                'formId' => "approve-hrd-form-{$item->id}",
+                                                                'onclick' => "confirmApproveHRD({$item->id})",
+                                                                'icon' => 'ki-send',
+                                                                'label' => 'Send to General Manager',
+                                                                'color' => 'text-primary',
+                                                            ];
+                                                        }
+                                                        // 3. SIGNED-HRD -> Approve GM
+                                                        elseif ($item->status === 'signed-hrd' && auth()->user()->can('approve-contracts-head')) {
+                                                            $statusAction = [
+                                                                'route' => route('contracts.approve.head', $item->id),
+                                                                'formId' => "approve-gm-form-{$item->id}",
+                                                                'onclick' => "confirmApproveHead({$item->id})",
+                                                                'icon' => 'ki-check-circle',
+                                                                'label' => 'Approve General Manager',
+                                                                'color' => 'text-success',
+                                                            ];
+                                                        }
                                                     }
-                                                    // 2. SIGNED (Karyawan TTD) -> Paraf HRD
-                                                    elseif ($item->status === 'signed' && auth()->user()->can('edit-contracts')) {
-                                                        $statusAction = [
-                                                            'route' => route('contracts.approve.hrd', $item->id),
-                                                            'formId' => "approve-hrd-form-{$item->id}",
-                                                            'onclick' => "confirmApproveHRD({$item->id})",
-                                                            'icon' => 'ki-send',
-                                                            'label' => 'Send to Head HRD',
-                                                            'color' => 'text-primary',
-                                                        ];
-                                                    }
-                                                    // 3. SIGNED-HRD -> Approve GM
-                                                    elseif ($item->status === 'signed-hrd' && auth()->user()->can('approve-contracts-head')) {
-                                                        $statusAction = [
-                                                            'route' => route('contracts.approve.head', $item->id),
-                                                            'formId' => "approve-gm-form-{$item->id}",
-                                                            'onclick' => "confirmApproveHead({$item->id})",
-                                                            'icon' => 'ki-check-circle',
-                                                            'label' => 'Approve General Manager',
-                                                            'color' => 'text-success',
-                                                        ];
-                                                    }
-                                                }
-                                                                                                @endphp
+                                                @endphp
 
                                                 @if (
                                                         auth()->user()->can('read-contracts') ||
@@ -602,18 +610,18 @@
         // ============================================
         // Index kolom
         // ============================================
-     const COL = {
-    CHECKBOX: 0,
-    NO: 1,
-    CATEGORY: 3,
-    TYPE: 4,
-    PROJECT: 6,
-    START: 9,
-    END: 10,
-    STATUS: 11,
-    NOTES: 12,
-    ACTION: 13,
-};
+        const COL = {
+            CHECKBOX: 0,
+            NO: 1,
+            CATEGORY: 3,
+            TYPE: 4,
+            PROJECT: 6,
+            START: 9,
+            END: 10,
+            STATUS: 11,
+            NOTES: 12,
+            ACTION: 13,
+        };
 
         // ============================================
         // Permission flags dari Blade
@@ -681,9 +689,9 @@
                     regex: false,
                     caseInsensitive: true
                 },
-             columnDefs: [
-    { orderable: false, targets: [COL.CHECKBOX, COL.NO, COL.NOTES, COL.ACTION] }
-]
+                columnDefs: [
+                    { orderable: false, targets: [COL.CHECKBOX, COL.NO, COL.NOTES, COL.ACTION] }
+                ]
             });
 
             // ============================================
@@ -774,8 +782,8 @@
                 var val = this.value;
                 var labelMap = {
                     'draft': 'Draft',
-                    'signed-hrd': 'Ready to Send',
-                    'signed': 'Need GM Approval',
+                    'signed-hrd': 'Need General Manager Approval',
+                    'signed': 'Need HRD Head Approval',
                     'signed-head': 'Complete',
                     'stop': 'Stop',
                     'sent': 'Sent',
@@ -1139,22 +1147,22 @@
             Swal.fire({
                 title: 'Hentikan Kontrak?',
                 html: `
-                <div style="text-align:left; font-size:14px; line-height:1.6;">
-                    <p style="margin-bottom:10px;">Kontrak ini akan dihentikan (Stop) dan tidak bisa dilanjutkan kembali.</p>
+                    <div style="text-align:left; font-size:14px; line-height:1.6;">
+                        <p style="margin-bottom:10px;">Kontrak ini akan dihentikan (Stop) dan tidak bisa dilanjutkan kembali.</p>
 
-                    <label style="font-weight:600; display:block; margin-bottom:4px;">Alasan Penghentian</label>
-                    <select id="swal-stop-reason" class="form-select form-select-sm" style="width:100%; margin-bottom:12px;">
-                        <option value="">-- Pilih Alasan --</option>
-                        <option value="meninggal_dunia">Meninggal Dunia</option>
-                        <option value="resign">Resign</option>
-                        <option value="phk">PHK</option>
-                        <option value="naik_pkwtt">Naik PKWTT</option>
-                    </select>
+                        <label style="font-weight:600; display:block; margin-bottom:4px;">Alasan Penghentian</label>
+                        <select id="swal-stop-reason" class="form-select form-select-sm" style="width:100%; margin-bottom:12px;">
+                            <option value="">-- Pilih Alasan --</option>
+                            <option value="meninggal_dunia">Meninggal Dunia</option>
+                            <option value="resign">Resign</option>
+                            <option value="phk">PHK</option>
+                            <option value="naik_pkwtt">Naik PKWTT</option>
+                        </select>
 
-                    <label style="font-weight:600; display:block; margin-bottom:4px;">Tanggal Penghentian</label>
-                    <input type="date" id="swal-stop-date" class="form-control form-control-sm" style="width:100%;">
-                </div>
-            `,
+                        <label style="font-weight:600; display:block; margin-bottom:4px;">Tanggal Penghentian</label>
+                        <input type="date" id="swal-stop-date" class="form-control form-control-sm" style="width:100%;">
+                    </div>
+                `,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonText: 'Ya, Hentikan',
@@ -1207,118 +1215,118 @@
         });
     </script>
     <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '{{ csrf_token() }}';
-    const urlList    = '{{ route('contracts.notes.index', ':id') }}';
-    const urlStore   = '{{ route('contracts.notes.store', ':id') }}';
-    const urlDestroy = '{{ route('contracts.notes.destroy', ':id') }}';
+        document.addEventListener('DOMContentLoaded', function () {
+            const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '{{ csrf_token() }}';
+            const urlList = '{{ route('contracts.notes.index', ':id') }}';
+            const urlStore = '{{ route('contracts.notes.store', ':id') }}';
+            const urlDestroy = '{{ route('contracts.notes.destroy', ':id') }}';
 
-    const modalEl = document.getElementById('noteModal');
-    const listEl  = document.getElementById('noteList');
-    const input   = document.getElementById('noteInput');
-    let currentId = null;
+            const modalEl = document.getElementById('noteModal');
+            const listEl = document.getElementById('noteList');
+            const input = document.getElementById('noteInput');
+            let currentId = null;
 
-    function showModal() {
-        if (window.bootstrap && bootstrap.Modal) {
-            bootstrap.Modal.getOrCreateInstance(modalEl).show();
-        } else {
-            $(modalEl).modal('show');
-        }
-    }
-
-    function setCount(id, count) {
-        document.querySelectorAll('[data-count-for="' + id + '"]').forEach(el => el.textContent = count);
-    }
-
-    function render(notes) {
-        listEl.innerHTML = '';
-        if (!notes.length) {
-            listEl.innerHTML = '<div class="text-muted">Belum ada catatan.</div>';
-            return;
-        }
-        notes.forEach(n => {
-            const box = document.createElement('div');
-            box.className = 'border rounded p-3 mb-3';
-
-            const head = document.createElement('div');
-            head.className = 'd-flex justify-content-between';
-            const who = document.createElement('strong');
-            who.textContent = n.author;
-            const when = document.createElement('small');
-            when.className = 'text-muted';
-            when.textContent = n.date;
-            head.append(who, when);
-
-            const body = document.createElement('div');
-            body.className = 'mt-2';
-            body.style.whiteSpace = 'pre-wrap';
-            body.textContent = n.note;
-
-            box.append(head, body);
-
-            if (n.mine) {
-                const del = document.createElement('button');
-                del.type = 'button';
-                del.className = 'btn btn-sm btn-light-danger mt-2';
-                del.textContent = 'Hapus';
-                del.onclick = () => removeNote(n.id);
-                box.append(del);
+            function showModal() {
+                if (window.bootstrap && bootstrap.Modal) {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                } else {
+                    $(modalEl).modal('show');
+                }
             }
-            listEl.append(box);
+
+            function setCount(id, count) {
+                document.querySelectorAll('[data-count-for="' + id + '"]').forEach(el => el.textContent = count);
+            }
+
+            function render(notes) {
+                listEl.innerHTML = '';
+                if (!notes.length) {
+                    listEl.innerHTML = '<div class="text-muted">Belum ada catatan.</div>';
+                    return;
+                }
+                notes.forEach(n => {
+                    const box = document.createElement('div');
+                    box.className = 'border rounded p-3 mb-3';
+
+                    const head = document.createElement('div');
+                    head.className = 'd-flex justify-content-between';
+                    const who = document.createElement('strong');
+                    who.textContent = n.author;
+                    const when = document.createElement('small');
+                    when.className = 'text-muted';
+                    when.textContent = n.date;
+                    head.append(who, when);
+
+                    const body = document.createElement('div');
+                    body.className = 'mt-2';
+                    body.style.whiteSpace = 'pre-wrap';
+                    body.textContent = n.note;
+
+                    box.append(head, body);
+
+                    if (n.mine) {
+                        const del = document.createElement('button');
+                        del.type = 'button';
+                        del.className = 'btn btn-sm btn-light-danger mt-2';
+                        del.textContent = 'Hapus';
+                        del.onclick = () => removeNote(n.id);
+                        box.append(del);
+                    }
+                    listEl.append(box);
+                });
+            }
+
+            async function load() {
+                listEl.innerHTML = '<div class="text-muted">Memuat...</div>';
+                const res = await fetch(urlList.replace(':id', currentId), {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!res.ok) { listEl.textContent = 'Gagal memuat catatan.'; return; }
+                render(await res.json());
+            }
+
+            async function removeNote(noteId) {
+                const res = await fetch(urlDestroy.replace(':id', noteId), {
+                    method: 'DELETE',
+                    headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    setCount(currentId, (await res.json()).count);
+                    load();
+                }
+            }
+
+            // delegasi event: tetap jalan setelah DataTables redraw / pindah halaman
+            document.addEventListener('click', function (e) {
+                const btn = e.target.closest('.btn-note');
+                if (!btn) return;
+                currentId = btn.dataset.id;
+                document.getElementById('noteContractTitle').textContent = '— ' + (btn.dataset.title || '');
+                if (input) input.value = '';
+                showModal();
+                load();
+            });
+
+            document.getElementById('noteSave')?.addEventListener('click', async function () {
+                const text = input.value.trim();
+                if (!text) return;
+                this.disabled = true;
+                const res = await fetch(urlStore.replace(':id', currentId), {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrf,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ note: text })
+                });
+                this.disabled = false;
+                if (res.ok) {
+                    input.value = '';
+                    setCount(currentId, (await res.json()).count);
+                    load();
+                }
+            });
         });
-    }
-
-    async function load() {
-        listEl.innerHTML = '<div class="text-muted">Memuat...</div>';
-        const res = await fetch(urlList.replace(':id', currentId), {
-            headers: { 'Accept': 'application/json' }
-        });
-        if (!res.ok) { listEl.textContent = 'Gagal memuat catatan.'; return; }
-        render(await res.json());
-    }
-
-   async function removeNote(noteId) {
-    const res = await fetch(urlDestroy.replace(':id', noteId), {
-        method: 'DELETE',
-        headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json' }
-    });
-    if (res.ok) {
-        setCount(currentId, (await res.json()).count);
-        load();
-    }
-}
-
-    // delegasi event: tetap jalan setelah DataTables redraw / pindah halaman
-    document.addEventListener('click', function (e) {
-        const btn = e.target.closest('.btn-note');
-        if (!btn) return;
-        currentId = btn.dataset.id;
-        document.getElementById('noteContractTitle').textContent = '— ' + (btn.dataset.title || '');
-        if (input) input.value = '';
-        showModal();
-        load();
-    });
-
-    document.getElementById('noteSave')?.addEventListener('click', async function () {
-        const text = input.value.trim();
-        if (!text) return;
-        this.disabled = true;
-        const res = await fetch(urlStore.replace(':id', currentId), {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': csrf,
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ note: text })
-        });
-        this.disabled = false;
-        if (res.ok) {
-            input.value = '';
-            setCount(currentId, (await res.json()).count);
-            load();
-        }
-    });
-});
-</script>
+    </script>
 @endsection

@@ -129,9 +129,9 @@ class UserController extends Controller
      */
    public function show(User $user)
 {
-    $contracts = Contract::where('user_id', $user->id)
-        ->orderByDesc('start_date')
-        ->get(['id', 'contract_number', 'start_date', 'end_date']);
+  $contracts = Contract::where('user_id', $user->id)
+    ->orderByDesc('start_date')
+    ->get(['id', 'contract_number', 'type', 'status', 'start_date', 'end_date']);
 
     return view('admin.users.detail', compact('user', 'contracts'));
 }

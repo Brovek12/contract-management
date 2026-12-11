@@ -220,37 +220,107 @@
                             <!--begin::Body-->
                            <div class="pt-5 card-body">
     <!--begin::Timeline-->
-    <div class="timeline-label mh-400px scroll-y">
-        @forelse ($contracts as $c)
-            @php $isActive = $c->end_date && $c->end_date->gte(today()); @endphp
-            <!--begin::Item-->
-            <div class="timeline-item">
-                <!--begin::Label-->
-                <div class="text-gray-800 timeline-label fw-bold fs-6">
-                    {{ $c->start_date?->format('Y') }}
-                </div>
-                <!--end::Label-->
-                <!--begin::Badge-->
-                <div class="timeline-badge">
-                    <i class="fa fa-genderless {{ $isActive ? 'text-success' : 'text-primary' }} fs-1"></i>
-                </div>
-                <!--end::Badge-->
-                <!--begin::Content-->
-                <div class="timeline-content ps-3">
-                    <div class="text-gray-800 fw-bold">{{ $c->contract_number }}</div>
-                    <div class="text-muted fw-semibold fs-7">
-                        {{ $c->start_date?->translatedFormat('d M Y') ?? '-' }}
-                        s/d
-                        {{ $c->end_date?->translatedFormat('d M Y') ?? '-' }}
-                    </div>
-                </div>
-                <!--end::Content-->
+    @php
+    $statusMap = [
+        'draft'       => ['secondary', 'Draft'],
+        'sent'        => ['warning',   'Sent'],
+        'viewed'      => ['info',      'Viewed'],
+        'signed'      => ['primary',   'Need HRD Head Approval'],
+        'signed-hrd'  => ['info',      'Need GM Approval'],
+        'stop'        => ['danger',    'Stopped'],
+        'expired'     => ['dark',      'Expired'],
+    ];
+@endphp
+
+<div class="timeline-label mh-400px scroll-y">
+    @forelse ($contracts as $c)
+        @php
+            $isFinished = in_array($c->status, ['signed-head', 'complete']);
+            $isExpired  = $c->status === 'expired'
+                || ($isFinished && $c->end_date && $c->end_date->lt(today()));
+
+            if ($isExpired) {
+                [$color, $label] = ['dark', 'Expired'];
+            } elseif ($isFinished) {
+                [$color, $label] = ['success', 'Active'];
+            } else {
+                [$color, $label] = $statusMap[$c->status] ?? ['secondary', ucfirst($c->status)];
+            }
+
+            // sisa hari untuk kontrak aktif
+            $daysLeft = ($label === 'Active' && $c->end_date)
+                ? today()->diffInDays($c->end_date, false)
+                : null;
+
+            // durasi kontrak
+          $duration = null;
+if ($c->start_date && $c->end_date) {
+    $d = $c->start_date->copy()->startOfDay()
+        ->diff($c->end_date->copy()->startOfDay()->addDay());
+
+    $parts = [];
+    if ($d->y > 0) $parts[] = $d->y . ' tahun';
+    if ($d->m > 0) $parts[] = $d->m . ' bulan';
+    if ($d->d > 0) $parts[] = $d->d . ' hari';
+
+    $duration = $parts ? implode(' ', $parts) : '1 hari';
+}
+        @endphp
+
+        <!--begin::Item-->
+        <div class="timeline-item">
+            <!--begin::Label-->
+            <div class="text-gray-800 timeline-label fw-bold fs-6">
+                {{ $c->start_date?->format('M Y') }}
             </div>
-            <!--end::Item-->
-        @empty
-            <div class="text-muted fw-semibold">Belum ada riwayat kontrak.</div>
-        @endforelse
-    </div>
+            <!--end::Label-->
+
+            <!--begin::Badge-->
+            <div class="timeline-badge">
+                <i class="fa fa-genderless text-{{ $color }} fs-1"></i>
+            </div>
+            <!--end::Badge-->
+
+            <!--begin::Content-->
+            <div class="timeline-content ps-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <span class="text-gray-900 fw-bold fs-6">{{ $c->contract_number }}</span>
+                    <span class="badge badge-light-{{ $color }}">{{ $label }}</span>
+                </div>
+
+                <div class="text-muted fw-semibold fs-7">
+                    <i class="ki-outline ki-calendar fs-6 me-1"></i>
+                    {{ $c->start_date?->format('d M Y') ?? '-' }}
+                    <span class="mx-1">s/d</span>
+                    {{ $c->end_date?->format('d M Y') ?? '-' }}
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mt-1 fs-8 text-gray-500 fw-semibold">
+                    @if ($c->type)
+                        <span><i class="ki-outline ki-tag fs-7 me-1"></i>{{ $c->type }}</span>
+                    @endif
+                    @if ($duration)
+                      <span><i class="ki-outline ki-time fs-7 me-1"></i>{{ $duration }}</span>
+                    @endif
+                    @if ($daysLeft !== null)
+                        <span class="{{ $daysLeft <= 30 ? 'text-warning' : '' }}">
+                            <i class="ki-outline ki-timer fs-7 me-1"></i>
+                            @if ($daysLeft === 0)
+                                Berakhir hari ini
+                            @else
+                                Sisa {{ $daysLeft }} hari
+                            @endif
+                        </span>
+                    @endif
+                </div>
+            </div>
+            <!--end::Content-->
+        </div>
+        <!--end::Item-->
+    @empty
+        <div class="text-muted fw-semibold">Belum ada riwayat kontrak.</div>
+    @endforelse
+</div>
     <!--end::Timeline-->
 </div>
                             <!--end: Card Body-->

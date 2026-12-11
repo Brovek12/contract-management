@@ -174,6 +174,12 @@ class PermissionSeeder extends Seeder
                 'group' => 'Manajemen Contract',
                 'display_name' => 'Setujui Contract Head',
             ],
+               [
+                'name' => 'approve-contracts-head-hrd',
+                'guard_name' => 'web',
+                'group' => 'Manajemen Contract',
+                'display_name' => 'Setujui Contract Head HRD',
+            ],
 
 
             /*
