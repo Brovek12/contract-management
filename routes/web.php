@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SopController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PasswordController;
 
 use App\Http\Controllers\Project\ProjectController;
 use App\Http\Controllers\HRD\EmployeeController;
@@ -43,6 +44,9 @@ Route::middleware('auth')->group(function () {
     // ---- Dashboard ----
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+      Route::get('/profile/password', [PasswordController::class, 'edit'])->name('password.own.edit');
+    Route::put('/profile/password', [PasswordController::class, 'update'])->name('password.own.update');
+
 
     /*
     |----------------------------------------------------------------------
@@ -74,6 +78,7 @@ Route::middleware('auth')->group(function () {
     */
     Route::prefix('contracts')->name('contracts.')->group(function () {
             Route::get('export', [ContractController::class, 'export'])->name('export');
+            
 
         // -- Custom actions --
         Route::post('{contract}/send',         [ContractController::class, 'send'])->name('send');

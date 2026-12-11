@@ -232,6 +232,16 @@
                         </a>
                     </div>
                 @endcan
+                <div class="menu-item">
+    <a class="menu-link text-hover-primary" href="{{ route('password.own.edit') }}">
+        <span class="menu-icon">
+            <i class="{{ Route::is('password.own*') ? 'text-primary' : 'text-gray-700' }} fa fa-key fs-2"></i>
+        </span>
+        <span class="{{ Route::is('password.own*') ? 'text-primary' : 'text-gray-700' }} text-hover-primary menu-title">
+            Ubah Password
+        </span>
+    </a>
+</div>
 
                 {{-- JABATAN & HAK AKSES --}}
                 @can('read-roles')
