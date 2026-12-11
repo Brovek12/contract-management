@@ -101,12 +101,16 @@
                                 <select name="user_id" id="employee-select" class="form-select" data-control="select2"
                                     data-placeholder="Pilih Employee" required>
                                     <option value=""></option>
-                                    @foreach ($employees as $employee)
-                                        <option value="{{ $employee->id }}" data-name="{{ $employee->name }}" {{ old('user_id') == $employee->id ? 'selected' : '' }}>
-                                            {{ $employee->name }} @if ($employee->employee_number) -
-                                            {{ $employee->employee_number }} @endif
-                                        </option>
-                                    @endforeach
+                                  @foreach ($employees as $employee)
+    <option value="{{ $employee->id }}"
+        data-name="{{ $employee->name }}"
+        data-nik="{{ $employee->employee_number }}"
+        data-ktp="{{ $employee->no_ktp }}"
+        data-birth="{{ $employee->tanggal_lahir ? \Carbon\Carbon::parse($employee->tanggal_lahir)->format('Y-m-d') : '' }}"
+        {{ old('user_id') == $employee->id ? 'selected' : '' }}>
+        {{ $employee->name }} @if ($employee->employee_number) - {{ $employee->employee_number }} @endif
+    </option>
+@endforeach
                                 </select>
                             </div>
                             <div class="col-md-6">
@@ -362,15 +366,30 @@
                 if (!checkDuration(false)) ev.preventDefault();
             });
             // 1. Auto Fill Employee Name
-            function fillEmployeeData() {
-                let employeeId = $('#employee-select').val();
-                if (!employeeId) {
-                    $('#employee-name').val('');
-                    return;
-                }
-                let selectedOption = $('#employee-select').find('option:selected');
-                $('#employee-name').val(selectedOption.attr('data-name') || '');
-            }
+          function fillEmployeeData(overwrite = true) {
+    const $opt = $('#employee-select').find('option:selected');
+
+    if (!$('#employee-select').val()) {
+        if (overwrite) {
+            $('#employee-name, input[name="nik"], input[name="ktp_number"], #birth-date').val('');
+            calculateAge();
+        }
+        return;
+    }
+
+    // nama selalu ikut employee
+    $('#employee-name').val($opt.attr('data-name') || '');
+
+    // field lain: hanya isi saat employee dipilih (bukan saat halaman dimuat ulang dengan old input)
+    if (overwrite) {
+        $('input[name="nik"]').val($opt.attr('data-nik') || '');
+        $('input[name="ktp_number"]').val($opt.attr('data-ktp') || '');
+        $('#birth-date').val($opt.attr('data-birth') || '');
+        calculateAge();
+    }
+}
+
+$('#employee-select').on('change', function () { fillEmployeeData(true); });
 
             // PERBAIKAN: Pisahkan event-nya
             $('#employee-select').on('select2:select', function () {
