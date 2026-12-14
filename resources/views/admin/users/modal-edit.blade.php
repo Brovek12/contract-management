@@ -116,23 +116,30 @@
                     </div>
 
                     <!-- Role -->
-                    <div class="mb-3">
-                        <label for="edit_role_{{ $item->id }}" class="form-label">
-                            Role <span class="text-danger">*</span>
-                        </label>
-                        <select class="form-control" data-control="select2" id="edit_role_{{ $item->id }}"
-                            name="role" required>
-                            <option disabled value="">Pilih Role</option>
-                            @foreach ($role as $userRole)
-                                @if (auth()->user()->hasRole('Admin') || $userRole->name === 'Employee')
-                                    <option value="{{ $userRole->name }}"
-                                        {{ $item->hasRole($userRole->name) ? 'selected' : '' }}>
-                                        {{ ucfirst($userRole->name) }}
-                                    </option>
-                                @endif
-                            @endforeach
-                        </select>
-                    </div>
+                   @php
+    $canEditRole = auth()->user()->hasRole('Admin'); // ganti ke 'Super Admin' kalau nama rolenya itu
+@endphp
+
+<div class="mb-3">
+    <label for="edit_role_{{ $item->id }}" class="form-label">
+        Role <span class="text-danger">*</span>
+    </label>
+    <select class="form-control" data-control="select2" id="edit_role_{{ $item->id }}"
+        name="{{ $canEditRole ? 'role' : '' }}" {{ $canEditRole ? 'required' : 'disabled' }}>
+        <option disabled value="">Pilih Role</option>
+        @foreach ($role as $userRole)
+            <option value="{{ $userRole->name }}"
+                {{ $item->hasRole($userRole->name) ? 'selected' : '' }}>
+                {{ ucfirst($userRole->name) }}
+            </option>
+        @endforeach
+    </select>
+
+    @unless ($canEditRole)
+        {{-- select yang disabled tidak ikut terkirim, jadi kirim role lama lewat hidden input --}}
+        <input type="hidden" name="role" value="{{ $item->roles->first()?->name }}">
+    @endunless
+</div>
 
                     <div class="px-0 modal-footer">
                         <button type="button" class="btn btn-light-danger" data-bs-dismiss="modal">Close</button>
