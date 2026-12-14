@@ -906,10 +906,10 @@ public function stop(Request $request, Contract $contract)
         try {
             $contracts = Contract::whereIn('id', $ids)->get();
 
-            $invalid = $contracts->where('status', '!=', 'signed-hrd')->where('status', '!=', 'draft');
-            if ($invalid->isNotEmpty()) {
-                return back()->with('ERR', 'Beberapa contract tidak berstatus Draft atau Signed-HRD. Bulk approve HRD dibatalkan.');
-            }
+            // $invalid = $contracts->where('status', '!=', 'signed-hrd')->where('status', '!=', 'draft');
+            // if ($invalid->isNotEmpty()) {
+            //     return back()->with('ERR', 'Beberapa contract tidak berstatus Draft atau Signed-HRD. Bulk approve HRD dibatalkan.');
+            // }
 
             foreach ($contracts as $contract) {
                 $qrPath = $this->generateQrForContract($contract, 'hrd');

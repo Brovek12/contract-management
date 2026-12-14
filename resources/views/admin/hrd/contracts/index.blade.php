@@ -463,7 +463,7 @@
                                                                 'formId' => "approve-hrd-form-{$item->id}",
                                                                 'onclick' => "confirmApproveHRD({$item->id})",
                                                                 'icon' => 'ki-send',
-                                                                'label' => 'Send to General Manager',
+                                                                'label' => 'Approve Head HRD',
                                                                 'color' => 'text-primary',
                                                             ];
                                                         }
@@ -634,47 +634,54 @@
             ACTION: 13,
         };
 
-        // ============================================
-        // Permission flags dari Blade
-        // ============================================
-        const PERMISSIONS = {
-            canEdit: @json(auth()->user()->can('edit-contracts')),
-            canDelete: @json(auth()->user()->can('delete-contracts')),
-        };
+      const USER_ROLES = @json(auth()->user()->getRoleNames());
 
-        // ============================================
-        // Mapping status → definisi bulk action
-        // ============================================
-        const BULK_ACTIONS = {
-            'draft': {
-                label: 'Send Semua ke Head HRD',
-                icon: 'ki-send',
-                btnClass: 'btn-primary',
-                route: '{{ route("contracts.bulk-approve-hrd") }}', // Ganti sesuai route bulk Anda
-                confirmTitle: 'Kirim Semua ke Head HRD?',
-                confirmText: 'Semua contract draft yang dipilih akan dikirim ke Head HRD.',
-                confirmBtn: 'Ya, kirim!',
-            },
-            'signed-hrd': {
-                label: 'Send Semua ke Employee',
-                icon: 'ki-user-tick',
-                btnClass: 'btn-info',
-                route: '{{ route("contracts.bulk-send") }}',
-                confirmTitle: 'Kirim Semua ke Employee?',
-                confirmText: 'Semua contract yang dipilih akan dikirim ke Employee.',
-                confirmBtn: 'Ya, kirim!',
-            },
-            'signed': {
-                label: 'Approve GM Semua',
-                icon: 'ki-check-circle',
-                btnClass: 'btn-success',
-                route: '{{ route("contracts.bulk-stop") }}', // Sesuaikan dengan route bulk stop
-                confirmTitle: 'Approve GM Semua?',
-                confirmText: 'Semua contract yang dipilih akan disetujui oleh General Manager.',
-                confirmBtn: 'Ya, approve!',
-            },
-        };
+const PERMISSIONS = {
+    canEdit: @json(auth()->user()->can('edit-contracts')),
+    canDelete: @json(auth()->user()->can('delete-contracts')),
+};
 
+const BULK_ACTIONS = {
+    'signed': {
+        label: 'Approve Head HRD',
+        icon: 'ki-check-circle',
+        btnClass: 'btn-success',
+        roles: ['HRD_Head'],
+        route: '{{ route("contracts.bulk-approve-hrd") }}',
+        confirmTitle: 'Kirim Semua ke Head HRD?',
+        confirmText: 'Semua contract yang dipilih akan dikirim ke Head HRD.',
+        confirmBtn: 'Ya, kirim!',
+    },
+    'draft': {
+        label: 'Send Semua ke Employee',
+        icon: 'ki-user-tick',
+        btnClass: 'btn-info',
+        roles: ['HRD_Head', 'HRD'],
+        route: '{{ route("contracts.bulk-send") }}',
+        confirmTitle: 'Kirim Semua ke Employee?',
+        confirmText: 'Semua contract yang dipilih akan dikirim ke Employee.',
+        confirmBtn: 'Ya, kirim!',
+    },
+    'signed-hrd': {
+        label: 'Approve GM Semua',
+        icon: 'ki-check-circle',
+        btnClass: 'btn-success',
+        roles: ['General_Manager'],
+        route: '{{ route("contracts.bulk-approve-head") }}',
+        confirmTitle: 'Approve GM Semua?',
+        confirmText: 'Semua contract yang dipilih akan disetujui oleh General Manager.',
+        confirmBtn: 'Ya, approve!',
+    },
+};
+
+// Helper: boleh tidak user ini memakai bulk action untuk status tertentu
+function canUseBulkAction(status) {
+    const action = BULK_ACTIONS[status];
+    if (!action) return false;
+    if (USER_ROLES.includes('Admin')) return true; // Admin boleh semua
+    return action.roles.some(r => USER_ROLES.includes(r));
+}
+       
         $(document).ready(function () {
 
             // ============================================
@@ -889,51 +896,51 @@
             }
 
             function updateBulkActionBar() {
-                var selected = getSelected();
-                var count = selected.ids.length;
+    var selected = getSelected();
+    var count = selected.ids.length;
 
-                $('#selectedCount').text(count);
+    $('#selectedCount').text(count);
 
-                if (count === 0) {
-                    $('#bulkActionBar').addClass('d-none');
-                    return;
-                }
+    if (count === 0) {
+        $('#bulkActionBar').addClass('d-none');
+        return;
+    }
 
-                $('#bulkActionBar').removeClass('d-none');
+    $('#bulkActionBar').removeClass('d-none');
 
-                var $container = $('#bulkActionButtons');
-                var $info = $('#bulkActionInfo');
+    var $container = $('#bulkActionButtons');
+    var $info = $('#bulkActionInfo');
 
-                $container.empty();
+    $container.empty();
 
-                if (!selected.isUniform) {
-                    $info.html('<span class="text-danger fw-semibold">Status contract tidak seragam.</span> Bulk action hanya bisa dilakukan jika semua contract yang dipilih memiliki status yang sama.');
-                    if (PERMISSIONS.canDelete) {
-                        $container.append(buildDeleteButton());
-                    }
-                    $container.append(buildCancelButton());
-                    return;
-                }
+    if (!selected.isUniform) {
+        $info.html('<span class="text-danger fw-semibold">Status contract tidak seragam.</span> Bulk action hanya bisa dilakukan jika semua contract yang dipilih memiliki status yang sama.');
+        if (PERMISSIONS.canDelete) {
+            $container.append(buildDeleteButton());
+        }
+        $container.append(buildCancelButton());
+        return;
+    }
 
-                var status = selected.singleStatus;
-                var action = BULK_ACTIONS[status];
+    var status = selected.singleStatus;
+    var action = BULK_ACTIONS[status];
 
-                if (action && PERMISSIONS.canEdit) {
-                    $info.text('Status terdeteksi: ' + status + '. Aksi yang tersedia di bawah ini.');
-                    $container.append(buildActionButton(action));
-                } else if (action && !PERMISSIONS.canEdit) {
-                    $info.html('<span class="text-muted">Anda tidak memiliki izin untuk melakukan aksi bulk pada status ini.</span>');
-                } else {
-                    $info.html('<span class="text-muted">Tidak ada bulk action yang tersedia untuk status <b>' + status + '</b>.</span>');
-                }
+    if (action && PERMISSIONS.canEdit && canUseBulkAction(status)) {
+        $info.text('Status terdeteksi: ' + status + '. Aksi yang tersedia di bawah ini.');
+        $container.append(buildActionButton(action));
+    } else if (action) {
+        // aksi ada untuk status ini, tapi user tidak punya izin / role-nya tidak sesuai
+        $info.html('<span class="text-muted">Anda tidak memiliki izin untuk melakukan aksi bulk pada status ini.</span>');
+    } else {
+        $info.html('<span class="text-muted">Tidak ada bulk action yang tersedia untuk status <b>' + status + '</b>.</span>');
+    }
 
-                if (PERMISSIONS.canDelete) {
-                    $container.append(buildDeleteButton());
-                }
+    if (PERMISSIONS.canDelete) {
+        $container.append(buildDeleteButton());
+    }
 
-                $container.append(buildCancelButton());
-            }
-
+    $container.append(buildCancelButton());
+}
             function buildActionButton(action) {
                 return $('<button>', {
                     type: 'button',
