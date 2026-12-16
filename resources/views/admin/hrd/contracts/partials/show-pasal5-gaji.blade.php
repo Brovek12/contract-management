@@ -198,12 +198,6 @@
             <td><strong>Rp {{ $rp($contract->transport_allowance ?? 0) }}</strong></td>
             <td style="padding-left: 20px;">Perhari Masuk Kerja</td>
         </tr>
-        <tr>
-            <td>Tunj. Fungsional</td>
-            <td>:</td>
-            <td><strong>Rp {{ $rp($contract->functional_allowance ?? 0) }}</strong></td>
-            <td style="padding-left: 20px;">Perhari Masuk Kerja</td>
-        </tr>
     </table>
 
 @elseif ($type === 'security')

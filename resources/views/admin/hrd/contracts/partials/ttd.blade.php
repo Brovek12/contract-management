@@ -56,6 +56,6 @@
                     @endif
                 </div>
                 <div class="signature-name">Muslimin</div>
-                <div class="signature-title">General Manager of Balikpapan Branch</div>
+                <div class="signature-title">General Manager</div>
             </div>
         </div>

@@ -77,7 +77,7 @@
                                 <optgroup label="Managerial" data-category="managerial">
                                     <option value="all-in"                {{ $type === 'all-in' ? 'selected' : '' }}>All In</option>
                                     <option value="gp-mahal-um-ut-fungsi" {{ $type === 'gp-mahal-um-ut-fungsi' ? 'selected' : '' }}>GP + Kemahalan + UM + UT + Fungsional</option>
-                                    <option value="gp-um-ut-fungsi"       {{ $type === 'gp-um-ut-fungsi' ? 'selected' : '' }}>GP + UM + UT + Fungsional</option>
+                                    <option value="gp-mahal-um-ut"       {{ $type === 'gp-mahal-um-ut' ? 'selected' : '' }}>GP + Kemahalan + UM + UT</option>
                                 </optgroup>
 
                                 <optgroup label="Non-Managerial" data-category="non-managerial">

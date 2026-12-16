@@ -343,19 +343,8 @@
             value="{{ old('transport_allowance', $c->transport_allowance ?? 0) }}">
     </div>
 
-    {{-- Tunj. Fungsional --}}
-    <div class="col-md-6">
-        <label class="form-label fw-semibold">Tunj. Fungsional</label>
-        <div class="input-group">
-            <span class="input-group-text">Rp</span>
-            <input type="text" class="form-control currency-input" data-target="functional_allowance" placeholder="0"
-                value="{{ old('functional_allowance', $c->functional_allowance ?? null) ? number_format((float) old('functional_allowance', $c->functional_allowance ?? null), 0, ',', '.') : '' }}"
-                inputmode="numeric" autocomplete="off">
-            <span class="input-group-text">/ Hari Masuk Kerja</span>
-        </div>
-        <input type="hidden" name="functional_allowance" id="functional_allowance"
-            value="{{ old('functional_allowance', $c->functional_allowance ?? 0) }}">
-    </div>
+
+ 
 
 @elseif ($type === 'security')
 

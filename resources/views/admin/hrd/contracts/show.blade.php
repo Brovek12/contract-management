@@ -211,7 +211,6 @@
             </tr>
         </table>
 
-        <p style="text-align: center;"><strong>Balikpapan -- Kalimantan Timur</strong></p>
 
         <p>
             Dalam perjanjian kerja ini bertindak untuk dan atas nama Perusahaan PT. Bukaka Teknik Utama Tbk
@@ -249,7 +248,7 @@
                 </td>
             </tr>
             <tr>
-                <td class="data-label">Umur</td>
+                <td class="data-label">Usia</td>
                 <td class="data-sep">:</td>
                 <td class="data-value">{{ $contract->age_at_contract ?? '................' }}</td>
             </tr>
@@ -271,7 +270,7 @@
         </p>
 
         <p>
-            Kedua belah pihak telah sepakat untuk mengadakan suatu perjanjian kerja yang mengatur dan memuat
+            Kedua belah pihak sepakat untuk mengadakan suatu perjanjian kerja yang mengatur dan memuat
             syarat -- syarat kerja sebagai berikut:
         </p>
 
@@ -301,7 +300,7 @@
         <div class="pasal-subtitle">DOMISILI</div>
 
         <p>
-            Pekerja diwajibkan berdomisili atau bertempat tinggal di kota daerah
+            Pekerja diwajibkan berdomisili atau bertempat tinggal di daerah
             <strong>{{ $contract->domicile ?? '................' }}</strong> dan sekitarnya atas tanggungan
             sendiri dan tidak menuntut biaya transportasi tambahan.
         </p>
@@ -319,7 +318,7 @@
             sebanyak 12 (dua belas) hari kerja. Hak cuti tahunan pekerja berlaku setelah masa satu tahun masa
             kerja terhitung dari waktu pekerja mulai masuk kerja. Cuti tahunan diatur sebagai berikut :
         </p>
-        <p class="indent">a. Sebanyak-banyaknya 6 (enam) hari kerja atau sesusi ketentuan PT. Bukaka Teknik Utama Tbk.
+        <p class="indent">a. Sebanyak-banyaknya 6 (enam) hari kerja atau sesuai ketentuan PT. Bukaka Teknik Utama Tbk.
             cabang Balikpapan ditetapkan sebagai cuti bersama (cuti masal) pada setiap Idul Fitri.</p>
     </div>
     {{-- PAGE 2 END --}}
@@ -466,7 +465,7 @@
             pemanggilan secara patut dan tertulis <strong>sebanyak 2 (dua) kali</strong> kepada Pekerja
             (pemanggilan pertama minimal hari ke-3; pemanggilan kedua minimal hari ke-4), maka Perusahaan
             dapat melakukan Pemutusan Hubungan Kerja (PHK) dengan alasan mangkir (pelanggaran disiplin oleh
-            Pekerja) sesuai ketentuan Pasal 51 Peraturan Pemerintah Nomor 35 Tahun 2021.
+            Pekerja).
         </p>
 
 
@@ -505,12 +504,10 @@
             <p class="indent-2">ii. Surat Peringatan I (SP-1)</p>
             <p class="indent-2">iii. Surat Peringatan II (SP-2)</p>
             <p class="indent-2">iv. Surat Peringatan III (SP-3)</p>
-            <p class="indent">c. Setiap bentuk pelanggaran kedisiplinan akan dikenakan sanksi administratif
-                berupa pemotongan upah sebagai berikut:</p>
+              <p class="indent">c. Berdasarkan acuan dari PKB yaitu pasal 14 ayat 1 (b), setiap bentuk pelanggaran kedisiplinan akan dikenakan sanksi administratif berupa pemotongan upah sebagai berikut:</p>
             <p class="indent"><strong>Keterlambatan</strong></p>
             <p class="indent-2">- 30 - 60 menit perhari dikenakan denda sebesar 3 jam upah</p>
-            <p class="indent-2">- Lebih dari 1 jam perhari dikenakan denda sebesar 1 hari upah</p>
-            <p class="indent-2">Perhitungan Upah/jam = (Gaji Pokok / 173) × 50%</p>
+            <p class="indent-2">- Lebih dari 1 jam perhari dikenakan denda sebesar 1 hari ( 1 jam upah = 1/173 x upah) x 50 %</p>
             <p>3. <strong>Keselamatan, Kesehatan Kerja (K3), dan Fasilitas</strong></p>
         @endif
 
@@ -599,18 +596,7 @@
                 (PHK)</strong>, berdasarkan regulasi ketenagakerjaan yang berlaku serta kebijakan internal
             Perusahaan.
         </p>
-        <p>
-            3. Khusus untuk jenis pelanggaran yang diklasifikasikan sebagai <strong>Pelanggaran
-                Mendesak</strong>, Perusahaan berhak menjatuhkan sanksi <strong>Pemutusan Hubungan Kerja
-                (PHK)</strong> secara langsung tanpa melalui tahapan pemberian Surat Peringatan secara
-            berturut-turut, sebagaimana diatur dalam <strong>Pasal 52 ayat (2) Peraturan Pemerintah No. 35
-                Tahun 2021</strong>.
-        </p>
-        <p>
-            4. Khusus sanksi PHK atas pelanggaran berulang dan atau pelanggaran berat-mendesak, maka
-            Perusahaan <strong>tidak berkewajiban membayarkan ganti rugi sisa masa kontrak</strong>
-            sebagaimana dimaksud dalam Pasal 62 Undang-Undang Nomor 13 Tahun 2003.
-        </p>
+       
 
         <p><strong>A. Ketertiban dan Kepatuhan Kerja</strong></p>
 
@@ -645,7 +631,8 @@
         @endif
 
         <p class="indent-2">Pelanggaran ke-2: SP II</p>
-        <p class="indent-2">Pelanggaran ke-3: SP III atau Skorsing</p>
+       <p class="indent-2">Pelanggaran ke-3: SP III atau Skorsing</p>
+
         <p>
             3. <strong>Insubordinasi:</strong> Pekerja dilarang menolak atau mengabaikan perintah atasan
             yang sah dan berkaitan langsung dengan pelaksanaan tugas pekerjaan.
@@ -662,24 +649,31 @@
         </p>
         <p class="indent">Kategori Pelanggaran: Sedang - Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
-
+       <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>
             5. <strong>Keterangan Tidak Benar:</strong> Pekerja dilarang memberikan laporan, data, atau
             informasi yang tidak benar terkait aset, pekerjaan, atau kegiatan operasional Perusahaan.
         </p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+      <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>
             6. <strong>Kerahasiaan Perusahaan:</strong> Pekerja terbukti membocorkan informasi atau rahasia
             internal Perusahaan tanpa izin yang sah.
         </p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi:</p>
+        <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>
             7. <strong>Kerusakan Materiil:</strong> Pekerja melakukan tindakan yang mengakibatkan kerusakan
@@ -700,10 +694,10 @@
         @if ($contract->category === 'non-managerial' || $contract->category === 'managerial')
             <p class="indent">Kategori Pelanggaran: <strong>Ringan / Berat / Mendesak</strong></p>
             <p class="indent">Sanksi:</p>
-            <p class="indent-2">a. Apabila berdampak ringan dan tidak menimbulkan kerugian material yang signifikan: Surat
-                Peringatan Pertama dan Terakhir</p>
-            <p class="indent-2">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi
-                fatalitas, kebakaran, ledakan, atau pelanggaran K3 berat: Pemutusan Hubungan Kerja (PHK)</p>
+          <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
             <p>
                 8. <strong>Senjata dan Minuman Keras:</strong> Pekerja dilarang membawa, menyimpan, menggunakan,
                 atau mengancam dengan senjata tajam, senjata api, maupun minuman keras di lingkungan kerja.
@@ -712,37 +706,42 @@
 
         <p class="indent">Kategori Pelanggaran: Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Apabila hanya membawa: Skorsing</p>
-        <p class="indent-2">b. Apabila menimbulkan kerugian material besar, kecelakaan serius, gangguan operasional, potensi
-            fatalitas, kebakaran, ledakan, atau pelanggaran K3 berat: Pemutusan Hubungan Kerja (PHK)</p>
-
+       <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>
             9. <strong>Narkotika:</strong> Pekerja dilarang membawa, menyimpan, menjual, membeli, atau
             mengonsumsi narkotika dan zat adiktif terlarang di dalam maupun di luar lingkungan kerja.
         </p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi:</p>
+        <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p><strong>B. LARANGAN MEROKOK (K3 &amp; ZERO ACCIDENT)</strong></p>
 
         <p>10. Merokok pada waktu jam kerja di area yang dilarang merokok/ area terbatas di Office &amp; Workshop.</p>
         <p class="indent">Kategori Pelanggaran: Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+       <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>11. Merokok pada waktu jam istirahat di area yang dilarang merokok/ area terbatas di Office &amp; Workshop</p>
         <p class="indent">Kategori Pelanggaran: Berat / Mendesak</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+            <p class="indent-2">Pelanggaran ke-1: SP I</p>
+<p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>12. Merokok pada waktu jam kerja di area yang dilarang merokok/area terbatas di wilayah User.</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
+          <p class="indent-2">Pelanggaran ke-1: SP I</p>
+
 
 
          @include('admin.hrd.contracts.partials.paraf-signature', ['contract' => $contract])
@@ -754,17 +753,16 @@
     ========================================================== --}}
     <div class="document-page">
         @include('partials.document-header')
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+       <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>13. Merokok pada waktu jam istirahat di area yang dilarang merokok/area terbatas di wilayah User.</p>
         <p class="indent">Sanksi:</p>
-
-        <p class="indent-2">a. Tidak menyebabkan Kebakaran atau kerugian materil</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2" style="margin-left:20mm !important;">Pelanggaran ke-2: PHK</p>
-        <p class="indent-2">b. Menyebabkan Kebakaran atau kerugian materil besar : PHK</p>
+     <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p><strong>C. PERILAKU, ETIKA &amp; INFORMASI ELEKTRONIK</strong></p>
 
@@ -772,10 +770,10 @@
             14. <strong>Penggunaan Perangkat Elektronik Terlarang:</strong> Pekerja membawa, menggunakan HP
             atau perangkat elektronik sejenis di area yang dilarang/ area terbatas yang ditetapkan Perusahaan/User.
         </p>
-        <p class="indent">Kategori Pelanggaran: Berat</p>
-        <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+             <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>
             15. <strong>Pemalsuan Administrasi:</strong> Pekerja dilarang menggunakan atau menyerahkan
@@ -784,8 +782,10 @@
         </p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+             <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>
             16. <strong>Manipulasi MCU/Kesehatan:</strong> Pekerja dilarang memanipulasi pemeriksaan
@@ -794,15 +794,17 @@
         </p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+           <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>
             17. <strong>Pencurian:</strong> Terbukti mengambil barang atau aset perusahaan, kepemilikan
             pekerja lain yang bukan miliknya secara tidak sah di lingkungan kerja.
         </p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi: </p>
 
 
 
@@ -816,42 +818,62 @@
     <div class="document-page">
         @include('partials.document-header')
         <p>
+                   <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
             18. <strong>Etika Verbal:</strong> Pekerja dilarang berkata kasar, menghina, atau merendahkan
             rekan kerja di lingkungan kerja.
         </p>
         <p class="indent">Kategori Pelanggaran: Ringan</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
-
+            <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>19. <strong>Vandalisme:</strong> Merusak atau mencoret fasilitas Perusahaan/User secara sengaja.</p>
         <p class="indent">Kategori Pelanggaran: Sedang</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing maksimal 1 (satu) minggu</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
-
+               <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>20. <strong>Intimidasi:</strong> Mengancam secara fisik atau psikis terhadap atasan, bawahan, rekan kerja, atau
             keluarganya.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing maksimal 2 (dua) minggu</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+             <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>21. <strong>Perjudian</strong>: Terbukti melakukan kegiatan perjudian dalam bentuk apa pun di lingkungan kerja.
         </p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi:</p>
+               <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>22. <strong>Perbuatan Asusila:</strong> Terbukti melakukan pelecehan, tindakan tidak bermoral, pornografi, atau
             pornoaksi kepada rekan kerja.</p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi:</p>
+               <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>23. <strong>Kekerasan Fisik:</strong> Berkelahi, memukul, melukai orang lain, membunuh, atau melakukan tindak
             pidana hukum lainnya baik rekan kerja maupun keluarganya baik di lingkungan kerja ataupun diluar lingkungan
             kerja.</p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi: </p>
+               <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>24. <strong>Pelanggaran Akses:</strong> Memasuki area Perusahaan di luar jam kerja tanpa izin atasan atau
             pimpinan perusahaan.</p>
@@ -879,41 +901,52 @@
         <p class="indent">Kategori Pelanggaran: Berat</p>
 
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Skorsing minimal 1 (satu) minggu</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+            <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>26. <strong>Pembangkangan Medis:</strong> Menolak perintah melakukan pemeriksaan kesehatan atau MCU dan atau
             tidak mematuhi petunjuk dokter.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
-
+              <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>27. <strong>Penyalahgunaan Atribut Kerja:</strong> Meminjamkan atau mengalihkan APD/seragam kepada pihak luar
             tanpa izin.</p>
         <p class="indent">Kategori Pelanggaran: Ringan</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
-
+               <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>28. <strong>Hasutan Pelanggaran:</strong> Mengajak, menghasut atau membantu Pekerja lain melanggar tata tertib.
         </p>
         <p class="indent">Kategori Pelanggaran: Mendesak</p>
-        <p class="indent">Sanksi: PHK</p>
+        <p class="indent">Sanksi:</p>
+               <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>29. <strong>Kelalaian Tugas:</strong> Lalai menjalankan tugas hingga menimbulkan kerugian bagi Perusahaan.</p>
         <p class="indent">Kategori Pelanggaran: Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
+              <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
 
         <p>30. <strong>Persaingan Usaha:</strong> Melakukan usaha sejenis dengan Perusahaan dan atau memanfaatkan fasilitas
             perusahaan untuk mendukung usaha pribadi selama masih terikat hubungan kerja.</p>
         <p class="indent">Kategori Pelanggaran: Sedang-Berat</p>
         <p class="indent">Sanksi:</p>
-        <p class="indent-2">Pelanggaran ke-1: Surat Peringatan Pertama dan Terakhir</p>
-        <p class="indent-2">Pelanggaran ke-2: PHK</p>
-
+             <p class="indent-2">Pelanggaran ke-1: SP I</p>
+      <p class="indent-2">Pelanggaran ke-2: SP II</p>
+<p class="indent-2">Pelanggaran ke-3: SP III</p>
+<p class="indent-2">Pelanggaran ke-4: PHK</p>
         <p>31. <strong>Tindak Pidana:</strong> Pekerja dinyatakan bersalah melakukan tindak criminal/pidana berdasarkan
             putusan aparat penegak hukum.</p>
 
@@ -947,10 +980,9 @@
         <div class="pasal-title">PASAL 11</div>
         <div class="pasal-subtitle">ALIH TUGAS</div>
 
-        <p>
-            Pekerja bersedia sewaktu -- waktu dialih tugaskan oleh Perusahaan ke bagian / jabatan / daerah
-            lain sesuai keperluan yang akan diatur kemudian.
-        </p>
+    <p>
+    Pekerja dapat dialihtugaskan oleh Perusahaan ke bagian / jabatan / daerah lain sesuai keperluan yang akan diatur kembali berdasarkan persetujuan Perusahaan dan Pekerja.
+</p>
 
         <div class="pasal-title">PASAL 12</div>
         <div class="pasal-subtitle">AKHIR PERJANJIAN KERJA</div>
@@ -963,17 +995,14 @@
             a. Uang Kompensasi diberikan kepada Pekerja yang telah mempunyai masa kerja paling sedikit 1
             (satu) bulan secara terus menerus.
         </p>
-        <p class="indent">
-            b. Perhitungan besaran Uang Kompensasi adalah proporsional sesuai dengan masa kerja yang telah
-            dijalani, dengan menggunakan formula yang ditetapkan dalam Peraturan Pemerintah Nomor 35 Tahun
-            2021 yaitu:
-        </p>
-        <p class="formula">(Masa Kerja (bulan) / 12) x Gaji Pokok).</p>
+      <p class="indent">
+    b. Perhitungan besaran Uang Kompensasi adalah proporsional sesuai dengan masa kerja yang telah dijalani, dengan menggunakan formula berikut: (Masa Kerja (bulan) / 12) x Gaji Pokok).
+</p>
 
         <p>
             2. Apabila Perusahaan mengakhiri Hubungan Kerja sebelum berakhirnya jangka waktu yang ditetapkan
             dalam Perjanjian ini, dan pengakhiran tersebut bukan disebabkan oleh pelanggaran disiplin dan
-            tata tertib perusahaan, maka:
+            tata tertib perusahaan atau ketentuan sebagaimana dimaksud dalam peraturan perundang-undangan, maka:
         </p>
         <p class="indent">
             a. Perusahaan memberikan Uang Kompensasi kepada Pekerja yang besarnya dihitung berdasarkan
@@ -981,7 +1010,7 @@
         </p>
         <p class="indent">
             b. Perusahaan membayar ganti rugi kepada Pekerja sebesar Upah Pekerja sampai batas waktu
-            berakhirnya jangka waktu PKWT berdasarkan gaji pokok. (Sesuai Pasal 62 UU Ketenagakerjaan).
+            berakhirnya jangka waktu PKWT berdasarkan gaji pokok.
         </p>
         <p>
             3. Apabila Pekerja mengundurkan diri atas kemauan sendiri atau dianggap mengundurkan diri oleh
@@ -1004,7 +1033,7 @@
 
         <p class="indent">
             b. Pekerja membayar ganti rugi kepada Perusahaan sebesar Upah Pekerja sampai batas waktu
-            berakhirnya jangka waktu PKWT berdasarkan gaji pokok. (Sesuai Pasal 17 PP 35/2021).
+            berakhirnya jangka waktu PKWT berdasarkan gaji pokok.
         </p>
         <p class="indent">
             c. Pembayaran Uang Kompensasi sebagaimana dimaksud pada butir (a) dapat diperhitungkan
@@ -1014,7 +1043,7 @@
         <p>
             4. Pekerja tidak hadir selama 5 (Lima) hari dalam 1 (satu) bulan secara berturut -- turut, tanpa
             izin atau tanpa alasan yang bisa dipertanggung jawabkan dan atau telah dipanggil secara patut dan
-            tertulis sebanyak 2 (dua) kali maka dapat di PHK karena mangkir (PP 35 pasal 51).
+            tertulis sebanyak 2 (dua) kali maka dapat di PHK karena mangkir.
         </p>
         <p>
             5. Pekerja tidak berhak menuntut ganti rugi kontrak dan hanya akan menerima pendapatan sampai
@@ -1037,22 +1066,19 @@
             7. Pekerja yang mengundurkan diri wajib menyelesaikan tanggungjawab pekerjaan / alih tugas
             kepada pekerja yang ditunjuk atasan.
         </p>
+   
         <p>
-            8. Apabila masa kerja Pekerja memenuhi persyaratan saat akhir hubungan kerja, maka Pekerja akan
-            mendapatkan uang pengganti hak sesuai dengan Pasal 40 ayat (4) pada PP No. 35 Tahun 2021.
-        </p>
-        <p>
-            9. Hasil Medical Check Up dinyatakan <em>UN-FIT</em> oleh dokter / user, sehingga Pekerja tidak
+            8. Hasil Medical Check Up dinyatakan <em>UN-FIT</em> oleh dokter / user, sehingga Pekerja tidak
             dapat melakukan pekerjaan, maka perusahaan berhak untuk melakukan pemutusan perjanjian kerja ini
             yang penyelesaiannya berpedoman pada ketentuan perundang-undangan yang berlaku.
         </p>
         <p>
-            10. Hasil evaluasi Pekerja dinilai tidak mampu dan tidak cakap oleh Perusahaan / User dalam
+            9. Hasil evaluasi Pekerja dinilai tidak mampu dan tidak cakap oleh Perusahaan / User dalam
             melaksanakan tugasnya dan sudah di tempatkan di bidang lain yang sesuai apabila ada, dan / atau
             melanggar tata tertib yang ditetapkan oleh Perusahaan / User.
         </p>
-        <p>11. Pekerja terikat perjanjian kerja dengan perusahaan lain.</p>
-        <p>12. Pekerja Meninggal dunia.</p>
+        <p>10. Pekerja terikat perjanjian kerja dengan perusahaan lain.</p>
+        <p>11. Pekerja Meninggal dunia.</p>
 
         <div class="pasal-title">PASAL 13</div>
         <div class="pasal-subtitle">PERSELISIHAN</div>

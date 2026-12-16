@@ -99,8 +99,7 @@
     </p>
 
     <p>
-        3. Jam kerja di lokasi project atau di luar lokasi workshop sesuai dengan peraturan yang
-        ditentukan oleh project atau user.
+        3. Jam kerja di lokasi project atau di luar office/workshop sesuai dengan peraturan yang ditentukan dan disetujui oleh project atau user.
     </p>
 
     <p>
